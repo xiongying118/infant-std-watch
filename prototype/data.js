@@ -40,9 +40,9 @@ window.STDWATCH_DATA = {
   {no:"T/DGCX 002-2023",title:"婴幼儿用消毒餐（饮）具安全要求",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2023-10-26",imp:"2023-11-01",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/1gxwutws1tq7i6sjbr7k4j2itt2z982",dl:false,chg:"",why:"",acts:[]},
   {no:"T/GBC 161-2026",title:"婴幼儿体重管理指南",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2026-08-03",imp:"2026-09-03",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/5259d59f41554b74a9e2d37e43b81cf8",dl:false,chg:"",why:"",acts:[]},
   {no:"T/GBMA 008-2024",title:"婴幼儿房装饰用内墙涂料",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2024-11-29",imp:"2024-12-01",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/rrafq6xq99x6b25on67p6139xfi95bq",dl:false,chg:"",why:"",acts:[]},
-  {no:"T/GDEEA 001-2021",title:"婴幼儿托育服务规范",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2021-10-28",imp:"2021-11-01",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/uhbwji54ubabddct07dkcxfxrjvwmbo",dl:false,chg:"",why:"",acts:[]},
   {no:"T/HBFPIA 002-2026",title:"《婴幼儿配方乳粉基粉》",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2026-02-09",imp:"2026-02-09",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/afgcjwpi1xq936wv7f3fkod2434ffho",dl:false,chg:"",why:"",acts:[]},
   {no:"T/HGMIF 024-2023",title:"绿色设计产品评价技术规范  调制乳粉",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2023-10-26",imp:"2023-10-26",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/0vbtdbgq16e05lsbhd43me8j98pwwae",dl:false,chg:"",why:"",acts:[]},
+  {no:"T/HHPA 005-2022",title:"婴幼儿肠造口护理技术标准",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2022-12-22",imp:"2022-12-31",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/28gpkcn6ghawe0qpzoq12lwsf87rpld",dl:false,chg:"",why:"",acts:[]},
   {no:"T/HJX 020-2025",title:"“龙江品质”特色产品技术规范 调制乳粉",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2025-04-07",imp:"2025-04-07",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/9ur930awjxbruxyaf55qy7csaffw25o",dl:false,chg:"",why:"",acts:[]},
   {no:"T/HJX 022-2025",title:"乳制品生产车间在线热电阻现场测试方法",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2025-08-01",imp:"2025-08-01",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/p3pg58wabbbuenocuydhzrij8sjijzk",dl:false,chg:"",why:"",acts:[]},
   {no:"T/HLBENX 0009-2024",title:"呼伦贝尔乳粉",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2024-09-29",imp:"2024-10-29",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/ik0qal87rcc0r8pe5ijj8rm9s1fmp37",dl:false,chg:"",why:"",acts:[]},
@@ -72,9 +72,9 @@ window.STDWATCH_DATA = {
   {no:"T/WSJD 005-2024",title:"饮用天然矿泉水（适合婴幼儿）",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2024-03-11",imp:"2024-03-26",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/v9lx5a19yryvplnuu4uitiv9potjiet",dl:false,chg:"",why:"",acts:[]},
   {no:"T/ZZB 3129-2023",title:"婴幼儿全棉纱布毛巾",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2023-08-10",imp:"2023-09-10",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/wajznusb8hh41tr7g1kfs3ab26nynmy",dl:false,chg:"",why:"",acts:[]},
   {no:"T/ZZB 3145-2023",title:"婴幼儿及儿童用针织拼接床上套件",cat:"assoc",sub:"关联 · 团体标准（参考）",status:"现行有效",impState:"已实施",newer:"",pub:"2023-08-10",imp:"2023-09-10",dead:"",replace:"",by:"",url:"https://www.ttbz.org.cn/#/standardDetail/wz7ysunnunmh6hb0yo8kmlchbyl7vk4",dl:false,chg:"",why:"",acts:[]},
-  {no:"工信部公告 2026-11-16",title:"两部门关于印发《以标准提升引领轻工业优化升级实施方案》的通知",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-11-16",imp:"2026-11-16",dead:"",replace:"",by:"",url:"https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_bd11a0d16a61477883db13ac4d6cc889.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2025-02-24",title:"市场监管总局办公厅关于发布食品中含嘧啶酮苯基类磷酸二酯酶 5抑制剂的有毒有害认定意见的通知",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2025-02-24",imp:"2025-02-24",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2025/art_71dbea09aa5f446c9dd72a0f9a4c7d4c.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2025-04-07",title:"市场监管总局关于发布第一批食品安全行政执法指导性案例的通知",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2025-04-07",imp:"2025-04-07",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2025/art_4f4eb590e4dc44c3b3d1a7426b39e706.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"总局公告 2025-07-24",title:"市场监管总局关于发布《特殊医学用途流质 配方食品注册指南》等文件的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2025-07-24",imp:"2025-07-24",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2025/art_b5952462a6f44861ae55cb67cebc7d28.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2025-11-04",title:"市场监管总局办公厅关于发布食品中非法添加育亨宾、卡宾达树皮等物质有毒有害认定意见的通知",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2025-11-04",imp:"2025-11-04",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2025/art_7d3c1941d493408eb57a0038fd14358b.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2025-12-01",title:"市场监管总局关于发布《婴幼儿配方液态乳产品配方注册申请材料项目与要求》的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2025-12-01",imp:"2025-12-01",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2025/art_a23681465a224644848d86293d86562d.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2025-12-08",title:"市场监管总局办公厅关于“同意使用食品生产许可信息”法律适用问题的复函",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2025-12-08",imp:"2025-12-08",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2025/art_ff8b83f1e647492891c3ee6f4afdf993.html",dl:false,chg:"",why:"",acts:[]},
@@ -88,9 +88,7 @@ window.STDWATCH_DATA = {
   {no:"总局公告 2026-09-20",title:"婴幼儿配方食品标签标识问答",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-20",imp:"2026-09-20",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_943fcb4bef9045fc8324ee226ee4e5dc.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-09-28",title:"市场监管总局关于发布《蔬菜水果中三唑磷的快速检测  胶体金免疫层析法》等13项食品快速检测方法的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-28",imp:"2026-09-28",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spcjs/art/2026/art_721205f6c1a247ffbff1daa4c7a5eb98.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-11-07",title:"市场监管总局关于发布《食品中双己酚丁等5种化合物的测定》等2项食品补充检验方法的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-11-07",imp:"2026-11-07",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spcjs/art/2026/art_35f170019c184b60a8c8cad152f08a20.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"总局公告 2026-12-07",title:"《婴幼儿辅助食品生产许可审查细则（2026版）》实施问答",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-12-07",imp:"2026-12-07",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_f2b7b0d6b97c48899fe41c84ea1f0339.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026年第34号",title:"市场监管总局关于发布《特定全营养配方食品临床试验技术指导原则  肌肉衰减症》等3个文件的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-30",imp:"2026-09-30",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_e02ccddfeb194573a6f082770992628c.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"总局公告 2026年第39号",title:"市场监管总局关于发布《婴幼儿辅助食品生产许可审查细则（2026版）》的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-11-23",imp:"2026-11-23",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_8a245e527fda49819cb9483c0a627981.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 市监稽发〔2026〕117 号",title:"市场监管总局办公厅关于发布食品中非法添加沃诺雷生及其系列衍生物、托拉塞米及其系列衍生物有毒有害认定意见及相关执法检验方法的通知",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-29",imp:"2026-09-29",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2026/art_7d69b8f296dc415994925182be87d8c5.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 13432-2013",title:"食品安全国家标准 预包装特殊膳食用食品标签",cat:"assoc",sub:"关联 · 标签与标识",status:"现行有效",impState:"已实施",newer:"",pub:"2013-12-26",imp:"2015-07-01",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/4D374A4F-B924-46A7-A930-A5AB7644A4CA.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 28050-2011",title:"食品安全国家标准 预包装食品营养标签通则",cat:"assoc",sub:"关联 · 标签与标识",status:"现行有效",impState:"已实施",newer:"",pub:"2011-10-12",imp:"2013-01-01",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/C89C7E02-42FF-4D74-BE85-EB4E764EE210.html",dl:false,chg:"",why:"",acts:[]},
@@ -321,7 +319,7 @@ window.STDWATCH_DATA = {
   {no:"GB 5413.36-2026",title:"食品安全国家标准 特殊膳食用食品中脂肪酸和反式脂肪酸的测定",cat:"test",sub:"营养成分 · 脂肪与脂肪酸",status:"现行有效",impState:"即将实施",newer:"",pub:"2026-08-18",imp:"2027-08-18",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/db?task=indexSearch&isLength=9999&num_tn=99&standard_type=&keyword=GB5413.36-2026",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.255-2016",title:"食品安全国家标准 食品中果聚糖的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2016-08-31",imp:"2017-03-01",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/56733408-C73E-4865-9D8F-9A70AA9313D5.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.289-2023",title:"食品安全国家标准 食品中低聚半乳糖的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/59AA2EB3-60D9-4095-924C-CA6790CBF87A.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB 5009.303-2025",title:"食品安全国家标准 食品中酵母贝塔-葡聚糖的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2025-03-16",imp:"2025-09-16",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/8E21DFB8-6424-45D9-BC7E-66F4252B5291.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB 5009.303-2025",title:"食品安全国家标准 食品中酵母β-葡聚糖的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2025-03-16",imp:"2025-09-16",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/8E21DFB8-6424-45D9-BC7E-66F4252B5291.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.88-2023",title:"食品安全国家标准 食品中膳食纤维的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/A12DD16D-95FF-4023-B981-43AC6162A15F.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5413.6-2010",title:"食品安全国家标准 婴幼儿食品和乳品中不溶性膳食纤维的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2010-03-26",imp:"2010-06-01",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/db?task=indexSearch&isLength=9999&num_tn=99&standard_type=&keyword=GB5413.6-2010",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.5-2025",title:"食品安全国家标准 食品中蛋白质的测定",cat:"test",sub:"营养成分 · 蛋白质",status:"现行有效",impState:"已实施",newer:"",pub:"2025-03-16",imp:"2025-09-16",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/C25BD1F3-AC52-4788-8D31-71E9EE800241.html",dl:false,chg:"",why:"",acts:[]},
@@ -835,33 +833,32 @@ window.STDWATCH_DATA = {
   /* ---- RUNSTATE ---- */
   RUNSTATE: {
   schedule:"每日 09:07",
-  lastRun:"2026-12-10 22:06",
-  lastRunDetail:"0.1 小时前",
+  lastRun:"2026-12-10 23:11",
+  lastRunDetail:"0.5 小时前",
   nextRun:"2026-12-11 09:07",
   everRan:true,
   healthy:true,
-  failedSources:[],
   sources:[
-  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-10 22:04"},
-  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-10 22:06"},
-  {code:"SRC-05", file:"SRC-05_latest.json", count:373, mtime:"2026-12-10 22:06"},
-  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-10 22:04"},
-  {code:"SRC-07", file:"SRC-07_latest.json", count:1, mtime:"2026-12-10 22:04"},
-  {code:"SRC-08", file:"SRC-08_latest.json", count:58, mtime:"2026-11-22 11:42"},
-  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-10 22:05"}
+  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-10 23:11"},
+  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-10 23:11"},
+  {code:"SRC-05", file:"SRC-05_latest.json", count:373, mtime:"2026-12-10 23:11"},
+  {code:"SRC-06", file:"SRC-06_latest.json", count:18, mtime:"2026-12-10 23:11"},
+  {code:"SRC-07", file:"SRC-07_latest.json", count:0, mtime:"2026-12-10 23:11"},
+  {code:"SRC-08", file:"SRC-08_latest.json", count:57, mtime:"2026-12-10 23:11"},
+  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-10 23:11"}
   ],
   extras:[
-  {label:"公告", file:"notice_latest.json", count:56, mtime:"2026-12-10 22:05"},
-  {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-10 22:06"}
+  {label:"公告", file:"notice_latest.json", count:56, mtime:"2026-12-10 23:11"},
+  {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-10 23:11"}
   ],
-  logs:[["2026-12-10 22:06:51","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 373 条"],["2026-12-10 22:06:51","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-10 22:06:19","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-10 22:05:53","ok","[公告] 收录 56 条发布公告"],["2026-12-10 22:05:50","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-10 22:04:58","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-12-10 22:04:49","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-10 22:04:40","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-11-22 11:42:53","ok","[SRC-08] 全国团体标准 抓取 58 条（仅作参考）"]]
+  logs:[["2026-12-10 23:11:39","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-10 23:11:39","ok","[公告] 收录 56 条发布公告"],["2026-12-10 23:11:39","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-10 23:11:39","ok","[SRC-08] 全国团体标准 抓取 57 条（仅作参考）"],["2026-12-10 23:11:39","ok","[SRC-07] 工信部行业公告 抓取 0 条（该源常为 0，属正常）"],["2026-12-10 23:11:39","ok","[SRC-06] 市场监管总局公告 抓取 18 条（BJS 补充检验方法等）"],["2026-12-10 23:11:39","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 373 条"],["2026-12-10 23:11:39","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-10 23:11:39","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"]]
 },
   /* ---- CNASDOCS ---- */
   CNASDOCS: [
   {no:"CNAS-CL01-A001:2022", title:"检测和校准实验室能力认可准则在微生物检测领域的应用说明", kind:"CL", kindName:"认可准则", pub:"2022-12-26", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2024/art_7687a14d2585467488a995da9074aa88.html"},
   {no:"CNAS-CL01-A002:2020", title:"检测和校准实验室能力认可准则在化学检测领域的应用说明", kind:"CL", kindName:"认可准则", pub:"2020-12-18", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2024/art_8688f3a11fb7404ba643467d17187ea1.html"},
   {no:"CNAS-CL01-G001:2024", title:"检测和校准实验室能力认可准则的应用要求", kind:"CL", kindName:"认可准则", pub:"2024-07-03", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2024/art_72245f37cbac480697079c8cf78d8b4b.html"},
-  {no:"CNAS-CL01-G003:2021", title:"测量不确定度的要求（2026-11-25第二次修订）", kind:"CL", kindName:"认可准则", pub:"2026-12-01", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2026/art_bf21e8591d624d63bb326b3c617e452e.html"},
+  {no:"CNAS-CL01-G003:2021", title:"测量不确定度的要求（2023-1-1第一次修订）", kind:"CL", kindName:"认可准则", pub:"2023-01-09", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2024/art_69a6ecdcb8634b33ab6acbb6c335f56f.html"},
   {no:"CNAS-CL01-G005:2018", title:"检测和校准实验室能力认可准则在非固定场所检测活动中的应用说明", kind:"CL", kindName:"认可准则", pub:"2018-03-01", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2024/art_e8a801dc7a2e43c8bd97b772740dc3c0.html"},
   {no:"CNAS-CL01:2018", title:"检测和校准实验室能力认可准则（2019-2-20第一次修订）", kind:"CL", kindName:"认可准则", pub:"2021-01-13", url:"https://www.cnas.org.cn/rkgf/sysrk/jbrkzz/art/2024/art_db59dc4ccd6b43858080beacbd6b0dee.html"},
   {no:"CNAS-RL01:2025", title:"实验室认可规则", kind:"RL", kindName:"认可规则", pub:"2025-06-30", url:"https://www.cnas.org.cn/rkgf/sysrk/rkgz/zygz/art/2024/art_3c3b608317c74ecb97f881569c1ad63f.html"},
