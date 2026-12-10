@@ -6087,7 +6087,7 @@ function askAreaLock(v, errMsg){
     title: "该模块需要口令",
     body: `<div>「<b>${escHtml(nm)}</b>」属于受控模块，请输入口令后查看。</div>
            ${errMsg ? `<div style="margin-top:8px;font-size:12.5px;color:#b91c1c;font-weight:600">${escHtml(errMsg)}</div>` : ""}
-           <div class="muted" style="margin-top:6px;font-size:12px">本次打开有效，关闭浏览器后需重新输入；口令向实验室负责人索取。</div>`,
+           <div class="muted" style="margin-top:6px;font-size:12px">本次打开有效，关闭浏览器后需重新输入；口令向 WFX 索取。</div>`,
     fields: `<input id="areaPwd" type="password" placeholder="请输入口令" autocomplete="off"
                     style="width:100%" onkeydown="if(event.key==='Enter'){event.preventDefault();this.closest('.dlg').querySelector('.dlg-f .btn.pri').click();}">`,
     collect: [{name:"pwd", sel:"#areaPwd", required:true, label:"口令", msg:"请输入口令"}],
