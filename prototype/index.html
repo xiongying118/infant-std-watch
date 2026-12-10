@@ -6038,7 +6038,7 @@ window.PERM = PERM;
 
 /* ================= 受控模块口令（2026-12-10 用户要求）=================
    日常管理 / 质量管理工具 / 研发管理工具 三个入口：**输口令才能查看**。
-   口令 qc20270101 —— 只存 FNV 散列，不写明文（与 PERM 同一做法）。
+   口令只存 FNV 散列（不写明文，改动口令见 AREA_LOCK.passHash）。
    授权写入 **sessionStorage**（关掉浏览器即失效），同一次使用内不反复问；
    实验室是共用电脑，不能让授权跨天挂着。
    ★ 边界说明同 PERM：纯前端只是交互层的门槛，不是安全边界；
@@ -6047,7 +6047,8 @@ window.PERM = PERM;
    --------------------------------------------------------------- */
 const AREA_LOCK = {
   key: "stdwatch_area_lock_v1",
-  pass: "qc20270101",
+  /* 只存散列，源码里不出现明文口令（2026-12-10：抓线上页时发现 pass:"..." 明文，已改） */
+  passHash: "a2a8642e",
   salt: "stdwatch-area",
   names: {lab: "日常管理", qmtools: "质量管理工具", rdtools: "研发管理工具"},
   hash(s){
@@ -6055,7 +6056,7 @@ const AREA_LOCK = {
     for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
     return (h>>>0).toString(16);
   },
-  want(){ return this.hash(this.salt + "|" + this.pass); },
+  want(){ return this.passHash; },
   /* ★ 用 sessionStorage 而不是 localStorage（2026-12-10）★
      实验室是共用电脑：localStorage 的 8 小时授权等于下班后下一个人不用口令就能看。
      sessionStorage 关掉浏览器就失效 —— 同一次使用不反复问，换人用、第二天用都要再输。 */
