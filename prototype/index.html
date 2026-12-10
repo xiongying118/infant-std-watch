@@ -6035,6 +6035,76 @@ const PERM = {
    而 guard.js（删除密码校验）要读 PERM.want() 才能比对口令。
    → 这里显式挂一次，两边用同一份定义，改口令只改一处。 */
 window.PERM = PERM;
+
+/* ================= 受控模块口令（2026-12-10 用户要求）=================
+   日常管理 / 质量管理工具 / 研发管理工具 三个入口：**输口令才能查看**。
+   口令 qc20270101 —— 只存 FNV 散列，不写明文（与 PERM 同一做法）。
+   授权写入 **sessionStorage**（关掉浏览器即失效），同一次使用内不反复问；
+   实验室是共用电脑，不能让授权跨天挂着。
+   ★ 边界说明同 PERM：纯前端只是交互层的门槛，不是安全边界；
+     真要防人请看后端鉴权，这里解决的是「不该让无关人随便翻」。
+   ★ 三个入口共用一个口令状态：输一次，三个都放行。
+   --------------------------------------------------------------- */
+const AREA_LOCK = {
+  key: "stdwatch_area_lock_v1",
+  pass: "qc20270101",
+  salt: "stdwatch-area",
+  names: {lab: "日常管理", qmtools: "质量管理工具", rdtools: "研发管理工具"},
+  hash(s){
+    let h = 2166136261; s = String(s);
+    for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h>>>0).toString(16);
+  },
+  want(){ return this.hash(this.salt + "|" + this.pass); },
+  /* ★ 用 sessionStorage 而不是 localStorage（2026-12-10）★
+     实验室是共用电脑：localStorage 的 8 小时授权等于下班后下一个人不用口令就能看。
+     sessionStorage 关掉浏览器就失效 —— 同一次使用不反复问，换人用、第二天用都要再输。 */
+  store(){ try{ return window.sessionStorage; }catch(e){ return null; } },
+  ok(){
+    try{
+      const st = this.store(); if(!st) return false;
+      const o = JSON.parse(st.getItem(this.key) || "null");
+      if(!o || o.h !== this.want()) return false;
+      if(Date.now() - (o.at||0) > 8*3600*1000){ st.removeItem(this.key); return false; }
+      return true;
+    }catch(e){ return false; }
+  },
+  save(){
+    try{ const st = this.store(); if(st) st.setItem(this.key, JSON.stringify({h:this.want(), at:Date.now()})); }catch(e){}
+  }
+};
+window.AREA_LOCK = AREA_LOCK;
+
+/* 取消时回到上一个视图：用 replaceState，**不触发 hashchange**，
+   否则「取消 → 改 hash → route → 又弹框」会死循环（踩过这类坑） */
+let LAST_V = "home";
+function askAreaLock(v, errMsg){
+  const prev = LAST_V || "home";
+  const nm = AREA_LOCK.names[v];
+  dlg({
+    kind: "info",
+    title: "该模块需要口令",
+    body: `<div>「<b>${escHtml(nm)}</b>」属于受控模块，请输入口令后查看。</div>
+           ${errMsg ? `<div style="margin-top:8px;font-size:12.5px;color:#b91c1c;font-weight:600">${escHtml(errMsg)}</div>` : ""}
+           <div class="muted" style="margin-top:6px;font-size:12px">本次打开有效，关闭浏览器后需重新输入；口令向实验室负责人索取。</div>`,
+    fields: `<input id="areaPwd" type="password" placeholder="请输入口令" autocomplete="off"
+                    style="width:100%" onkeydown="if(event.key==='Enter'){event.preventDefault();this.closest('.dlg').querySelector('.dlg-f .btn.pri').click();}">`,
+    collect: [{name:"pwd", sel:"#areaPwd", required:true, label:"口令", msg:"请输入口令"}],
+    buttons: [{t:"取消", cls:"ghost", val:"cancel"}, {t:"进入", cls:"pri", val:"ok"}],
+    onClose: function(r){
+      if(!r){ history.replaceState(null, "", "#" + prev); return; }
+      if(AREA_LOCK.hash(AREA_LOCK.salt + "|" + r.pwd) !== AREA_LOCK.want()){
+        /* 输错不关掉入口、就地重弹（红色提示写在框里），比 toast 后再点一次顺手 */
+        askAreaLock(v, "口令不正确，请重新输入");
+        return;
+      }
+      AREA_LOCK.save();
+      LAST_V = v;
+      route();
+    }
+  });
+}
+
 // 两种角色：viewer 只读；editor 可新增/删除/改配置/触发检查
 const ROLES = {
   viewer: {label:"只读查看", can:{view:true, add:false, del:false, cfg:false, run:false}},
@@ -6662,6 +6732,15 @@ function route(){
   const h=(location.hash||"#home").slice(1);
   const OK=["home","list","law","cnas","refs","detail","method","mdetail","lab","jsa","qmtools","rdtools","subs","alerts","admin"];
   const v = OK.includes(h) ? h : "home";
+  /* ★ 受控模块口令闸门（2026-12-10）★
+     放在最前面：未授权时**不切换视图、不改标题、不动侧栏高亮**，
+     只弹口令框；取消则把地址栏还原成上一个视图（replaceState 不触发 hashchange）。 */
+  if(AREA_LOCK.names[v] && !AREA_LOCK.ok()){
+    closeNavOnMobile();
+    askAreaLock(v);
+    return;
+  }
+  LAST_V = v;
   /* ★ KPI 直达筛选只在「点卡片那一次」生效，正常导航自动清除 ★ */
   if(!kpiFocusPending) kpiFocus=null;
   kpiFocusPending=false;
