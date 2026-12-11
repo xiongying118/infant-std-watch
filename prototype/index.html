@@ -2320,7 +2320,7 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg
      光标回开头、页面高度变 → 抖动。这个脚本全局兜底。 -->
 <script src="focus.js"></script>
 <!-- ★ 视觉重设计（2026-11-01）★ 深墨蓝 + 翡翠金 · 必须放在最后才能覆盖旧样式 -->
-<link rel="stylesheet" href="theme.css?v=20261211a">
+<link rel="stylesheet" href="theme.css?v=20261211b">
 <!-- ★ 用户状态持久化（2026-11-01）★ 必须排在 workbench.js 之前 -->
 <script src="store.js"></script>
 <!-- ★ 删除权限与二次确认（2026-11-03）★
@@ -5315,6 +5315,32 @@ function exportTodoCsv(){
 function stdUrl(no){ const s=STD.find(x=>x.no===no); return s?s.url:"https://openstd.samr.gov.cn/bzgk/gb/"; }
 /*提醒页的「官方详情页」同样可能落在 cfsa，必须走 offLink 而不是裸 href */
 
+/* ================= 细类排序（2026-12-11 用户「这里太乱了，设置个排序规则」）=================
+   原来按**条数**从多到少排：41 条「食品添加剂」排第一，1 条的「灰分」「咖啡因」散在最后，
+   一屏 20 多个 chip 毫无逻辑。改成按业务使用顺序分组：
+     营养成分（蛋白→脂肪→糖→维生素→水分→灰分→纤维）→ 维生素/矿物质 → 氨基酸蛋白
+     → 微生物 → 毒素 → 污染物/限量 → 添加剂 → 理化品质 → 接触材料/方法/边缘项
+   组内仍按条数降序（常用的自然靠前）。 */
+const SUB_ORDER = [
+  /* ① 营养成分（用户 2026-12-11：营养成分排第一） */
+  /^营养成分 · 蛋白质/, /^营养成分 · 脂肪/, /^营养成分 · 糖类/,
+  /^营养成分 · 维生素/, /^营养成分 · 水分/, /^营养成分 · 灰分/,
+  /^营养成分 · 膳食纤维/, /^营养成分/,
+  /* ② 微生物（紧接营养成分） */
+  /^微生物 · 计数/, /^微生物 · 抑菌/, /^微生物/,
+  /* ③ 其余：维生素/矿物质 → 毒素 → 污染物 → 添加剂 → 理化 → 接触材料/方法 */
+  /^维生素与强化剂/, /^矿物质与元素/, /^氨基酸与蛋白质/,
+  /^真菌毒素/, /^生物毒素/,
+  /^污染物与有害物质/, /^限量标准/,
+  /^食品添加剂/, /^防腐剂与抗氧化剂/,
+  /^理化与物理指标/, /^品质与加工理化指标/, /^加工污染物/,
+  /^食品接触材料/, /^方法与验证/, /^掺假与异物/, /^咖啡因与茶/
+];
+function subRank(s){
+  for(let i=0;i<SUB_ORDER.length;i++) if(SUB_ORDER[i].test(s)) return i;
+  return 99;
+}
+
 function renderList(kw){
   curCat = curCat||"all";
   $("#listTabs").innerHTML = CATS.map(c=>{
@@ -5327,7 +5353,12 @@ function renderList(kw){
   const base = STD.filter(s=>curCat==="all"||s.cat===curCat);
   const subs = {};
   base.forEach(s=>{ const k = s.sub || "未分类"; (subs[k]=subs[k]||[]).push(s); });
-  const subKeys = Object.keys(subs).sort((a,b)=>subs[b].length-subs[a].length);
+  const subKeys = Object.keys(subs).sort((a,b)=>{
+    const ra = subRank(a), rb = subRank(b);
+    if(ra !== rb) return ra - rb;                       /* 1) 业务顺序 */
+    if(subs[b].length !== subs[a].length) return subs[b].length - subs[a].length;  /* 2) 组内条数 */
+    return a.localeCompare(b, "zh");                    /* 3) 名称 */
+  });
   if(curSub && !subKeys.includes(curSub)) curSub = "all";
   const allBtn = `<button class="chip ${curSub==="all"?"on":""}" data-sub="all">全部细类<span class="cnt">${base.length}</span></button>`;
   $("#subTabs").innerHTML = allBtn + subKeys.map(k=>{

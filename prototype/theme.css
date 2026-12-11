@@ -1586,3 +1586,6 @@ span.lr-dyn:empty{display:inline-block;min-width:90px;min-height:14px;
   .today-bar .tb-meta{white-space:normal}
   .today-bar .tb-side .btn{flex:none}
 }
+
+/* 标准清单：标准号列不折行（2026-12-11，GB 2763.1-2022 曾被折成两行） */
+#listBody td:first-child .no{white-space:nowrap}

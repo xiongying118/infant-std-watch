@@ -237,13 +237,31 @@ ASSOC_RULES = [
     (r"标签|标识|7718|28050|29924|13432|说明书|警示语",
      "关联 · 标签与标识"),
     (r"食品添加剂使用|2760|添加剂", "关联 · 食品添加剂"),
+    # ★ 计量技术规范（JJF/JJG、净含量）★ 2026-12-11 从「体系标准」移出来
+    (r"JJ[FG]|净含量|计量|1070", "关联 · 计量与包装"),
     (r"认证|体系|22000|22003|27320", "关联 · 体系与认证"),
 ]
 ASSOC_RES = [(re.compile(p), n) for p, n in ASSOC_RULES]
 
 
 def detect_sub(std_no: str, title: str) -> str:
-    """检测方法的二级细分。"""
+    """检测方法的二级细分。
+
+    ★ 2026-12-11 号段前置（用户「重新复盘下分类是否有误」）★
+      关键词规则对顺序极敏感，实测两处明显误判：
+        GB 4789.12「肉毒毒素」→ 被「毒素」兜底抢进「真菌毒素」
+        GB 31604.21「接触材料迁移」→ 被「添加剂」抢进「食品添加剂与加工助剂」
+      号段是硬事实，先按号段定，剩下的再走关键词，比反复调顺序稳。
+    """
+    no = std_no or ""
+    if re.match(r"GB\s*4789\.", no):
+        if re.search(r"抑菌|抗菌", title or ""):
+            return "微生物 · 抑菌物质"
+        return "微生物 · 计数与致病菌"
+    if re.match(r"GB\s*(?:31604|4806)(?:\.\d+)?-", no):
+        return "食品接触材料"
+    if re.match(r"GB\s*5009\.(?:1|295)-\d{4}", no):
+        return "方法与验证"
     text = (std_no or "") + " " + (title or "")
     for rx, name in DETECT_RES:
         if rx.search(text):
@@ -287,6 +305,27 @@ def assoc_sub(std_no: str, title: str) -> str:
     return "关联 · 其它"
 
 
+GENERAL_RES = [
+    (re.compile(r"GB\s*2760"), "通用 · 食品添加剂使用"),
+    (re.compile(r"GB\s*2761"), "通用 · 真菌毒素限量"),
+    (re.compile(r"GB\s*2762"), "通用 · 污染物限量"),
+    (re.compile(r"GB\s*2763"), "通用 · 农药残留限量"),
+    (re.compile(r"GB\s*(?:29921|31607)"), "通用 · 致病菌限量"),
+    (re.compile(r"GB\s*31650"), "通用 · 兽药残留限量"),
+    (re.compile(r"GB\s*14880"), "通用 · 营养强化剂使用"),
+    (re.compile(r"GB\s*(?:26687|9685|4806\.1)"), "通用 · 接触材料与添加剂"),
+]
+
+
+def general_sub(std_no: str, title: str) -> str:
+    """通用标准的二级细分（2026-12-11 按官方四大类新增）。"""
+    text = (std_no or "") + " " + (title or "")
+    for rx, name in GENERAL_RES:
+        if rx.search(text):
+            return name
+    return "通用 · 其它"
+
+
 def sub_category(std_no: str, title: str, cat: str) -> str:
     """按一级分类分派到二级细分。"""
     if cat == "test":
@@ -297,4 +336,6 @@ def sub_category(std_no: str, title: str, cat: str) -> str:
         return sys_sub(std_no, title)
     if cat == "prod":
         return prod_sub(std_no, title)
+    if cat == "general":
+        return general_sub(std_no, title)
     return assoc_sub(std_no, title)

@@ -163,13 +163,31 @@ _PROD_HINT = re.compile(
 #   用户 2026-10-03 点名 JJF 1070《定量包装商品净含量计量检验规则》。
 #   源站（标准委检索库）**不收录 JJF**，全量抓取走的是官方公告与标准信息平台，
 #   所以这类标准要靠 fetch_wanted.py 单独补，**不会从主流程自动进来**。
-_SYS_HINT = re.compile(r"GB/T?\s*(2200\d|27320|19001|28001|45001|1400\d)|"
-                       r"JJ[FG]\s*\d", re.I)
+# ★ 通用标准（2026-12-11 用户要求按官方四大类划分）★
+#   官方口径：「通用标准 = 限量类（污染物/真菌毒素/农残/兽药/致病菌）
+#   + 食品添加剂使用 + 营养强化剂使用 + 接触材料 additives + 标签标识」。
+#   原来是散落在 test（限量被"使用标准/限量"关键词兜走）与 assoc（标签）里的，
+#   现在把"限量 + 添加剂使用 + 强化剂使用 + 接触材料通则"收进 general。
+#   ★ 标签类（7718/28050/13432/29924）**仍留在 assoc** ——
+#     用户明确「关联标准不用改」，标签在业务上也是随产品走的关联件。
+_GENERAL_HINT = re.compile(
+    r"^GB\s*(?:2760|2761|2762|2763(?:\.\d)?|29921|31607|31650|14880|26687|9685|4806\.1)"
+    r"-\d{4}$")
+# ★ 2026-12-11 用户：「JJF 1070 这个不是体系标准吧」★
+#   体系标准只留**管理体系类**（GB/T 22000 / 22003 / 27320 / 19001 / 28001 / 45001 / 14001）。
+#   JJF/JJG 是「国家计量技术规范」（计量检定规程/校准/净含量检验规则），
+#   它既不属食品安全国标四类，也不是管理体系 → 归「关联标准 · 计量与包装」。
+_SYS_HINT = re.compile(r"GB/T?\s*(2200\d|27320|19001|28001|45001|1400\d)", re.I)
+_METRO_HINT = re.compile(r"JJ[FG]\s*\d", re.I)
 
 
 def guess_category(std_no: str, title: str) -> str:
     no = std_no or ""
     t = title or ""
+    # ★ 通用标准先判：GB 2760/2761/2762/2763/29921/31650/14880/26687/9685/4806.1 ★
+    #   必须在 test 之前 —— 否则"限量/使用标准"关键词会把它们全兜进"检测标准"。
+    if _GENERAL_HINT.match(no):
+        return "general"
     if _PRODUCT_HINT.search(no):
         return "product"
     # 体系类要在 test 之前判：GB/T 22000 名字里有"食品安全"，
@@ -182,6 +200,8 @@ def guess_category(std_no: str, title: str) -> str:
     #   实测它被归成"检测标准 · 标签与标识"—— 一个既不是检测方法、
     #   也不在 test 分类下说得通的位置。标签答的是"标什么"，
     #   必须先于"怎么测"判定。
+    if _METRO_HINT.search(no):
+        return "assoc"
     if re.search(r"标签|标识|说明书|警示语", t):
         return "assoc"
     if _TEST_HINT.search(no) or "测定" in t or "检验" in t:
@@ -500,6 +520,32 @@ class CfsaSpptAdapter:
         if not self._inited:
             self.f.session.post(self.base, data={"task": "index"}, timeout=30)
             self._inited = True
+
+    def health_check(self) -> tuple[bool, str]:
+        """探活：源整体宕机时快速返回，不要硬扛。
+
+        ★ 为什么必须探活（2026-11-14 实测）★
+        CFSA 的 nginx 在后端宕机时**对所有请求**返回 HTTP 502
+        （首页 task=index 和检索 task=indexSearch 都是 502，
+          响应体是 nginx 自带的 "Sorry, the page you are looking for
+          is currently unavailable"）。
+        TCP/TLS 握手是通的（<1 秒），所以光看网络是发现不了的。
+
+        而抓取路径上每个检索词要走 Fetcher.get(retries=3, timeout=40,
+        退避 10/30/90 秒) → 一个词最坏约 130 秒。
+        SRC-05 有 60 个检索词 → 42 分钟，把 daily_check 的 900 秒
+        抓取预算全烧在**第一个源**上，后面的 SRC-01/02/06/07/08/11、
+        公告、勘误一个都跑不到。
+
+        先花 1 秒探一次活，挂了就立刻跳过这个源，把预算留给还能用的源。
+        """
+        try:
+            r = self.f.session.post(self.base, data={"task": "index"}, timeout=20)
+        except Exception as e:                       # noqa: BLE001
+            return False, f"{type(e).__name__}: {str(e)[:60]}"
+        if r.status_code != 200:
+            return False, f"HTTP {r.status_code}"
+        return True, "ok"
 
     def search(self, keyword: str, type_code: str = "") -> list[Standard]:
         """按标准号或名称检索标准文本。"""

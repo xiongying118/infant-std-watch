@@ -338,11 +338,15 @@ def _laws_literals():
                 url=esc(x["url"]), org=esc(x["org"]), note=esc(x["note"]),
                 scene=esc(x["scene"])))
     laws_lit = "[\n" + "\n".join(rows) + "\n]"
+    # ★ 2026-12-11 按官方四大类（用户提供口径）★
+    #   通用标准 / 产品标准 / 生产经营规范标准 / 检验方法与规程标准
+    #   体系标准、关联标准保留（用户「这两个不用改」）。
     cats_lit = ("[\n"
                 '  {k:"all",name:"全部"},\n'
+                '  {k:"general",name:"通用标准"},\n'
                 '  {k:"product",name:"产品标准"},\n'
-                '  {k:"test",name:"检测标准"},\n'
-                '  {k:"prod",name:"生产标准"},\n'
+                '  {k:"prod",name:"生产经营规范标准"},\n'
+                '  {k:"test",name:"检验方法与规程标准"},\n'
                 '  {k:"sys",name:"体系标准"},\n'
                 '  {k:"assoc",name:"关联标准"}\n]')
     return laws_lit, cats_lit
