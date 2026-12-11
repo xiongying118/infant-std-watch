@@ -1539,3 +1539,50 @@ span.lr-dyn:empty{display:inline-block;min-width:90px;min-height:14px;
 .twrap table.cost-sum th:nth-child(5){width:14%}
 .twrap table.cost-sum th:nth-child(6){width:16%}
 .twrap table.cost-sum th:nth-child(7){width:12%}
+
+/* ================= 今日更新条（2026-12-11）=================
+   首页「今日待办」里的一条状态带：今天有没有新增/换版/勘误。
+   配色按语义分三档：有更新=橙、无更新=绿、未检查=灰。
+   移动端规则写在文件最末尾（本项目铁律：覆盖必须靠后）。 */
+.today-bar{
+  display:flex; gap:12px; align-items:flex-start;
+  padding:12px 14px; margin-bottom:14px;
+  border:1px solid var(--line); border-left:4px solid #94a3b8;
+  border-radius:10px; background:#f8fafc;
+}
+.today-bar .tb-ic{font-size:18px;line-height:1.35;flex:none}
+.today-bar .tb-main{flex:1;min-width:0}
+.today-bar .tb-t{font-size:13.5px;font-weight:700;color:#0f172a;line-height:1.5}
+.today-bar .tb-s{font-size:12.5px;color:#475569;margin-top:4px;line-height:1.65;word-break:break-word}
+.today-bar .tb-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.today-bar .tb-meta{font-size:11.5px;color:#64748b;white-space:nowrap}
+.today-bar.ok{border-left-color:#15803d;background:#f0fdf4}
+.today-bar.ok .tb-t{color:#166534}
+.today-bar.hi{border-left-color:#c2410c;background:#fff7ed}
+.today-bar.hi .tb-t{color:#9a3412}
+.today-bar.mute{border-left-color:#94a3b8;background:#f8fafc}
+
+/* 页面开着时检测到新结果 */
+.newdata-tip{
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  margin-bottom:12px;padding:10px 14px;border-radius:9px;
+  background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;
+  font-size:13px;font-weight:600;
+}
+.newdata-tip:hover{background:#dbeafe}
+
+/* 今日更新明细（dlg 内） */
+.tb-list{max-height:56vh;overflow:auto}
+.tb-list .tb-sec{margin:12px 0 6px;font-size:12.5px;color:#334155}
+.tb-list .tb-sec:first-child{margin-top:0}
+.tb-list .tb-row{font-size:12.5px;line-height:1.75;color:#0f172a;padding-left:2px}
+.tb-list .tb-row a{color:#1d4ed8;text-decoration:none}
+.tb-list .tb-row a:hover{text-decoration:underline}
+
+@media (max-width:640px){
+  .today-bar{flex-wrap:wrap;padding:11px 12px;gap:9px}
+  .today-bar .tb-side{flex-direction:row;align-items:center;justify-content:space-between;
+    width:100%;gap:8px;margin-top:2px}
+  .today-bar .tb-meta{white-space:normal}
+  .today-bar .tb-side .btn{flex:none}
+}

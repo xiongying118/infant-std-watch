@@ -1831,6 +1831,11 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg
       <!-- ★ 2026-11-08 用户「后面这两个卡片删了，前面四个卡片放在同一行」：
            删掉「现行有效标准 348」「法规与体系 42」，余下 4 张合并成一行 4 列。
            手机 ≤900px 仍为 2 列 2 行（见 theme.css 末尾 #v-home .grid.kpi4）。 -->
+      <!-- ★ 2026-12-11 用户：「有换版或新版发布更新的提醒，我需要当天就能知道」★
+           原来四张卡全是「未来 N 天」的倒计时，今天刚发布的标准看不出来。
+           这条由 renderTodayBar() 用 RUNSTATE.today 渲染（数据由 build_runstate.py 算）。 -->
+      <div id="todayBar" class="today-bar hide"></div>
+
       <div class="grid g4 kpi4" style="margin-bottom:16px">
         <div class="kpi jump" data-kpi="soon365" role="button" tabindex="0"><span class="go">直达 →</span><div class="k">一年内要换版<span class="knote">（通则引用标准）</span></div><div class="v" id="kpiSoon365">—</div><div class="d" id="kpiSoon365d">仅通则引用标准</div></div>
         <div class="kpi warn jump" data-kpi="erata20" role="button" tabindex="0"><span class="go">直达 →</span><div class="k">20 天内勘误/修改单<span class="knote">（通则引用标准）</span></div><div class="v" id="kpiErata20">—</div><div class="d" id="kpiErata20d">仅通则引用标准</div></div>
@@ -2309,7 +2314,7 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg
   </div>
 </div>
 
-<script src="data.js?v=20261128e"></script>
+<script src="data.js?v=20261211a"></script>
 <!-- ★ 全站输入防抖（2026-11-02）★ 必须排在所有组件之前：
      oninput 触发的整块重绘会把正在编辑的输入框销毁 → 焦点丢失、
      光标回开头、页面高度变 → 抖动。这个脚本全局兜底。 -->
@@ -4920,7 +4925,129 @@ function renderErataRemind(){
     + '<a href="#alerts" onclick="curAlertLvl=\'erata\'">查看全部勘误/修改单 →</a></div>';
 }
 
+
+/* ================= 今日更新条（2026-12-11 用户要求）=================
+   用户原话：「有换版或新版发布更新的提醒，我需要的是当天能实时知道有没更新」。
+   原来首页四张卡全是「未来 N 天要换版」的倒计时 —— 今天刚发布的标准在倒计时里
+   是「一年内」，看不出「今天新增了什么」。这里直接用 RUNSTATE.today
+   （build_runstate.py 比最近两份快照算出来的）显示当天的变化。
+   ------------------------------------------------------------ */
+function _cnDate(d){
+  const p = n => (n<10?"0":"") + n;
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+}
+function renderTodayBar(){
+  const el = $("#todayBar");
+  if(!el) return;
+  const rs = (window.STDWATCH_DATA || {}).RUNSTATE || {};
+  const td = rs.today || {};
+  const today = _cnDate(new Date());
+  const nNew = td.nNew || 0, nChg = td.nChanged || 0, nEr = td.nErata || 0;
+  const total = nNew + nChg + nEr;
+  const at = (td.at || "").slice(11, 16);          // 18:56
+  const isToday = td.date === today;
+
+  let cls = "today-bar mute", icon = "🕗", title = "", sub = "", meta = "";
+  if(isToday && total > 0){
+    cls = "today-bar hi"; icon = "🔔";
+    title = "今日有更新：" + [nNew ? ("新增 " + nNew + " 项标准") : "",
+                             nChg ? ("变更 " + nChg + " 项") : "",
+                             nEr  ? ("新增 " + nEr + " 条勘误/修改单") : ""]
+                            .filter(Boolean).join("、");
+    const names = (td.new || []).slice(0, 3).map(x =>
+        x.no + (x.imp ? "（" + x.imp + " 实施）" : ""));
+    sub = names.join(" · ") + ((td.new || []).length > 3 ? " 等" : "");
+    meta = (at ? at + " 完成" : "") + " · 下次 " + (rs.nextRun || "").slice(5, 16);
+  } else if(isToday){
+    cls = "today-bar ok"; icon = "✅";
+    title = "今日已检查，官方无新增 / 换版 / 勘误";
+    sub = "各官方源均已核对（标准清单 " + ((STD && STD.length) || 0) + " 条）";
+    meta = (at ? at + " 完成" : "") + " · 下次 " + (rs.nextRun || "").slice(5, 16);
+  } else {
+    title = "今日尚未检查";
+    sub = rs.lastRun ? ("上次检查：" + rs.lastRun + "（" + (rs.lastRunDetail || "") + "）")
+                     : "从未运行";
+    meta = "计划：" + (rs.schedule || "");
+  }
+
+  el.className = cls;
+  el.innerHTML = `
+    <div class="tb-ic">${icon}</div>
+    <div class="tb-main">
+      <div class="tb-t">${title}</div>
+      ${sub ? `<div class="tb-s">${sub}</div>` : ""}
+    </div>
+    <div class="tb-side">
+      <div class="tb-meta">${meta}</div>
+      ${total > 0 ? `<button class="btn sm pri" onclick="showTodayDetail()">查看明细 →</button>` : ""}
+    </div>`;
+}
+function showTodayDetail(){
+  const rs = (window.STDWATCH_DATA || {}).RUNSTATE || {};
+  const td = rs.today || {};
+  const byNo = {};
+  (STD || []).forEach(x => byNo[x.no] = x);
+  const link = no => (byNo[no] && byNo[no].url)
+      ? `<a href="${byNo[no].url}" target="_blank" rel="noopener noreferrer">${no}</a>` : no;
+  const sec = [];
+  if((td.new||[]).length){
+    sec.push(`<div class="tb-sec"><b>新增标准（${td.nNew}）</b></div>` +
+      td.new.map(x => `<div class="tb-row">+ ${link(x.no)} ${escHtml(x.title||"")}
+        ${x.imp ? `<span class="muted">· ${x.imp} 实施</span>` : ""}</div>`).join(""));
+  }
+  if((td.changed||[]).length){
+    sec.push(`<div class="tb-sec"><b>状态/实施日期变更（${td.nChanged}）</b></div>` +
+      td.changed.map(x => `<div class="tb-row">~ ${link(x.no)}
+        <span class="muted">${escHtml(x.from||"")} → ${escHtml(x.to||"")}</span></div>`).join(""));
+  }
+  if((td.erata||[]).length){
+    sec.push(`<div class="tb-sec"><b>新增勘误/修改单（${td.nErata}）</b></div>` +
+      td.erata.map(x => `<div class="tb-row">• ${link(x.no)} ${escHtml(x.sec||"")}
+        <span class="muted">· ${escHtml(x.date||"")} ${x.kind==="MOD"?"修改单":"勘误"}</span></div>`).join(""));
+  }
+  if(!sec.length) sec.push(`<div class="muted">本次检查没有新增或变更。</div>`);
+  dlg({
+    kind: total_kind(td),
+    title: "今日更新明细" + (td.at ? "（" + td.at + "）" : ""),
+    body: `<div class="tb-list">${sec.join("")}</div>`,
+    buttons: [{t: "知道了", cls: "pri"}]
+  });
+}
+function total_kind(td){
+  return ((td.nNew||0)+(td.nChanged||0)+(td.nErata||0)) > 0 ? "warn" : "info";
+}
+
+/* ★ 页面开着时的「实时」提示（2026-12-11）★
+   数据是静态 data.js，云端跑完才更新。这里每 3 分钟轻量取一次 data.js 的
+   lastRun 字段：只要变了就提示「有新检查结果」，不用等用户自己刷新。
+   （只读文本、不 eval、不替换现页面数据 —— 避免执行到一半的状态。） */
+let _rsSeen = ((window.STDWATCH_DATA||{}).RUNSTATE||{}).lastRun || "";
+function pollRunstate(){
+  fetch("data.js?t=" + Date.now(), {cache: "no-store"})
+    .then(r => r.text())
+    .then(t => {
+      const m = t.match(/lastRun:"([^"]+)"/);
+      if(!m || !m[1] || m[1] === _rsSeen || m[1] === "从未运行") return;
+      if(m[1] === ((window.STDWATCH_DATA||{}).RUNSTATE||{}).lastRun) return;
+      _rsSeen = m[1];
+      const el = $("#todayBar");
+      if(!el) return;
+      const tip = document.getElementById("newDataTip");
+      if(tip) return;
+      const div = document.createElement("div");
+      div.id = "newDataTip";
+      div.className = "newdata-tip";
+      div.innerHTML = `<span>🔔 检测到新的检查结果（${m[1].slice(11)}），点此刷新查看</span>`;
+      div.onclick = () => location.reload();
+      el.parentNode.insertBefore(div, el);
+    })
+    .catch(() => {});
+}
+setTimeout(pollRunstate, 6000);
+setInterval(pollRunstate, 180000);
+
 function renderHome(){
+  renderTodayBar();
   renderErata();
   renderRefDigest();
   renderErataRemind();

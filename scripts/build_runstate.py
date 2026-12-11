@@ -26,6 +26,7 @@
 
 设计原则：**宁可显示"未运行"，也不显示假的"已检查"**。
 """
+import glob
 import io
 import json
 import os
@@ -55,7 +56,11 @@ DATAJS = os.path.join(ROOT, "prototype", "data.js")
 # 如需改回一天两次：cron 改 '7,17 1,9 * * *'，
 # _CRON_HOURS 改 [1, 9]，SCHEDULE 改 "每日 09:07 / 17:07"。
 # 三处必须一起改。
-_CRON_HOURS = [1]         # UTC 小时
+# ★ 2026-12-11 错峰：UTC 22:07 / 00:07 = 北京 06:07 / 08:07 ★
+#   原来 UTC 01:07（北京 09:07）撞全球 Actions 高峰期，实测触发延迟逐日累积
+#   （11-27 09:32 → 12-10 15:11 UTC，晚 14 小时）。cron 已同步改为
+#   '7 22 * * *' + '7 0 * * *'（兜底那次若当天已跑过会在 job 里跳过）。
+_CRON_HOURS = [22, 0]     # UTC 小时
 _CRON_MINUTE = 7
 _CRON_UTC_OFFSET = 8      # UTC+8
 
@@ -151,11 +156,149 @@ def mtime(p):
     return t + timedelta(hours=_CRON_UTC_OFFSET - _local_utc_offset_hours())
 
 
+def _failed_sources_recent(window_h: float = 36.0) -> list[tuple[str, str]]:
+    """最近窗口内抓取失败的源（读 crawler 写的 source_health.json）。
+
+    ★ 为什么必须有这个（2026-11-14 实测）★
+    原来 healthy 只看「快照文件的 mtime」：
+      - 上次抓取在 36 小时内 → healthy = true
+      - 下次 cron 没过期 → healthy = true
+    于是出现假阳性：**某个源整个挂掉**，它的快照还是上次那版（mtime 早就旧了，
+    但只要别的源今天更新过，latest 就是今天的 → healthy 仍为 true）。
+    更隐蔽的是：抓取失败时别的脚本（fetch_wanted 合并点名标准）
+    还会**改动那个源的快照文件**，把 mtime 刷成今天 —— 
+    2026-11-14 就是这样：CFSA 全站 502，页面却显示「健康 正常」。
+
+    页面显示的「健康」是给实验室看的承诺：
+    「查过了，确实没变更」≠「根本没查成」。
+    所以只要有源在最近 36 小时内抓取失败，就必须如实标出来。
+    """
+    p = os.path.join(DATA, "source_health.json")
+    if not os.path.exists(p):
+        return []
+    try:
+        h = json.load(io.open(p, encoding="utf-8"))
+    except Exception:                                # noqa: BLE001
+        return []
+    out = []
+    now = now_cn()
+    for code, st in (h or {}).items():
+        try:
+            fails = int(st.get("fails", 0))
+            ts = st.get("last_fail", "")
+        except Exception:                            # noqa: BLE001
+            continue
+        if fails < 1 or not ts:
+            continue
+        try:
+            d = datetime.fromisoformat(ts)
+        except ValueError:
+            continue
+        # source_health 存的是本机时间（naive），now_cn() 也是北京时间基准
+        if d.tzinfo is not None:
+            d = d.replace(tzinfo=None)
+        if (now - d).total_seconds() / 3600 <= window_h:
+            out.append((code, ts))
+    return sorted(out)
+
+
+def _snap_files(code):
+    d = os.path.join(SNAP, code)
+    if not os.path.isdir(d):
+        return []
+    return sorted(glob.glob(os.path.join(d, "*.json")))
+
+
+def _jload(p):
+    try:
+        return json.load(io.open(p, encoding="utf-8"))
+    except Exception:                                    # noqa: BLE001
+        return None
+
+
+def today_delta(latest=None):
+    """最近一次抓取 vs 上一次：新增标准 / 状态变更 / 新增勘误。
+
+    ★ 为什么要它（2026-12-11 用户要求）★
+      「有换版或新版发布更新的提醒，我需要的是当天能实时知道有没更新」——
+      页面原来只有「未来 90 天 / 一年内」这种倒计时卡，
+      而当天刚发布、刚入库的标准在倒计时里看不见。
+      快照本来就按天存档（data/snapshots/SRC-xx/YYYYMMDD_HHMMSS.json），
+      直接比最近两份就有答案，不需要额外维护历史。
+
+    ★ 口径 ★
+      new     = 本次快照有、上次没有的标准号（今天新入库/新发布）
+      changed = 两次都在，但 status / 实施日期 / 标题 变了
+      erata   = 勘误快照新增条目（按 标准号+章节+日期 去重）
+    """
+    out = {"date": "", "at": "", "nNew": 0, "nChanged": 0, "nErata": 0,
+           "new": [], "changed": [], "erata": []}
+    if latest:
+        out["date"] = latest.strftime("%Y-%m-%d")
+        out["at"] = latest.strftime("%Y-%m-%d %H:%M")
+
+    new_items, chg_items = [], []
+    for code in ("SRC-05", "SRC-01", "SRC-02", "SRC-06", "SRC-07"):
+        fs = _snap_files(code)
+        if len(fs) < 2:
+            continue
+        a, b = _jload(fs[-2]), _jload(fs[-1])
+        if not isinstance(a, dict) or not isinstance(b, dict):
+            continue
+        for k in sorted(set(b) - set(a)):
+            v = b[k] if isinstance(b[k], dict) else {}
+            new_items.append({
+                "no": v.get("std_no") or k, "title": v.get("title", ""),
+                "imp": v.get("implement_date", ""), "pub": v.get("publish_date", ""),
+                "src": code})
+        for k in set(a) & set(b):
+            va, vb = a[k], b[k]
+            if not isinstance(va, dict) or not isinstance(vb, dict):
+                continue
+            if ((va.get("status"), va.get("implement_date"), va.get("title"))
+                    != (vb.get("status"), vb.get("implement_date"), vb.get("title"))):
+                chg_items.append({
+                    "no": vb.get("std_no") or k,
+                    "from": va.get("status", ""), "to": vb.get("status", ""),
+                    "imp": vb.get("implement_date", "")})
+
+    # 同一标准号可能在多个源出现 → 去重（保留先出现的）
+    def dedup(items):
+        seen, res = set(), []
+        for x in items:
+            if x["no"] in seen:
+                continue
+            seen.add(x["no"])
+            res.append(x)
+        return res
+
+    new_items = dedup(new_items)
+    chg_items = dedup(chg_items)
+
+    ef = sorted(glob.glob(os.path.join(SNAP, "erata", "*.json")))
+    erata_items = []
+    if len(ef) >= 2:
+        a, b = _jload(ef[-2]) or [], _jload(ef[-1]) or []
+        key = lambda x: (x.get("no"), x.get("sec"), x.get("erataDate"))   # noqa: E731
+        ka = {key(x) for x in a if isinstance(x, dict)}
+        for x in b:
+            if isinstance(x, dict) and key(x) not in ka:
+                erata_items.append({"no": x.get("no", ""), "sec": x.get("sec", ""),
+                                    "date": x.get("erataDate", ""), "kind": x.get("kind", "")})
+        erata_items = erata_items[:12]
+
+    out["new"] = new_items[:12]
+    out["changed"] = chg_items[:12]
+    out["erata"] = erata_items
+    out["nNew"], out["nChanged"], out["nErata"] = len(new_items), len(chg_items), len(erata_items)
+    return out
+
+
 def collect():
     """读真实文件，算出运行状态。返回可直接注入页面的 dict。"""
     out = {"schedule": SCHEDULE, "sources": [], "extras": [],
            "lastRun": "", "nextRun": "", "everRan": False,
-           "lastRunDetail": "", "healthy": True}
+           "lastRunDetail": "", "healthy": True, "failedSources": []}
 
     # ---- 各源快照 ----
     latest = None
@@ -239,6 +382,19 @@ def collect():
         out["lastRunDetail"] = "无任何快照文件"
         out["nextRun"] = "需先手动执行一次"
         out["healthy"] = False
+
+    # ---- 源抓取失败 → 如实标为不健康 ----
+    #   「健康」的含义是「所有官方源都按时查过了」。
+    #   任何一个源挂掉，剩下的源查得再干净也不能算健康：
+    #   实验室看到「正常」会以为「查过了，确实没变更」，
+    #   而实际是那个源根本没查成 —— 这正是本项目最危险的失败模式。
+    # 最近一次抓取带来的变化（新增标准 / 变更 / 新勘误）
+    out["today"] = today_delta(latest)
+
+    failed = _failed_sources_recent()
+    if failed:
+        out["failedSources"] = [{"code": c, "lastFail": t} for c, t in failed]
+        out["healthy"] = False
     return out
 
 
@@ -248,16 +404,16 @@ def _next_cron_cn(latest_cn):
     cron 是 UTC `7,17 1,9 * * *`，即 UTC 01:07 / 09:07，
     换算成北京时间是 09:07 / 17:07。
     """
-    cand = []
+    # ★ 2026-12-11：先换算成**北京小时**再构造 datetime ★
+    #   原来直接 h+8，UTC 22 时变成 30 → ValueError: hour must be in 0..23。
+    #   现在 _CRON_HOURS 有 [22, 0] 两个 UTC 点，必须先取模。
+    cn_hours = sorted(set((h + _CRON_UTC_OFFSET) % 24 for h in _CRON_HOURS))
     for day in (0, 1, 2):
         d = (latest_cn + timedelta(days=day)).date()
-        for h in _CRON_HOURS:
-            # UTC 小时 + 8=北京时间；UTC 01:07 -> 09:07，09:07 -> 17:07
-            cand.append(datetime(d.year, d.month, d.day,
-                                 h + _CRON_UTC_OFFSET, _CRON_MINUTE))
-    for c in sorted(cand):
-        if c > latest_cn:
-            return c
+        for bh in cn_hours:
+            c = datetime(d.year, d.month, d.day, bh, _CRON_MINUTE)
+            if c > latest_cn:
+                return c
     return latest_cn + timedelta(days=1)
 
 
@@ -271,6 +427,16 @@ def build_logs(st) -> list:
     """
     rows = []
     now = now_cn()
+    # ★ 失败源排最前面 ★
+    #   页面日志是用户判断「今天到底查没查」的依据。
+    #   失败信息必须排在成功信息前面，否则用户看到一堆 ok，
+    #   就会以为「今天全查过了，没变更」—— 而实际有个源根本没查成。
+    for f in st.get("failedSources", []):
+        # failedSources 里是 dict（code/lastFail），不是元组
+        code = f.get("code", "")
+        ts = (f.get("lastFail", "") or "").replace("T", " ")[:19]
+        rows.append([ts, "er",
+                     "[%s] 本次抓取失败，该源数据沿用上一版（不是「官方没有变更」）" % code])
     for code, fn in SRC_FILES.items():
         p = os.path.join(SNAP, fn)
         t = mtime(p)
@@ -293,10 +459,15 @@ def build_logs(st) -> list:
             continue
         n = st["srcCount"].get(fn, 0)
         rows.append([t.strftime("%Y-%m-%d %H:%M:%S"), "ok", LOG_TEXT[fn] % n])
-    # 倒序（新的在上），页面显示最近 20 条
-    # "—" 排最后（无快照的源，提示性质的）
-    rows.sort(key=lambda r: (r[0] == "—", r[0]))
-    return rows[::-1][:20]
+    # 排序：**失败行固定置顶**，其余按时间倒序，"—"（无快照）排最后
+    #   失败行必须置顶：它的时间戳比本轮成功行早（失败发生在抓取开始时），
+    #   按时间排就会被压到一堆 ok 下面，用户扫一眼只看到"今天全 ok"，
+    #   正好错过最关键的那条信息。
+    failed = [r for r in rows if r[1] == "er"]
+    normal = [r for r in rows if r[1] != "er"]
+    normal.sort(key=lambda r: (r[0] == "—", r[0]))
+    normal = normal[::-1]
+    return (failed + normal)[:20]
 
 
 def esc(s) -> str:
@@ -323,6 +494,10 @@ def render(st) -> str:
     logs = ",".join(
         '["%s","%s","%s"]' % (esc(r[0]), r[1], esc(r[2]))
         for r in st.get("logs", []))
+    td = st.get("today") or {}
+    failed = ",".join(
+        '{code:"%s", lastFail:"%s"}' % (esc(x["code"]), esc(x["lastFail"]))
+        for x in st.get("failedSources", []))
     head = (
         "/* ===== 运行状态（由 scripts/build_runstate.py 从真实快照生成）=====\n"
         "   ★ 不要手改 ★ 每次抓取后跑：\n"
@@ -340,7 +515,14 @@ def render(st) -> str:
         '  nextRun:"%s",\n'
         "  everRan:%s,\n"
         "  healthy:%s,\n"
+        "  failedSources:[%s],\n"
         "  sources:[\n%s\n  ],\n"
+        "  today:{\n"
+        "  date:\"%s\", at:\"%s\", nNew:%d, nChanged:%d, nErata:%d,\n"
+        "  new:[%s],\n"
+        "  changed:[%s],\n"
+        "  erata:[%s]\n"
+        "  },\n"
         "  extras:[\n%s\n  ],\n"
         "  logs:[%s]\n"
         "};\n"
@@ -349,7 +531,20 @@ def render(st) -> str:
         esc(st["nextRun"]),
         "true" if st["everRan"] else "false",
         "true" if st["healthy"] else "false",
-        srcs, exs, logs,
+        failed,
+        srcs,
+        esc(td.get("date", "")), esc(td.get("at", "")),
+        td.get("nNew", 0), td.get("nChanged", 0), td.get("nErata", 0),
+        ",\n".join('    {no:"%s", title:"%s", imp:"%s", pub:"%s", src:"%s"}' % (
+            esc(x.get("no", "")), esc(x.get("title", "")), esc(x.get("imp", "")),
+            esc(x.get("pub", "")), esc(x.get("src", ""))) for x in td.get("new", [])),
+        ",\n".join('    {no:"%s", from:"%s", to:"%s", imp:"%s"}' % (
+            esc(x.get("no", "")), esc(x.get("from", "")), esc(x.get("to", "")),
+            esc(x.get("imp", ""))) for x in td.get("changed", [])),
+        ",\n".join('    {no:"%s", sec:"%s", date:"%s", kind:"%s"}' % (
+            esc(x.get("no", "")), esc(x.get("sec", "")), esc(x.get("date", "")),
+            esc(x.get("kind", ""))) for x in td.get("erata", [])),
+        exs, logs,
     )
     return head + body
 
@@ -437,7 +632,10 @@ def main() -> int:
     print("  上次检查  {}".format(st["lastRun"]
                                    + "（{}）".format(st["lastRunDetail"])))
     print("  下次检查  {}".format(st["nextRun"]))
-    print("  健康      {}".format("正常" if st["healthy"] else "★ 已逾期/未运行"))
+    print("  健康      {}".format("正常" if st["healthy"] else "★ 有源抓取失败/未按时检查"))
+    for x in st.get("failedSources", []):
+        print("    ✗ {:<10} 最近失败 {} —— 该源数据沿用上一版"
+              .format(x["code"], x["lastFail"]))
     print("  各源：")
     for x in st["sources"]:
         n = x["count"]
@@ -449,7 +647,13 @@ def main() -> int:
         print("    {:<8} {:<10} {:<26} {}".format(
             x["label"], "{} 条".format(n) if n >= 0 else "损坏",
             x["file"], x["mtime"] or "无快照"))
-    if not st["healthy"]:
+    if st.get("failedSources"):
+        print()
+        print("  ⚠ 页面会显示「有官方源没查到」——")
+        print("    这不是调度问题，是那个源本身访问不到（宕机/限流/改接口）。")
+        print("    该源的数据沿用上一版，期间的新标准/换版/勘误可能漏了。")
+        print("    修好源之后重跑一次即可：python scripts/daily_check.py")
+    elif not st["healthy"]:
         print()
         print("  ⚠ 页面会显示「未按时检查」。要恢复每日自动检查，见 README：")
         print("    python scripts/daily_check.py          （计划任务每天 07:00 调它）")

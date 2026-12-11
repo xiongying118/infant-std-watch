@@ -72,11 +72,15 @@ def seg(txt, key):
     ★ 必须做括号配平，不能用 find(']') ★
       数组里有嵌套对象和字符串，字符串里还可能有 ']'。
     """
-    head = "  %s: [" % key
-    i = txt.find(head)
+    # ★ 2026-12-11：支持对象段（RUNSTATE 是 {..} 不是 [..]）★
+    i = txt.find("  %s: [" % key)
+    open_ch, close_ch = "[", "]"
+    if i < 0:
+        i = txt.find("  %s: {" % key)
+        open_ch, close_ch = "{", "}"
     if i < 0:
         return None
-    j = txt.find("[", i + len("  %s: " % key))
+    j = txt.find(open_ch, i + len("  %s: " % key))
     depth = 0
     quote = None
     esc = False
@@ -91,9 +95,9 @@ def seg(txt, key):
                 quote = None
         elif ch in "\"'`":
             quote = ch
-        elif ch == "[":
+        elif ch == open_ch:
             depth += 1
-        elif ch == "]":
+        elif ch == close_ch:
             depth -= 1
             if depth == 0:
                 return (i, j + 1)
