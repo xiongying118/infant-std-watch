@@ -4647,7 +4647,27 @@ function renderRefDigest(){
   //   页面上就出现两行一模一样的条目（用户 2026-10-03 截图指出）。
   //   SOONPOOL 由 build_refgroups.py 预先去重，一个标准号一行，
   //   同一标准被多个检测对象引用时用 so 字段合并显示"用于哪些检测"。
-  const soon = (SOONPOOL||[]).slice().sort((a,b)=>a.d-b.d);
+  /* ★ 2026-12-11 用户：「为什么这里是 5，那里又是 6」★
+     黄框原来读 SOONPOOL（构建时算好的静态池，只有 5 条），
+     而 KPI 卡是 STD 实算（6 条）—— 两套口径，数字必然对不上。
+     改成**同一个函数**算，黄框与 KPI 永远一致；SOONPOOL 只在实算为空时兜底。 */
+  const soon = (function(){
+    const set = kpiRefNos();
+    const byNo = {};
+    REFGROUPS.forEach(g=>g.items.forEach(x=>{
+      const k = erataScopeKey(x.no||"");
+      if(!byNo[k]) byNo[k] = x.subject || x.no || "";
+    }));
+    const arr = [];
+    STD.forEach(s=>{
+      const d = daysTo(s.imp);
+      if(s.impState !== "即将实施" || d === null || d > 365) return;
+      const k = erataScopeKey(s.no);
+      if(!set.has(k)) return;
+      arr.push({no:s.no, d:d, imp:s.imp, so: byNo[k] || ""});
+    });
+    return arr.length ? arr.sort((a,b)=>a.d-b.d) : (SOONPOOL||[]).slice().sort((a,b)=>a.d-b.d);
+  })();
 
   // 兜底：万一 SOONPOOL 缺失（旧版数据），退回按标准号去重的即时汇总
   if (!soon.length){
