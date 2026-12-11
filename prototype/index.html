@@ -4692,10 +4692,15 @@ function renderRefDigest(){
   if (soon.length){
     html += `<div class="notice warn" style="margin-bottom:12px"><span>⏳</span><div>
       <b>${soon.length} 项标准在一年内换版</b>，作业文件需要提前排期切换：
-      <div style="margin-top:6px">${soon.slice(0,6).map(x=>
-        `<div style="margin:3px 0"><span class="mono">${x.no}</span> ·
-         <span class="muted">用于${(x.so||"").split("｜").join("、")}</span> ·
-         <b>还有 ${x.d} 天</b>（${x.imp} 实施）</div>`).join("")}</div>
+      <div style="margin-top:6px">${soon.slice(0,6).map(x=>{
+        /* ★ 2026-12-11 用户：这里要像勘误黄框一样显示标准全名 ★
+           原来只有号 + 用途（"用于黄曲霉毒素B族和G族"），
+           检测员看不出是哪个标准、什么名字。名称从 STD 按号取。 */
+        const t = (STD.find(y=>y.no.replace(/\s+/g,"")===x.no.replace(/\s+/g,"")) || {}).title || "";
+        return `<div style="margin:4px 0"><span class="mono">${x.no}</span>${t?` ${t}`:""}
+         <span class="muted">· 用于${(x.so||"").split("｜").join("、")}</span> ·
+         <b>还有 ${x.d} 天</b>（${x.imp} 实施）</div>`;
+      }).join("")}</div>
       ${soon.length>6?`<div class="muted" style="margin-top:4px">另有 ${soon.length-6} 项，<a href="#refs">查看全部</a></div>`:""}
     </div></div>`;
   }
