@@ -369,7 +369,7 @@ a:hover{color:var(--brand);text-decoration:none}
 .erata-line{margin:3px 0;font-size:12.5px;line-height:1.7;overflow-wrap:anywhere}
 .erata-line a{color:var(--brand);text-decoration:none}
 /* 2026-11-07：勘误提醒里的标准全称（完整显示，不截断） */
-.erata-name{color:var(--ink2);font-weight:600;overflow-wrap:anywhere}
+.erata-name{color:var(--brand-3);font-weight:600;overflow-wrap:anywhere}
 /* 2026-11-07：KPI 标题里的口径备注，跟主标题同色、弱一档 */
 .kpi .k .knote{font-size:10.5px;font-weight:600;letter-spacing:0;color:currentColor;
   opacity:.72;white-space:normal;overflow-wrap:anywhere}

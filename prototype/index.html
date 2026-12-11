@@ -2312,7 +2312,7 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg
      光标回开头、页面高度变 → 抖动。这个脚本全局兜底。 -->
 <script src="focus.js"></script>
 <!-- ★ 视觉重设计（2026-11-01）★ 深墨蓝 + 翡翠金 · 必须放在最后才能覆盖旧样式 -->
-<link rel="stylesheet" href="theme.css?v=20261211b">
+<link rel="stylesheet" href="theme.css?v=20261211c">
 <!-- ★ 用户状态持久化（2026-11-01）★ 必须排在 workbench.js 之前 -->
 <script src="store.js"></script>
 <!-- ★ 删除权限与二次确认（2026-11-03）★
@@ -4697,7 +4697,13 @@ function renderRefDigest(){
            原来只有号 + 用途（"用于黄曲霉毒素B族和G族"），
            检测员看不出是哪个标准、什么名字。名称从 STD 按号取。 */
         const t = (STD.find(y=>y.no.replace(/\s+/g,"")===x.no.replace(/\s+/g,"")) || {}).title || "";
-        return `<div style="margin:4px 0"><span class="mono">${x.no}</span>${t?` ${t}`:""}
+        /* ★ 2026-12-11 用户：标准号和名称用链接那种蓝（--brand-3 #315FA6）醒目，
+             并做成可点（进标准详情），与勘误黄框一致。 */
+        return `<div style="margin:4px 0">
+         <a class="mono" href="javascript:void(0)" onclick="openDetail('${x.no}')"
+            style="color:var(--brand-3);font-weight:600;text-decoration:none">${x.no}</a>
+         ${t?`<a href="javascript:void(0)" onclick="openDetail('${x.no}')"
+            style="color:var(--brand-3);font-weight:600;text-decoration:none">${t}</a>`:""}
          <span class="muted">· 用于${(x.so||"").split("｜").join("、")}</span> ·
          <b>还有 ${x.d} 天</b>（${x.imp} 实施）</div>`;
       }).join("")}</div>
