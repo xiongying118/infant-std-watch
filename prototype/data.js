@@ -838,10 +838,10 @@ window.STDWATCH_DATA = {
    note:"非国标，标准委检索库不收录 · 认可评审依据"}],
   /* ---- RUNSTATE ---- */
   RUNSTATE: {
-  schedule:"每日 09:07",
+  schedule:"每日 06:07 / 08:07",
   lastRun:"2026-12-11 18:56",
-  lastRunDetail:"0.1 小时前",
-  nextRun:"2026-12-12 09:07",
+  lastRunDetail:"0.4 小时前",
+  nextRun:"2026-12-12 06:07",
   everRan:true,
   healthy:true,
   failedSources:[],
@@ -854,6 +854,13 @@ window.STDWATCH_DATA = {
   {code:"SRC-08", file:"SRC-08_latest.json", count:58, mtime:"2026-11-22 11:42"},
   {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-11 18:55"}
   ],
+  today:{
+  date:"2026-12-11", at:"2026-12-11 18:56", nNew:2, nChanged:0, nErata:0,
+  new:[    {no:"GB 2762-2026", title:"食品安全国家标准 食品中污染物限量", imp:"2027-12-01", pub:"2026-12-01", src:"SRC-05"},
+    {no:"GB 5009.3-2026", title:"食品安全国家标准 食品中水分的测定", imp:"2027-06-01", pub:"2026-12-01", src:"SRC-05"}],
+  changed:[],
+  erata:[]
+  },
   extras:[
   {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-11 18:55"},
   {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-11 18:55"}
