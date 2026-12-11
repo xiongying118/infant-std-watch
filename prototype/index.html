@@ -2370,6 +2370,16 @@ if(!window.STDWATCH_DATA){
 /* ================= 模拟数据（原型用，正式版由官方源抓取回填） ================= */
 const STD = (window.STDWATCH_DATA && window.STDWATCH_DATA.STD) || [];
 
+/* ★ 官方链接兜底（2026-12-11 用户截图：点「官方在线阅读」出来一坨 JSON）★
+   cfsa 的 `db?task=indexSearch&isLength=…` 是**数据接口**，浏览器直接显示 JSON。
+   数据层已改生成 `db?task=index&keyword=<号>`（可正常渲染的检索页），
+   这里再兜一层：万一云端旧数据或别的源又给了接口地址，打开前自动换掉。 */
+(function normalizeOfficialUrls(){
+  const fix = u => (u || "").replace(
+    /\/db\?task=indexSearch[^#]*?keyword=([^&]+)/, "/db?task=index&keyword=$1");
+  STD.forEach(x => { if(x.url) x.url = fix(x.url); });
+})();
+
 /* ===== 体系标准与法律法规（静态清单，人工核对，仅给官方查询入口，不存条文）===== */
 const LAWS = (window.STDWATCH_DATA && window.STDWATCH_DATA.LAWS) || [];
 /* 一级分类：按标准性质分；每个一级下还有二级细分（规则见 detect_rules.py） */
@@ -2504,8 +2514,9 @@ function isCfsaPost(url){
   return /[?&]type=2/.test(u) && /[?&]guid=/.test(u);
 }
 
-const CFSA_SEARCH = q => "https://sppt.cfsa.net.cn:8086/db?task=indexSearch"
-  + "&isLength=9999&num_tn=99&standard_type=&keyword="
+/* ★ 2026-12-11 修：原来用 indexSearch（数据接口，浏览器打开是 JSON 乱码）★
+   改用 `task=index&keyword=`，与「官方勘误记录」同一个可渲染检索页。 */
+const CFSA_SEARCH = q => "https://sppt.cfsa.net.cn:8086/db?task=index&keyword="
   + encodeURIComponent(String(q||"").replace(/\s+/g,""));
 /* ★ 官方「标准勘误」检索页（2026-11-05）★
    num_tn=4 就是平台上的「标准勘误」那个 tab。
@@ -5338,6 +5349,11 @@ const SUB_ORDER = [
   /^理化与物理指标/, /^品质与加工理化指标/, /^加工污染物/,
   /^食品接触材料/, /^方法与验证/, /^掺假与异物/, /^咖啡因与茶/
 ];
+/* 产品标准列表的置顶顺序（用户 2026-12-11 点名）：
+   GB 10765 婴儿配方食品 → 10766 较大婴儿 → 10767 幼儿配方食品 → 19644 乳粉和调制乳粉，
+   这四条必须排在最前，其余按细类顺序走。 */
+const PROD_PIN = ["GB 10765-2021", "GB 10766-2021", "GB 10767-2021", "GB 19644-2024"];
+
 function subRank(s){
   for(let i=0;i<SUB_ORDER.length;i++) if(SUB_ORDER[i].test(s)) return i;
   return 99;
@@ -5372,6 +5388,18 @@ function renderList(kw){
   let rows = curSub==="all" ? base : (subs[curSub]||[]);
   if(kpiFocus && KPI_FOCUS[kpiFocus]) rows = rows.filter(KPI_FOCUS[kpiFocus].test);
   if(kw) rows = rows.filter(s=>(s.no+s.title).toUpperCase().includes(kw.toUpperCase()));
+  /* ★ 产品标准：点名四条置顶（2026-12-11）★ */
+  if(curCat === "product" && !curStdSort){
+    rows = rows.slice().sort((a,b)=>{
+      const ia = PROD_PIN.indexOf(a.no), ib = PROD_PIN.indexOf(b.no);
+      if(ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      if((a.sub||"") !== (b.sub||"")){
+        const d = subRank(a.sub||"") - subRank(b.sub||"");
+        if(d) return d;
+      }
+      return a.no < b.no ? -1 : (a.no > b.no ? 1 : 0);
+    });
+  }
   if(curStdSort==="imp") rows = rows.slice().sort((a,b)=>{
     const av=a.imp||"9999", bv=b.imp||"9999"; return av<bv?-1:av>bv?1:0;
   });

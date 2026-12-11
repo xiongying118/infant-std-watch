@@ -373,13 +373,18 @@ def official_url_for(no: str, title: str = "") -> str:
     q = re.sub(r"\s+", "", no or "")
     if not q:
         return "https://sppt.cfsa.net.cn:8086/db?task=index"
-    return ("https://sppt.cfsa.net.cn:8086/db?task=indexSearch&isLength=9999"
-            "&num_tn=99&standard_type=&keyword=" + urllib.parse.quote(q))
+    # ★ 2026-12-11 修：原来给的是 `task=indexSearch&isLength=9999…`★
+    #   那是**数据接口**，浏览器打开直接显示一坨 JSON（用户截图：点「官方在线阅读」
+    #   出来 `[{"CODE":"GB 1903.80-2025","FJ":[...`）。实测
+    #   `db?task=index&keyword=<号>` 才是能正常渲染的检索页（HTML）。
+    return "https://sppt.cfsa.net.cn:8086/db?task=index&keyword=" + urllib.parse.quote(q)
 
 
 # 库里已有的、但**不带任何定位信息**的 cfsa 链接（=站点首页）
 _UselessUrl = re.compile(r"^https?://sppt\.cfsa\.net\.cn(?::\d+)?/db"
                          r"(?:\?task=index)?$")
+# ★ 返回 JSON 的接口地址也算「等于没给」（2026-12-11）★
+_BadJsonUrl = re.compile(r"/db\?task=indexSearch")
 
 
 def pick_official_url(no: str, title: str, stored: str = "") -> str:
@@ -393,7 +398,7 @@ def pick_official_url(no: str, title: str, stored: str = "") -> str:
       → 必须用正则识别「这个值虽然非空，但等于没给」。
     """
     s = (stored or "").strip()
-    if s and not _UselessUrl.match(s):
+    if s and not _UselessUrl.match(s) and not _BadJsonUrl.search(s):
         return s
     return official_url_for(no, title)
 

@@ -62,6 +62,10 @@ TARGETS = [
     # 2026-10-06 用户截图点名：保健食品良好生产规范。
     # 库里完全没有，CFSA 核实为GB 17405-2025 现行。
     "17405",
+    # ★ 2026-12-11 按「食品安全国家标准体系框架」核查补漏 ★
+    #   通用标准框架里的 GB 31650（兽药残留限量）、GB 9685（接触材料添加剂使用）
+    #   库里一直没有 → 通用类只能凑到 13 项，补齐后才与框架对得上。
+    "31650", "9685",
 ]
 
 
@@ -99,8 +103,25 @@ def main() -> int:
 
     added: dict[str, dict] = {}
 
+    # ★★ 探活：CFSA 宕机时别把时间预算全烧在它身上 ★★
+    #   2026-11-14 实测：CFSA nginx 全站 502（首页和检索接口都挂），
+    #   本脚本每个 TARGET 走 Fetcher.get(retries=3, 退避 10/30/90 秒)
+    #   → 一个词 130 秒 × 14 个词 ≈ 30 分钟，
+    #   daily_check 只给 180 秒预算 → **在第 1 段就被 kill**，
+    #   第 2 段（GB/T 体系标准，走标准委接口，跟 CFSA 完全无关）根本没开始。
+    #   后果：GB/T 22000-2006 / GB/T 22003-2017 / GB/T 27320-2010
+    #   这 3 本「点名标准」当天没被补回快照 → 下一轮重建 data.js 时
+    #   它们从现行清单里消失（监控覆盖面静默缩小）。
+    #   先探一次活，不可用就跳过第 1 段，第 2 段照常跑。
+    sppt_alive = True
+    probe = getattr(sppt, "health_check", None)
+    if callable(probe):
+        sppt_alive, why = probe()
+        if not sppt_alive:
+            print("  CFSA 不可用（{}），跳过食安国标补抓，只跑 GB/T 体系标准".format(why))
+
     # ---- 1) 食品安全国标（CFSA 主源）----
-    for kw in TARGETS:
+    for kw in (TARGETS if sppt_alive else []):
         try:
             for r in sppt.search(kw):
                 if not r.std_no:
