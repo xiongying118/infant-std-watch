@@ -403,6 +403,52 @@ def pick_official_url(no: str, title: str, stored: str = "") -> str:
     return official_url_for(no, title)
 
 
+def _version_index(std: dict):
+    """主号 → [(年份, 完整标准号)]，用于推断「被代替」的旧版。
+
+    ★ 2026-12-12 用户：「这里的换版影响有很多都不是首版的啊，它有旧版的」★
+      页面上「被代替」列一直是空的 → 前端统一显示「首次发布，无旧版」，
+      连 GB 7718-2025（代替 GB 7718-2011）、GB 2762-2026（代替 2762-2025）
+      这种明确换版的标准也被标成"首次发布"。
+      根因：sync 的模板把 `replace:""` **写死**，从来没填过；
+      CFSA 列表接口也不返回 replaces 字段。
+      → 用库内同主号的历史版本推断：同主号、年份更早、取最新的一版。
+    """
+    idx: dict[str, list] = {}
+    for no in std:
+        m = re.match(r"^(.*)-(\d{4})$", (no or "").strip())
+        if not m:
+            continue
+        base = m.group(1).replace(" ", "")
+        idx.setdefault(base, []).append((int(m.group(2)), no))
+    return idx
+
+
+def _pick_replace(v: dict, no: str, idx: dict) -> str:
+    """被代替标准：源站有就用源站的，否则按同主号旧版推断。
+
+    ★ 空列表也是"没有" ★ 快照里大量条目存的是 `"replaces": []`，
+      原来写成 `(v.get("replaces") or [""])[0]` →
+      `[] or [""]` 得到 [""]，取 [0] 就是空串，**永远不会落到推断分支**，
+      实测 382 条里只有 17 条带上被代替。
+    """
+    r = v.get("replaces")
+    if isinstance(r, list):
+        r = next((x for x in r if x), "")
+    r = (r or "").strip()
+    return r or _prev_version(no, idx)
+
+
+def _prev_version(no: str, idx: dict) -> str:
+    m = re.match(r"^(.*)-(\d{4})$", (no or "").strip())
+    if not m:
+        return ""
+    base = m.group(1).replace(" ", "")
+    y = int(m.group(2))
+    older = [x for x in idx.get(base, []) if x[0] < y]
+    return max(older)[1] if older else ""
+
+
 def main():
     std = load()
     audit = audit_validity(std)
@@ -413,6 +459,7 @@ def main():
     # 清单是给检测员"现在该执行哪一版"用的，塞满已废止版本反而会照着错版本做。
     dead = []
     rows = []
+    vidx = _version_index(std)
     for no, v in std.items():
         a = audit.get(no, {})
         validity = a.get("validity") or (v.get("status") or "现行")
@@ -450,6 +497,8 @@ def main():
             "imp": v.get("implement_date") or "",
             "url": pick_official_url(no, v.get("title") or "",
                                        v.get("official_url") or ""),
+            # 被代替：源站给了就用源站的，否则按同主号旧版推断
+            "replace": _pick_replace(v, no, vidx),
         })
     rows.sort(key=lambda x: (x["cat"], x["sub"], x["no"]))
 
@@ -458,11 +507,12 @@ def main():
         lines.append(
             '  {{no:"{no}",title:"{title}",cat:"{cat}",sub:"{sub}",status:"{st}",'
             'impState:"{impState}",newer:"{newer}",pub:"{pub}",imp:"{imp}",dead:"",'
-            'replace:"",by:"",url:"{url}",dl:false,chg:"",why:"",acts:[]}},'.format(
+            'replace:"{replace}",by:"",url:"{url}",dl:false,chg:"",why:"",acts:[]}},'.format(
                 no=esc(r["no"]), title=esc(r["title"]), cat=r["cat"],
                 sub=esc(r["sub"]),
                 st=esc(r["status"]), impState=esc(r["impState"]),
-                newer=esc(r["newer"]), pub=r["pub"], imp=r["imp"], url=r["url"]))
+                newer=esc(r["newer"]), pub=r["pub"], imp=r["imp"], url=r["url"],
+                replace=esc(r.get("replace") or "")))
     std_lit = "[\n" + "\n".join(lines) + "\n]"
     laws_lit, cats_lit = _laws_literals()
     body = ("const STD = " + std_lit + "\n"
