@@ -81,6 +81,14 @@ def put(content_bytes, msg):
 
 def main():
     keys = sys.argv[1:] or ["STD"]
+    # ★ 2026-12-13 用户：「同样的错误你不能设置规则避免重复犯吗」★
+    #   推送前强制自检，任何一条不过直接中止，不再靠"下次注意"。
+    chk = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "pre_push_check.py"),
+                          "--strict"], capture_output=True, text=True, encoding="utf-8")
+    print(chk.stdout.strip()[-1500:])
+    if chk.returncode != 0:
+        print("[x] 自检未通过，已中止推送")
+        return 1
     cache = os.path.join(ROOT, "prototype", "_remote_data.js")
     if not download(cache):
         return 1

@@ -61,7 +61,7 @@ def load():
          "e:(d.ERATA||[]).length,g:(d.REFGROUPS||[]).length,"
          "today:(d.RUNSTATE&&d.RUNSTATE.today)||null,"
          "erata:(d.ERATA||[]).map(x=>[x.no,x.erataDate,x.stdName||'']),"
-         "refs:(d.REFGROUPS||[]).map(g=>[g.g,(g.items||[]).map(i=>[i.no,i.olds||'',i.validity||''])]),"
+         "refs:(d.REFGROUPS||[]).map(g=>[g.g,(g.items||[]).map(i=>[i.no,i.olds||'',i.validity||'',i.altsSoon||''])]),"
          "std:(d.STD||[]).map(s=>[s.no,s.status,s.impState,s.imp])}))",
          DATA],
         capture_output=True, text=True, encoding="utf-8")
@@ -105,6 +105,40 @@ def check_erata_recent(d):
         warn("近 20 天没有勘误 —— 若快照里其实有，就是 KPI 口径出问题了")
 
 
+def check_erata_vs_snapshot(d):
+    """快照里有近 20 天勘误 → data.js 里必须也有。
+
+    ★ 2026-12-13 真实事故：远端 ERATA 段被覆盖成 61 条（少了 12-01 的修改单），
+      而本地快照 62 条 —— 页面「20 天内勘误」从 1 变 0，用户直接看到"勘误不见了"。
+      只检查"ERATA >= 60"是拦不住的，必须跟快照逐条对齐。
+    """
+    print("\n[3b] 勘误段与快照对齐")
+    import datetime as dt
+    snap_p = os.path.join(ROOT, "data", "snapshots", "erata_latest.json")
+    try:
+        snap = json.load(io.open(snap_p, encoding="utf-8"))
+    except Exception:                                   # noqa: BLE001
+        warn("读不到 erata_latest.json，跳过")
+        return
+    today = dt.date.today()
+    def near(lst, key):
+        out = []
+        for x in lst:
+            dv = x.get(key) or ""
+            try:
+                if (today - dt.date.fromisoformat(dv[:10])).days <= 20:
+                    out.append(x.get("no"))
+            except Exception:                           # noqa: BLE001
+                continue
+        return out
+    sn = near(snap, "erataDate")
+    dn = near([{"no": x[0], "erataDate": x[1]} for x in d["erata"]], "erataDate")
+    if len(dn) < len(sn):
+        bad("快照近 20 天有 %d 条勘误，data.js 只有 %d 条 —— 段被旧版覆盖了" % (len(sn), len(dn)))
+    else:
+        ok("近 20 天勘误 快照 %d 条 / data.js %d 条，一致" % (len(sn), len(dn)))
+
+
 def check_olds(d):
     print("\n[4] 「已替代」必须有依据、且只留一条、不串对象")
     pooled = os.path.join(ROOT, "data", "official_relations.json")
@@ -123,7 +157,8 @@ def check_olds(d):
 
     cnt = 0
     for gname, items in d["refs"]:
-        for no, olds, validity in items:
+        for it in items:
+            no, olds, validity = it[0], it[1], it[2]
             if not olds:
                 continue
             cnt += 1
@@ -168,9 +203,18 @@ def check_kpi(d):
     print("\n[6] KPI 与数据实算一致（防口径打架）")
     import datetime as dt
     today = dt.date.today()
+    # 与页面 kpiRefNos() 同口径：items ∪ altsSoon ∪ 通用标准(general)
     refs = set()
     for _, items in d["refs"]:
-        for no, _, _ in items:
+        for it in items:
+            refs.add(str(it[0]).replace(" ", ""))
+            if len(it) > 3 and it[3]:
+                for m in re.findall(r"GB\/?T?\s*[\d.]+-\d{4}", str(it[3])):
+                    refs.add(m.replace(" ", ""))
+    # 通用标准（cat 不在 dump 里，用号段判断）
+    GEN = re.compile(r"^(GB\s*(?:2760|2761|2762|2763|29921|31607|31650|14880|26687|9685|4806\.1|7718|28050|13432|29924))")
+    for no, st, impstate, imp in d["std"]:
+        if GEN.match(no.replace("  ", " ")):
             refs.add(no.replace(" ", ""))
     soon = []
     for no, st, impstate, imp in d["std"]:
@@ -197,6 +241,7 @@ def main():
     check_size(d)
     check_today(d)
     check_erata_recent(d)
+    check_erata_vs_snapshot(d)
     check_olds(d)
     check_versions()
     check_kpi(d)
