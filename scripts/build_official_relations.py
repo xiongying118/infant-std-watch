@@ -65,7 +65,19 @@ def main():
                     except Exception:          # noqa: BLE001
                         pass
 
-    out = {"status": status, "replaces": replaces, "newer": newer}
+    # ★ 2026-12-13 用户：「这个替代的是 5413.21，我们是婴幼儿食品和乳品」★
+    #   GB 5413.21-2010 是个「多元素一起测」的老方法，被**多个** GB 5009.x 分项替代
+    #   （钙 5009.92 / 铁 5009.90 / 锌 5009.14 / 铜 5009.13 / 锰 5009.242 / 镁 5009.241…），
+    #   而 5009.241（镁）的官方原文里**没写** 5413.21（只写了肉制品的 9695.21）。
+    #   所以 newer 必须保留**全部**替代者，refgroups 才能反查回 5413.21。
+    newer_all = {}
+    for code, olds in replaces.items():
+        for o in olds:
+            newer_all.setdefault(o, [])
+            if code not in newer_all[o]:
+                newer_all[o].append(code)
+    out = {"status": status, "replaces": replaces, "newer": newer,
+           "newer_all": newer_all}
     json.dump(out, io.open(OUT, "w", encoding="utf-8", newline="\n"),
               ensure_ascii=False, indent=1)
     print("状态 %d 条 | 代替关系 %d 条 | 反推「被替代」%d 条"

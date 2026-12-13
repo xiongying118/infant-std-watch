@@ -357,6 +357,27 @@ def _off_replaces():
     return out
 
 
+def _off_newer_all():
+    p = os.path.join(BASE, "..", "data", "official_relations.json")
+    try:
+        return json.load(io.open(p, encoding="utf-8")).get("newer_all") or {}
+    except Exception:                                   # noqa: BLE001
+        return {}
+
+
+def _off_manual():
+    """人工确认表：{标准号: [被替代的旧版]}"""
+    p = os.path.join(BASE, "..", "data", "manual_relations.json")
+    if not os.path.exists(p):
+        return {}
+    try:
+        d = json.load(io.open(p, encoding="utf-8")).get("replaces") or {}
+        return {k.replace(" ", ""): (v.get("olds") or []) for k, v in d.items()
+                if isinstance(v, dict)}
+    except Exception:                                   # noqa: BLE001
+        return {}
+
+
 def main():
     g = json.load(io.open(os.path.join(DATA, "general_refs.json"), encoding="utf-8"))
     details = g.get("details") or {}
@@ -482,9 +503,21 @@ def main():
             #   「已替代：GB 5009.224-2016（α-淀粉酶）…」—— 同组推断串到别的对象了。
             #   规矩改成：**官方原文优先；没有官方记录时只认「同主号、更早年份」**，
             #   绝不跨对象凑。宁可少列一条，也不能列错。
+            # ★ 2026-12-13 用户：「这个替代的是 5413.21，我们是婴幼儿食品和乳品」★
+            #   候选三路取并集：官方原文 replaces + 反向「谁替代了 5413.21」+ 人工确认表
+            #   然后**优先 5413 系列**（婴幼儿食品和乳品专用），没有再按年份取最新。
             _orep = _off_replaces()
-            olds = (_orep.get(r["std_no"])
-                    or _orep.get(str(r["std_no"]).replace(" ", "")) or [])
+            _no = str(r["std_no"])
+            cand = list(_orep.get(_no) or _orep.get(_no.replace(" ", "")) or [])
+            _rev = _off_newer_all()
+            for old_no, news in _rev.items():
+                if _no.replace(" ", "") in [n.replace(" ", "") for n in news]:
+                    if old_no not in cand:
+                        cand.append(old_no)
+            for o in _off_manual().get(_no.replace(" ", ""), []):
+                if o not in cand:
+                    cand.append(o)
+            olds = cand
             if not olds:
                 import re as _re
                 _m = _re.match(r"^(.*)-(\d{4})$", str(r["std_no"]).strip())
@@ -503,7 +536,11 @@ def main():
             #   GB/T 5009.92-2003 是 2003 年的老版，早就没人用了；
             #   只留年份最新的那一个（= 真正在用的上一版）。
             if len(olds) > 1:
-                olds = sorted(olds, key=lambda o: -int(o.strip()[-4:]))[:1]
+                _p = [o for o in olds if o.replace(" ", "").startswith("GB5413")]
+                olds = _p[:1] if _p else sorted(
+                    olds, key=lambda o: -int(o.strip()[-4:]))[:1]
+            elif olds:
+                olds = olds[:1]
             # ★ 同一对象的其它现行方法也列出来 ★
             #   筛查法（GB/T 22400）和仲裁法（GB/T 22388）都有效，
             #   但用途不同 —— 界面要说清，不然会拿筛查法去出仲裁报告。
