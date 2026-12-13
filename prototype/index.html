@@ -4864,9 +4864,22 @@ let kpiFocus = null, kpiFocusPending = false;
 
 /* 通则引用标准号集合（「一年内要换版」第一行的口径）*/
 function kpiRefNos(){
+  /* ★ 2026-12-13 修：通则引用范围原来只取 REFGROUPS 的 items，
+       漏了两类 —— 结果「一年内换版」从 6 掉到 0、「20 天内勘误」从 1 掉到 0，
+       用户看到的就是"勘误又不见了"。补上：
+         ① items 的 altsSoon（即将换版的那一版，本身也在通则范围里）
+         ② 通用标准（限量/添加剂/标签/接触材料）—— 通则正文直接引用的就是它们 */
   const rg = (typeof REFGROUPS!=="undefined" && REFGROUPS) || [];
   const set = new Set();
-  rg.forEach(g=>(g.items||[]).forEach(it=>set.add(erataScopeKey(it.no))));
+  rg.forEach(g=>(g.items||[]).forEach(it=>{
+    set.add(erataScopeKey(it.no));
+    String(it.altsSoon||"").replace(/GB\/?T?\s*[\d.]+-\d{4}/g, m=>{
+      set.add(erataScopeKey(m)); return m;
+    });
+  }));
+  (typeof STD!=="undefined" ? STD : []).forEach(s=>{
+    if(s.cat === "general") set.add(erataScopeKey(s.no));
+  });
   return set;
 }
 /* 近 20 天（含今天）发布、且属于通则引用标准的勘误/修改单 */
