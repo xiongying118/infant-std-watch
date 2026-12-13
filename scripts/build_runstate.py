@@ -237,6 +237,12 @@ def today_delta(latest=None):
         out["date"] = latest.strftime("%Y-%m-%d")
         out["at"] = latest.strftime("%Y-%m-%d %H:%M")
 
+    # ★ 2026-12-13 用户：「这个都什么时候的了，你跟我说是今天更新的」★
+    #   SRC-06/07 是**公告类**源（"总局公告 2026年第34号"这类非标准号），
+    #   首次入库不等于今天发布 —— 2026-09-30 的公告被抓进来时被当成「今日新增标准」。
+    #   「今日更新」只认真正的标准号（GB / GB/T / JJF / JJG）。
+    std_no_re = re.compile(r"^(?:GB|GB/T|JJF|JJG)\s*\d")
+
     new_items, chg_items = [], []
     for code in ("SRC-05", "SRC-01", "SRC-02", "SRC-06", "SRC-07"):
         fs = _snap_files(code)
@@ -247,6 +253,8 @@ def today_delta(latest=None):
             continue
         for k in sorted(set(b) - set(a)):
             v = b[k] if isinstance(b[k], dict) else {}
+            if not std_no_re.match(str(v.get("std_no") or k).strip()):
+                continue          # 公告 / 部委文件 / 团标：不算标准新增
             new_items.append({
                 "no": v.get("std_no") or k, "title": v.get("title", ""),
                 "imp": v.get("implement_date", ""), "pub": v.get("publish_date", ""),
@@ -254,6 +262,8 @@ def today_delta(latest=None):
         for k in set(a) & set(b):
             va, vb = a[k], b[k]
             if not isinstance(va, dict) or not isinstance(vb, dict):
+                continue
+            if not std_no_re.match(str(vb.get("std_no") or k).strip()):
                 continue
             if ((va.get("status"), va.get("implement_date"), va.get("title"))
                     != (vb.get("status"), vb.get("implement_date"), vb.get("title"))):

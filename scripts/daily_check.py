@@ -221,6 +221,11 @@ def main() -> int:
     #   extract_data.py 只在「页面还是内嵌形态」时才抽取；
     #   数据外置后它只做校验，不会重新生成 STD。
     #   缺这一步 → 抓取结果永远进不了页面。
+    # ★ 2026-12-13 补：抓取不全时用历史快照的并集兜底 ★
+    #   实测 CFSA 检索页偶发分页/状态筛选变化，一次抓漏 GB 2762-2026 / GB 5009.3-2026
+    #   → 清单 382 掉到 363。历史快照里明明有这两条，并集一下就不会静默丢。
+    run("补回历史快照漏项", ["scripts/merge_snapshot_history.py", "--apply"],
+        allow_fail=True)
     run("重建标准清单", ["scripts/sync_std_to_proto.py"], allow_fail=True)
 
     # ★ 重建通则引用组 REFGROUPS（2026-10-07 补上）★
