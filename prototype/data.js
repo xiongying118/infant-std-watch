@@ -408,7 +408,7 @@ window.STDWATCH_DATA = {
     items:[
       {no:"GB 5009.5-2025", title:"食品安全国家标准 食品中蛋白质的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（453 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"蛋白质", alts:"", altsSoon:"", olds:"GB 5009.224-2016、GB 5009.5-2010、GB 5009.5-2016"},
       {no:"GB 5009.6-2025", title:"食品安全国家标准 食品中脂肪的测定", imp:"2026-03-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-03-02 实施（286 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"脂肪", alts:"", altsSoon:"", olds:"GB 5009.6-2016、GB 5413.3-2010"},
-      {no:"GB 5009.3-2016", title:"食品安全国家标准 食品中水分的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3574 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"水分", alts:"GB 5009.238-2016、GB 5009.236-2016", altsSoon:"", olds:"GB 5009.3-2010"},
+      {no:"GB 5009.3-2016", title:"食品安全国家标准 食品中水分的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3574 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"水分", alts:"GB 5009.238-2016、GB 5009.236-2016", altsSoon:"GB 5009.3-2026（还有 170 天实施（2027-06-01））", olds:"GB 5009.3-2010"},
       {no:"GB 5009.4-2016", title:"食品安全国家标准 食品中灰分的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3574 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"灰分", alts:"", altsSoon:"", olds:"GB 5009.4-2010"},
       {no:"GB 5009.168-2016", title:"食品安全国家标准 食品中脂肪酸的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3460 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"脂肪酸", alts:"", altsSoon:"GB 5009.168-2026（还有 248 天实施（2027-08-18））；GB 5413.36-2026（还有 248 天实施（2027-08-18））", olds:"GB 5413.27-2010"},
     ]
@@ -545,6 +545,7 @@ window.STDWATCH_DATA = {
   SOONPOOL: [
   {no:"GB 5009.22-2026", d:67, imp:"2027-02-18", so:"黄曲霉毒素B族和G族"},
   {no:"GB 5009.24-2026", d:67, imp:"2027-02-18", so:"黄曲霉毒素M族"},
+  {no:"GB 5009.3-2026", d:170, imp:"2027-06-01", so:"水分"},
   {no:"GB 5009.168-2026", d:248, imp:"2027-08-18", so:"脂肪酸"},
   {no:"GB 5413.36-2026", d:248, imp:"2027-08-18", so:"脂肪酸"},
 ],
@@ -886,7 +887,7 @@ window.STDWATCH_DATA = {
   {no:"CNAS-CL01-A001:2022", title:"检测和校准实验室能力认可准则在微生物检测领域的应用说明", kind:"CL", kindName:"认可准则", pub:"2022-12-26", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2024/art_7687a14d2585467488a995da9074aa88.html"},
   {no:"CNAS-CL01-A002:2020", title:"检测和校准实验室能力认可准则在化学检测领域的应用说明", kind:"CL", kindName:"认可准则", pub:"2020-12-18", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2024/art_8688f3a11fb7404ba643467d17187ea1.html"},
   {no:"CNAS-CL01-G001:2024", title:"检测和校准实验室能力认可准则的应用要求", kind:"CL", kindName:"认可准则", pub:"2024-07-03", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2024/art_72245f37cbac480697079c8cf78d8b4b.html"},
-  {no:"CNAS-CL01-G003:2021", title:"测量不确定度的要求（2023-1-1第一次修订）", kind:"CL", kindName:"认可准则", pub:"2023-01-09", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2024/art_69a6ecdcb8634b33ab6acbb6c335f56f.html"},
+  {no:"CNAS-CL01-G003:2021", title:"测量不确定度的要求（2026-11-25第二次修订）", kind:"CL", kindName:"认可准则", pub:"2026-12-01", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2026/art_bf21e8591d624d63bb326b3c617e452e.html"},
   {no:"CNAS-CL01-G005:2018", title:"检测和校准实验室能力认可准则在非固定场所检测活动中的应用说明", kind:"CL", kindName:"认可准则", pub:"2018-03-01", url:"https://www.cnas.org.cn/rkgf/sysrk/rkyyzz/art/2024/art_e8a801dc7a2e43c8bd97b772740dc3c0.html"},
   {no:"CNAS-CL01:2018", title:"检测和校准实验室能力认可准则（2019-2-20第一次修订）", kind:"CL", kindName:"认可准则", pub:"2021-01-13", url:"https://www.cnas.org.cn/rkgf/sysrk/jbrkzz/art/2024/art_db59dc4ccd6b43858080beacbd6b0dee.html"},
   {no:"CNAS-RL01:2025", title:"实验室认可规则", kind:"RL", kindName:"认可规则", pub:"2025-06-30", url:"https://www.cnas.org.cn/rkgf/sysrk/rkgz/zygz/art/2024/art_3c3b608317c74ecb97f881569c1ad63f.html"},
