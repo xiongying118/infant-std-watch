@@ -273,6 +273,11 @@ def main() -> int:
     run("展开引用范围", ["scripts/expand_refscope.py", "--daily"], allow_fail=True)
     run("生成勘误数据", ["scripts/build_erata_js.py"], allow_fail=True)
 
+    # ★ 2026-12-13 用户：「不是打算，是现在就列入核对来源之一」★
+    #   食品伙伴网（down.foodmate.net）作为第三核对源：
+    #   它有人工维护的「现行有效 5009 系列汇总」，正好补 CFSA 对 2022+ 新标准没有详情页的空档。
+    #   口径是「同主号最高年份是否一致」，只出差异报告，不自动改数据（伙伴网清单也可能滞后）。
+    run("伙伴网交叉核对", ["scripts/verify_foodmate.py", "--write"], allow_fail=True)
     run("生成运行状态", ["scripts/build_runstate.py"])
     run("抽出 data.js", ["scripts/extract_data.py"])
 

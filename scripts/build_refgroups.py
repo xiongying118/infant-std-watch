@@ -332,6 +332,31 @@ def _is_screening(title: str) -> bool:
     return bool(_SCREENING.search(title or ""))
 
 
+def _off_replaces():
+    """官方详情页「本标准代替 XXX」→ 可直接当「被替代的旧版」用。
+
+    ★ 2026-12-13 用户截图：通则页矿物组里
+        GB 5009.92-2016（钙）下面写「已替代：GB 5009.120-2016」——
+        5009.120 是**丙酸**的测定，跟钙毫无关系；
+        GB 5009.90-2016（铁）下面写「已替代：GB 5009.249-2016」同样张冠李戴。
+      根因：olds 原来是拿「同 subject 下所有 validity=已被替代 的版本」凑的，
+      subject 映射一错就串组。官方原文才是准的。
+    """
+    p = os.path.join(BASE, "..", "data", "official_relations.json")
+    if not os.path.exists(p):
+        return {}
+    try:
+        raw = json.load(io.open(p, encoding="utf-8")).get("replaces") or {}
+    except Exception:                                   # noqa: BLE001
+        return {}
+    # 快照里的 std_no 有的带空格、有的不带，两种键都放一份
+    out = {}
+    for k, v in raw.items():
+        out[k] = v
+        out[k.replace(" ", "")] = v
+    return out
+
+
 def main():
     g = json.load(io.open(os.path.join(DATA, "general_refs.json"), encoding="utf-8"))
     details = g.get("details") or {}
@@ -452,8 +477,26 @@ def main():
             if not r:
                 continue
             # 该对象下被替代的老版本，一并列出来（说清"不要用哪个"）
-            olds = [x["std_no"] for x in vs
-                    if byno.get(x["std_no"], {}).get("validity") == "已被替代"]
+            # ★ 官方「本标准代替 …」优先；没有官方记录的才回退到同组推断 ★
+            # ★ 2026-12-13 用户第二次抓图：GB 5009.5-2025（蛋白质）下面写着
+            #   「已替代：GB 5009.224-2016（α-淀粉酶）…」—— 同组推断串到别的对象了。
+            #   规矩改成：**官方原文优先；没有官方记录时只认「同主号、更早年份」**，
+            #   绝不跨对象凑。宁可少列一条，也不能列错。
+            _orep = _off_replaces()
+            olds = (_orep.get(r["std_no"])
+                    or _orep.get(str(r["std_no"]).replace(" ", "")) or [])
+            if not olds:
+                import re as _re
+                _m = _re.match(r"^(.*)-(\d{4})$", str(r["std_no"]).strip())
+                if _m:
+                    _base = _m.group(1).replace(" ", "")
+                    _y = int(_m.group(2))
+                    olds = [o for o in sorted(byno)
+                            if _re.match(r"^(.*)-(\d{4})$", o.strip())
+                            and _re.match(r"^(.*)-(\d{4})$", o.strip()).group(1).replace(" ", "") == _base
+                            and int(_re.match(r"^(.*)-(\d{4})$", o.strip()).group(2)) < _y
+                            and o != r["std_no"]]
+                    olds = sorted(olds, key=lambda o: -int(o.strip()[-4:]))
             olds = [o for o in olds if o and o != r["std_no"]]
             # ★ 同一对象的其它现行方法也列出来 ★
             #   筛查法（GB/T 22400）和仲裁法（GB/T 22388）都有效，
