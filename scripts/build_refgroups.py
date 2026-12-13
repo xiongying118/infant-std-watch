@@ -498,6 +498,12 @@ def main():
                             and o != r["std_no"]]
                     olds = sorted(olds, key=lambda o: -int(o.strip()[-4:]))
             olds = [o for o in olds if o and o != r["std_no"]]
+            # ★ 2026-12-13 用户：「只列最近替代的那个就行了，不需要替代的全部都列上去」★
+            #   GB 5009.92-2016 原来列「GB 5413.21-2010、GB/T 5009.92-2003」，
+            #   GB/T 5009.92-2003 是 2003 年的老版，早就没人用了；
+            #   只留年份最新的那一个（= 真正在用的上一版）。
+            if len(olds) > 1:
+                olds = sorted(olds, key=lambda o: -int(o.strip()[-4:]))[:1]
             # ★ 同一对象的其它现行方法也列出来 ★
             #   筛查法（GB/T 22400）和仲裁法（GB/T 22388）都有效，
             #   但用途不同 —— 界面要说清，不然会拿筛查法去出仲裁报告。
