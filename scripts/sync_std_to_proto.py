@@ -235,6 +235,24 @@ def _write_to_datajs(std_lit: str, laws_lit: str, cats_lit: str,
     return 0
 
 
+def _load_official():
+    """官方详情页核对结果（verify_official_status.py + build_official_relations.py 产出）。
+
+    ★ 2026-12-13 起，状态与替代关系**以官方详情页为准** ★
+      之前全靠推断：没替代记录的旧标准一律当"现行"（GB 5413.21-2010 早废止了还在清单里），
+      "谁替代我"用的字段还张冠李戴（GB 5009.92 被写成 5009.120）。
+      官方原文「本标准代替 XXX」是硬依据，且可反向得到「谁替代了我」。
+    """
+    p = os.path.join(BASE, "..", "data", "official_relations.json")
+    if not os.path.exists(p):
+        return {}, {}, {}
+    try:
+        d = json.load(io.open(p, encoding="utf-8"))
+        return d.get("status") or {}, d.get("replaces") or {}, d.get("newer") or {}
+    except Exception:                                   # noqa: BLE001
+        return {}, {}, {}
+
+
 def load():
     std = {}
     # ★ SRC-06/07/08 是公告与团标类源（2026-10-03 接入）★
@@ -457,6 +475,7 @@ def main():
     # 用户要求：标准清单里失效的不要放上来了。
     # 失效版本继续留在库里做 diff 基准（改了才知道），但不再进清单 ——
     # 清单是给检测员"现在该执行哪一版"用的，塞满已废止版本反而会照着错版本做。
+    OFF_STATUS, OFF_REPLACES, OFF_NEWER = _load_official()
     dead = []
     rows = []
     vidx = _version_index(std)
@@ -481,6 +500,10 @@ def main():
         src_status = (v.get("status") or "").strip()
         if src_status == "废止":
             validity = "已废止"
+        # ★ 官方详情页写的「废止」是硬事实，优先于推断 ★
+        off_st = (OFF_STATUS.get(no) or "").strip()
+        if "废止" in off_st:
+            validity = "已废止"
         if validity in ("已被替代", "已废止"):
             dead.append((no, a.get("newer") or "", v.get("title") or ""))
             continue
@@ -492,13 +515,15 @@ def main():
             "sub": sub_category(no, v.get("title") or "", cat),
             "status": validity,
             "impState": a.get("implement_state") or "日期待定",
-            "newer": a.get("newer") or "",
+            # 官方「本标准代替 XXX」反推出的替代者优先；推断值只在没有官方依据时兜底
+            "newer": OFF_NEWER.get(no) or a.get("newer") or "",
             "pub": v.get("publish_date") or "",
             "imp": v.get("implement_date") or "",
             "url": pick_official_url(no, v.get("title") or "",
                                        v.get("official_url") or ""),
             # 被代替：源站给了就用源站的，否则按同主号旧版推断
-            "replace": _pick_replace(v, no, vidx),
+            "replace": (",".join(OFF_REPLACES.get(no, [])[:3])
+                        or _pick_replace(v, no, vidx)),
         })
     rows.sort(key=lambda x: (x["cat"], x["sub"], x["no"]))
 
