@@ -535,10 +535,20 @@ def main():
             #   GB 5009.92-2016 原来列「GB 5413.21-2010、GB/T 5009.92-2003」，
             #   GB/T 5009.92-2003 是 2003 年的老版，早就没人用了；
             #   只留年份最新的那一个（= 真正在用的上一版）。
+            # ★ 2026-12-13 用户：「看到替代一大堆的，选择其中的是婴幼儿食品和乳品，或食品中」★
+            #   排序：① GB 5413 系列（婴幼儿食品和乳品专用）
+            #         ② 名称含「食品中」的 GB 5009 系列（通用食品方法，我们能直接用）
+            #         ③ 其它（肉与肉制品、粮油等，最后才考虑）
+            #   同级再按年份取最新。
             if len(olds) > 1:
-                _p = [o for o in olds if o.replace(" ", "").startswith("GB5413")]
-                olds = _p[:1] if _p else sorted(
-                    olds, key=lambda o: -int(o.strip()[-4:]))[:1]
+                def _rank(o):
+                    t = ((byno.get(o) or {}).get("title") or "")
+                    if o.replace(" ", "").startswith("GB5413"):
+                        return 0
+                    if "食品中" in t or "食品中" in o:
+                        return 1
+                    return 2
+                olds = sorted(olds, key=lambda o: (_rank(o), -int(o.strip()[-4:])))[:1]
             elif olds:
                 olds = olds[:1]
             # ★ 同一对象的其它现行方法也列出来 ★
