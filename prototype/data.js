@@ -854,32 +854,32 @@ window.STDWATCH_DATA = {
   /* ---- RUNSTATE ---- */
   RUNSTATE: {
   schedule:"每日 06:07 / 08:07",
-  lastRun:"2026-12-12 15:42",
+  lastRun:"2026-12-13 11:34",
   lastRunDetail:"0.1 小时前",
-  nextRun:"2026-12-13 06:07",
+  nextRun:"2026-12-14 06:07",
   everRan:true,
   healthy:true,
   failedSources:[],
   sources:[
-  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-12 15:34"},
-  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-12 15:42"},
-  {code:"SRC-05", file:"SRC-05_latest.json", count:393, mtime:"2026-12-12 15:42"},
-  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-12 15:34"},
-  {code:"SRC-07", file:"SRC-07_latest.json", count:1, mtime:"2026-12-12 15:35"},
+  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-13 11:31"},
+  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-13 11:34"},
+  {code:"SRC-05", file:"SRC-05_latest.json", count:393, mtime:"2026-12-13 11:34"},
+  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-13 11:31"},
+  {code:"SRC-07", file:"SRC-07_latest.json", count:1, mtime:"2026-12-13 11:31"},
   {code:"SRC-08", file:"SRC-08_latest.json", count:58, mtime:"2026-11-22 11:42"},
-  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-12 15:35"}
+  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-13 11:32"}
   ],
   today:{
-  date:"2026-12-12", at:"2026-12-12 15:42", nNew:0, nChanged:0, nErata:0,
+  date:"2026-12-13", at:"2026-12-13 11:34", nNew:0, nChanged:0, nErata:0,
   new:[],
   changed:[],
   erata:[]
   },
   extras:[
-  {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-12 15:36"},
-  {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-12 15:36"}
+  {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-13 11:32"},
+  {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-13 11:33"}
   ],
-  logs:[["2026-12-12 15:42:51","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 393 条"],["2026-12-12 15:42:51","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-12 15:36:31","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-12 15:36:01","ok","[公告] 收录 57 条发布公告"],["2026-12-12 15:35:59","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-12 15:35:05","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-12-12 15:34:58","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-12 15:34:49","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-11-22 11:42:53","ok","[SRC-08] 全国团体标准 抓取 58 条（仅作参考）"]]
+  logs:[["2026-12-13 11:34:24","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 393 条"],["2026-12-13 11:34:24","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-13 11:33:24","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-13 11:32:54","ok","[公告] 收录 57 条发布公告"],["2026-12-13 11:32:52","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-13 11:31:59","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-12-13 11:31:51","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-13 11:31:42","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-11-22 11:42:53","ok","[SRC-08] 全国团体标准 抓取 58 条（仅作参考）"]]
 },
   /* ---- CNASDOCS ---- */
   CNASDOCS: [
