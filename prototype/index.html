@@ -5427,6 +5427,17 @@ function renderList(kw){
   let rows = curSub==="all" ? base : (subs[curSub]||[]);
   if(kpiFocus && KPI_FOCUS[kpiFocus]) rows = rows.filter(KPI_FOCUS[kpiFocus].test);
   if(kw) rows = rows.filter(s=>(s.no+s.title).toUpperCase().includes(kw.toUpperCase()));
+  /* ★ 2026-12-13 用户：「关联公告按最近的日期排下去」★
+     关联标准（尤其"总局公告/工信部公告"）的号不是标准号，按字符串排会出现
+     "工信部公告 2026-11-16 → 总局公告 2025-02-24 → 2025-04-07" 这种乱序。
+     关联分类下默认按**发布日期降序**（最近的在前），同日按号降序。 */
+  if(curCat === "assoc" && !curStdSort){
+    rows = rows.slice().sort((a,b)=>{
+      const pa = a.pub || "", pb = b.pub || "";
+      if(pa !== pb) return pa < pb ? 1 : -1;
+      return (b.no||"") < (a.no||"") ? -1 : 1;
+    });
+  }
   /* ★ 产品标准：点名四条置顶（2026-12-11）★ */
   if(curCat === "product" && !curStdSort){
     rows = rows.slice().sort((a,b)=>{
