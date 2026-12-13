@@ -211,11 +211,7 @@ def check_kpi(d):
             if len(it) > 3 and it[3]:
                 for m in re.findall(r"GB\/?T?\s*[\d.]+-\d{4}", str(it[3])):
                     refs.add(m.replace(" ", ""))
-    # 通用标准（cat 不在 dump 里，用号段判断）
-    GEN = re.compile(r"^(GB\s*(?:2760|2761|2762|2763|29921|31607|31650|14880|26687|9685|4806\.1|7718|28050|13432|29924))")
-    for no, st, impstate, imp in d["std"]:
-        if GEN.match(no.replace("  ", " ")):
-            refs.add(no.replace(" ", ""))
+    # （已撤：通用标准不属「通则引用标准 67 项」范围内）
     soon = []
     for no, st, impstate, imp in d["std"]:
         if impstate != "即将实施" or not imp:

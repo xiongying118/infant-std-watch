@@ -4877,9 +4877,9 @@ function kpiRefNos(){
       set.add(erataScopeKey(m)); return m;
     });
   }));
-  (typeof STD!=="undefined" ? STD : []).forEach(s=>{
-    if(s.cat === "general") set.add(erataScopeKey(s.no));
-  });
+  /* ★ 2026-12-13 用户：「这里针对的是通则引用标准里的 67 项，不是里面的你放在这里干啥」★
+     上一步为了修 6→0 把 general（限量/标签）也塞了进来，结果 8 条里混进了
+     GB 7718-2025 / GB 28050-2025 —— 它们不在那 67 项里。撤掉，只留 67 项本身 + 它们的新版本。 */
   return set;
 }
 /* 近 20 天（含今天）发布、且属于通则引用标准的勘误/修改单 */
