@@ -224,6 +224,15 @@ def main() -> int:
     # ★ 2026-12-13 补：抓取不全时用历史快照的并集兜底 ★
     #   实测 CFSA 检索页偶发分页/状态筛选变化，一次抓漏 GB 2762-2026 / GB 5009.3-2026
     #   → 清单 382 掉到 363。历史快照里明明有这两条，并集一下就不会静默丢。
+    # ★ 2026-12-13 用户：「把缺的 21 项补上」→ 机制化：每天按发布日期补当天批次 ★
+    #   根因：SRC-05 的列表抓取只拿回一部分，同一天公告里的其它标准静默丢失
+    #   （2026-12-01 那批 23 项只入库 4 项）。现在每天对「今天/昨天/前天」三个发布日期
+    #   拉 CFSA 全量做比对，缺的直接写进快照。
+    import datetime as _dt
+    for _d in range(0, 3):
+        _date = (_dt.date.today() - _dt.timedelta(days=_d)).isoformat()
+        run("按发布日期补漏 %s" % _date,
+            ["scripts/fetch_by_date.py", _date, "--apply"], allow_fail=True)
     run("补回历史快照漏项", ["scripts/merge_snapshot_history.py", "--apply"],
         allow_fail=True)
     run("重建标准清单", ["scripts/sync_std_to_proto.py"], allow_fail=True)
