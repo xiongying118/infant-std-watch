@@ -28,6 +28,20 @@ from sources import guess_category  # noqa: E402
 # 只要"标准本体"：标准号里不带逗号、标题不是解读材料/公告
 STD_RE = re.compile(r"^(GB(?:/T)?\s*\d+(?:\.\d+)?-\d{4})$")
 
+# ★ 2026-12-13 用户：「我要的是与婴幼儿奶粉、乳粉与调制乳粉相关的标准」★
+#   第一版把当天公告的 23 项全补进来（明胶/果胶/糕点面包/熟肉/食用盐…），
+#   与婴配粉业务无关，用户要求删掉。以后补漏先过这张白名单。
+RELEVANT_RE = re.compile(
+    r"^GB\s*(?:"
+    r"1076[567]|19644|25191|19301|19302|25190|19645|5420|25192|19646|13102"
+    r"|11674|25595|31637|31638|31639|2716|15196"            # 婴配/乳粉/原料产品
+    r"|5009(?:\.\d+)?"                                    # 理化检测
+    r"|4789(?:\.\d+)?"                                    # 微生物检测
+    r"|5413(?:\.\d+)?"                                    # 婴幼儿食品和乳品检测
+    r"|2760|2761|2762|2763|29921|31607|14880|26687|9685|4806\.1"
+    r"|7718|28050|13432|29924|31650"                        # 通用标准
+    r")")
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -47,7 +61,7 @@ def main():
         json.dump(r.json(), io.open(ALL, "w", encoding="utf-8", newline="\n"),
                   ensure_ascii=False)
     rows = json.load(io.open(ALL, encoding="utf-8"))
-    picked = []
+    picked, skipped = [], []
     for x in rows:
         if not (x.get("PDATE") or "").startswith(a.date):
             continue
@@ -57,6 +71,9 @@ def main():
         if not m:
             continue                      # 公告 / 解读材料 / 多个号并列的行
         if "解读" in title or "公告" in title:
+            continue
+        if not RELEVANT_RE.match(m.group(1)):
+            skipped.append(m.group(1))
             continue
         picked.append({"no": m.group(1), "title": title,
                        "pub": x.get("PDATE"), "imp": x.get("SSRQ"),
@@ -71,6 +88,9 @@ def main():
     snap = json.load(io.open(p, encoding="utf-8"))
     have = {k.replace(" ", "") for k in snap}
     missing = [x for x in picked if x["no"].replace(" ", "") not in have]
+    if skipped:
+        print("\n（按「与婴配/乳粉相关」白名单跳过 %d 项：%s%s）"
+              % (len(skipped), "、".join(skipped[:6]), "…" if len(skipped) > 6 else ""))
     print("\n库里已有 %d 条，缺 %d 条" % (len(picked) - len(missing), len(missing)))
     for x in missing:
         print("  + %s %s" % (x["no"], x["title"][:40]))
