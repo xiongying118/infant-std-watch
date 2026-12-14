@@ -60,16 +60,21 @@ DATAJS = os.path.join(ROOT, "prototype", "data.js")
 #   原来 UTC 01:07（北京 09:07）撞全球 Actions 高峰期，实测触发延迟逐日累积
 #   （11-27 09:32 → 12-10 15:11 UTC，晚 14 小时）。cron 已同步改为
 #   '7 22 * * *' + '7 0 * * *'（兜底那次若当天已跑过会在 job 里跳过）。
-_CRON_HOURS = [22, 0]     # UTC 小时
+# ★ 2026-12-14 起 cron 是 `7 * * * *`（每小时一次，UTC :07 = 北京 :07）★
+#   单点 cron 丢一次就整天不跑（12-12 实测零触发），改每小时多给 24 次机会；
+#   抓到过之后其余时段由 job 内的「当日去重」30 秒跳过。
+_CRON_HOURS = list(range(24))     # UTC 小时：每小时
 _CRON_MINUTE = 7
 _CRON_UTC_OFFSET = 8      # UTC+8
 
 # 文案由上面两个常量拼出来，不再单独手写 —— 杜绝改了 cron 忘改文案
 _CRON_CN_HOURS = sorted((h + _CRON_UTC_OFFSET) % 24 for h in _CRON_HOURS)
-SCHEDULE = ("每日 " + " / ".join("%02d:%02d" % (h, _CRON_MINUTE)
-                                  for h in _CRON_CN_HOURS)
-            if len(_CRON_CN_HOURS) > 1
-            else "每日 %02d:%02d" % (_CRON_CN_HOURS[0], _CRON_MINUTE))
+SCHEDULE = ("每小时 :%02d（当天抓过就空跑跳过）" % _CRON_MINUTE
+            if len(_CRON_CN_HOURS) > 2
+            else ("每日 " + " / ".join("%02d:%02d" % (h, _CRON_MINUTE)
+                                       for h in _CRON_CN_HOURS)
+                  if len(_CRON_CN_HOURS) > 1
+                  else "每日 %02d:%02d" % (_CRON_CN_HOURS[0], _CRON_MINUTE)))
 
 # 源 → 快照文件（与 sources.py 的 ADAPTERS 对应）
 SRC_FILES = {
