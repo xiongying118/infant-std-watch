@@ -848,10 +848,10 @@ window.STDWATCH_DATA = {
    note:"非国标，标准委检索库不收录 · 认可评审依据"}],
   /* ---- RUNSTATE ---- */
   RUNSTATE: {
-  schedule:"每日 06:07 / 08:07",
+  schedule:"每小时 :07（当天抓过就空跑跳过）",
   lastRun:"2026-12-14 19:56",
-  lastRunDetail:"0.0 小时前",
-  nextRun:"2026-12-15 06:07",
+  lastRunDetail:"0.1 小时前",
+  nextRun:"2026-12-14 20:07",
   everRan:true,
   healthy:true,
   failedSources:[],
