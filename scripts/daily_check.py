@@ -59,6 +59,26 @@ console.log('OK  STD=' + d.STD.length + '  LAWS=' + d.LAWS.length
 """
 
 
+def bump_data_ver():
+    """data.js 重写后自动升 index.html 里的 ?v=（否则浏览器一直吃旧缓存）。
+
+    ★ 2026-12-14 事故：自检直接拦下推送 —— data.js 是今天生成的，
+      但 index.html 里还写着 20261213a，用户端看到的还是昨天的数据。
+      缓存版本号必须跟着数据走，不能靠人记得改。
+    """
+    import datetime as _dt
+    import re as _re
+    p = os.path.join(BASE, "..", "prototype", "index.html")
+    if not os.path.exists(p):
+        return
+    s = io.open(p, encoding="utf-8").read()
+    ver = _dt.date.today().strftime("%Y%m%d") + "a"
+    new, n = _re.subn(r"data\.js\?v=\d{8}[a-z]?a?", "data.js?v=" + ver, s)
+    if n and new != s:
+        io.open(p, "w", encoding="utf-8", newline="\n").write(new)
+        print("   缓存版本号 → data.js?v=%s" % ver)
+
+
 def run(name, args, allow_fail=False, timeout=None):
     """跑一个步骤。timeout 为 None 表示不限时长。"""
     print()
@@ -288,6 +308,7 @@ def main() -> int:
     #   口径是「同主号最高年份是否一致」，只出差异报告，不自动改数据（伙伴网清单也可能滞后）。
     run("伙伴网交叉核对", ["scripts/verify_foodmate.py", "--write"], allow_fail=True)
     run("生成运行状态", ["scripts/build_runstate.py"])
+    bump_data_ver()
     run("抽出 data.js", ["scripts/extract_data.py"])
 
     if not verify():
