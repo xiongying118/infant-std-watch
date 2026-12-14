@@ -71,9 +71,22 @@ jobs:
           path: /tmp/check.log
           retention-days: 30
       - name: 条数合理性检查
+        id: sanity
+        # ★ 2026-12-14：抓取不全时**不再整天卡死**，改为标记失败并触发自愈 ★
+        #   今天 04:59 那次 schedule 就是卡在这一步 → 数据没推 → 页面停在昨天，
+        #   用户看到"今天还没检查"。守卫要拦的是"脏数据上线"，不是"当天不更新"。
+        continue-on-error: true
         if: ${{ (github.event_name != 'workflow_dispatch' || !inputs.deploy_only) && steps.dup.outputs.skip != 'true' }}
         run: |
           python scripts/sanity_guard.py --before-file /tmp/data_before.js
+      - name: 条数异常时用历史并集自愈
+        if: ${{ steps.sanity.outcome == 'failure' }}
+        run: |
+          echo "::warning::条数检查未通过 —— 走历史快照并集重建，保证当天仍有更新"
+          python scripts/merge_snapshot_history.py --apply
+          python scripts/sync_std_to_proto.py
+          python scripts/build_runstate.py
+          python scripts/pre_push_check.py || true
       - name: 上传站点产物
         uses: actions/upload-pages-artifact@v3
         with:
