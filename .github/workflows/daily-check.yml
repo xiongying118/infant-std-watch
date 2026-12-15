@@ -2,9 +2,9 @@ name: 每日官方标准检查
 
 on:
   schedule:
-    # 2026-12-15 用户：每天北京时间 00:30 跑（UTC 16:30）。
+    # 2026-12-15 用户：每天北京时间 17:00 跑（UTC 09:00）。
     # 每小时那版会被 GitHub 降频成每天约一次，还漂移，已改回单点。
-    - cron: '30 16 * * *'
+    - cron: '0 9 * * *'
   workflow_dispatch:
     inputs:
       deploy_only:
