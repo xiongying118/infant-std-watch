@@ -63,8 +63,9 @@ DATAJS = os.path.join(ROOT, "prototype", "data.js")
 # ★ 2026-12-14 起 cron 是 `7 * * * *`（每小时一次，UTC :07 = 北京 :07）★
 #   单点 cron 丢一次就整天不跑（12-12 实测零触发），改每小时多给 24 次机会；
 #   抓到过之后其余时段由 job 内的「当日去重」30 秒跳过。
-_CRON_HOURS = list(range(24))     # UTC 小时：每小时
-_CRON_MINUTE = 7
+# ★ 2026-12-15 用户：「设置北京时间 0:30 跑」→ cron `30 16 * * *`（UTC 16:30 = 北京 00:30）★
+_CRON_HOURS = [16]                # UTC 小时
+_CRON_MINUTE = 30
 _CRON_UTC_OFFSET = 8      # UTC+8
 
 # 文案由上面两个常量拼出来，不再单独手写 —— 杜绝改了 cron 忘改文案
