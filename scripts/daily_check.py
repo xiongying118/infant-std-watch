@@ -68,7 +68,7 @@ def bump_data_ver():
     """
     import datetime as _dt
     import re as _re
-    p = os.path.join(BASE, "..", "prototype", "index.html")
+    p = os.path.join(ROOT, "prototype", "index.html")
     if not os.path.exists(p):
         return
     s = io.open(p, encoding="utf-8").read()
