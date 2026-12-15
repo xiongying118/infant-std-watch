@@ -91,12 +91,12 @@ window.STDWATCH_DATA = {
   {no:"总局公告 2026年第34号",title:"市场监管总局关于发布《特定全营养配方食品临床试验技术指导原则  肌肉衰减症》等3个文件的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-30",imp:"2026-09-30",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_e02ccddfeb194573a6f082770992628c.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026年第39号",title:"市场监管总局关于发布《婴幼儿辅助食品生产许可审查细则（2026版）》的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-11-23",imp:"2026-11-23",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_8a245e527fda49819cb9483c0a627981.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 市监稽发〔2026〕117 号",title:"市场监管总局办公厅关于发布食品中非法添加沃诺雷生及其系列衍生物、托拉塞米及其系列衍生物有毒有害认定意见及相关执法检验方法的通知",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-29",imp:"2026-09-29",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2026/art_7d69b8f296dc415994925182be87d8c5.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB 5749-2022",title:"生活饮用水卫生标准",cat:"assoc",sub:"关联 · 水质",status:"现行有效",impState:"已实施",newer:"",pub:"2022-03-15",imp:"2023-04-01",dead:"",replace:"GB 5749-2006",by:"",url:"https://std.samr.gov.cn/gb/search/gbDetailed?id=DAB6B92C0764FC96E05397BE0A0A5F84",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB 5749-2022",title:"生活饮用水卫生标准",cat:"assoc",sub:"关联 · 水质",status:"现行有效",impState:"已实施",newer:"",pub:"2022-03-15",imp:"2023-04-01",dead:"",replace:"",by:"",url:"https://std.samr.gov.cn/gb/search/gbDetailed?id=DAB6B92C0764FC96E05397BE0A0A5F84",dl:false,chg:"",why:"",acts:[]},
   {no:"JJF 1070-2023",title:"定量包装商品净含量计量检验规则",cat:"assoc",sub:"关联 · 计量与包装",status:"现行有效",impState:"已实施",newer:"",pub:"2023-10-12",imp:"2024-10-12",dead:"",replace:"JJF 1070-2005",by:"",url:"https://jjg.spc.org.cn/resmea/standard/advancesearch.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 31650-2019",title:"食品安全国家标准 食品中兽药最大残留限量",cat:"general",sub:"通用 · 兽药残留限量",status:"现行有效",impState:"已实施",newer:"",pub:"2019-09-06",imp:"2020-04-01",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/CC04F293-E49D-4E83-852B-A9E216E8F0B7.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 31650.1-2022",title:"食品安全国家标准 食品中41种兽药最大残留限量",cat:"general",sub:"通用 · 兽药残留限量",status:"现行有效",impState:"已实施",newer:"",pub:"2022-09-20",imp:"2023-02-01",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/9079BF51-62DC-4B45-9A22-8389C12ABBE3.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB 2763-2021",title:"食品安全国家标准食品中农药最大残留限量",cat:"general",sub:"通用 · 农药残留限量",status:"现行有效",impState:"已实施",newer:"",pub:"2021-03-03",imp:"2021-09-03",dead:"",replace:"GB 2763-2019",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/84CF49A4-152D-4869-980C-4C224F547C82.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB 2763.1-2022",title:"食品安全国家标准食品中2,4-滴丁酸钠盐等112种农药最大残留限量",cat:"general",sub:"通用 · 农药残留限量",status:"现行有效",impState:"已实施",newer:"",pub:"2022-11-11",imp:"2023-05-11",dead:"",replace:"GB 2763.1-2018",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/080D923C-FF56-41E7-8419-6B51F7E02E68.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB 2763-2021",title:"食品安全国家标准食品中农药最大残留限量",cat:"general",sub:"通用 · 农药残留限量",status:"现行有效",impState:"已实施",newer:"",pub:"2021-03-03",imp:"2021-09-03",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/84CF49A4-152D-4869-980C-4C224F547C82.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB 2763.1-2022",title:"食品安全国家标准食品中2,4-滴丁酸钠盐等112种农药最大残留限量",cat:"general",sub:"通用 · 农药残留限量",status:"现行有效",impState:"已实施",newer:"",pub:"2022-11-11",imp:"2023-05-11",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/080D923C-FF56-41E7-8419-6B51F7E02E68.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 9685-2016",title:"食品安全国家标准  食品接触材料及制品用添加剂使用标准",cat:"general",sub:"通用 · 接触材料与添加剂",status:"现行有效",impState:"已实施",newer:"",pub:"2016-10-19",imp:"2017-04-19",dead:"",replace:"GB 9685-2008",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/9E26DF10-804D-4B37-9DD5-E4BFFF153532.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 2762-2025",title:"食品安全国家标准 食品中污染物限量",cat:"general",sub:"通用 · 污染物限量",status:"现行有效",impState:"已实施",newer:"",pub:"2025-09-02",imp:"2026-09-02",dead:"",replace:"GB 2762-2022",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/481961F1-55FC-48B3-88A4-F86866B041FF.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 2762-2026",title:"食品安全国家标准 食品中污染物限量",cat:"general",sub:"通用 · 污染物限量",status:"现行有效",impState:"即将实施",newer:"",pub:"2026-12-01",imp:"2027-12-01",dead:"",replace:"GB 2762-2025",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/294DDE8A-C19B-4A4A-A99B-B712AC0CA5B5.html",dl:false,chg:"",why:"",acts:[]},
@@ -111,7 +111,7 @@ window.STDWATCH_DATA = {
   {no:"GB 7718-2011",title:"食品安全国家标准 预包装食品标签通则",cat:"general",sub:"通用 · 食品标签",status:"现行有效",impState:"已实施",newer:"",pub:"2011-04-20",imp:"2012-04-20",dead:"",replace:"GB 7718-2004",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/9058ADC5-AFC3-4586-9798-D0170F6F879C.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 7718-2025",title:"食品安全国家标准 预包装食品标签通则",cat:"general",sub:"通用 · 食品标签",status:"现行有效",impState:"即将实施",newer:"",pub:"2025-03-16",imp:"2027-03-16",dead:"",replace:"GB 7718-2011",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/63F005D7-BA6F-428C-8098-826735B6C13E.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 2760-2024",title:"食品安全国家标准 食品添加剂使用标准",cat:"general",sub:"通用 · 食品添加剂使用",status:"现行有效",impState:"已实施",newer:"",pub:"2024-02-08",imp:"2025-02-08",dead:"",replace:"GB 2760-2014",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/6CA1489A-9570-4906-8CE8-CC86FBFB1941.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB 12693-2023",title:"食品安全国家标准 乳制品良好生产规范",cat:"prod",sub:"乳制品 GMP",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-09-06",dead:"",replace:"GB 12693-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/9D2B521E-3CD8-4BB3-B119-559C796F4B7F.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB 12693-2023",title:"食品安全国家标准 乳制品良好生产规范",cat:"prod",sub:"乳制品 GMP",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-09-06",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/9D2B521E-3CD8-4BB3-B119-559C796F4B7F.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 17405-2025",title:"食品安全国家标准 保健食品良好生产规范",cat:"prod",sub:"保健食品 GMP",status:"现行有效",impState:"已实施",newer:"",pub:"2025-09-02",imp:"2026-09-02",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/C8A54AD8-4865-46FD-BF17-1BFA243B1003.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 23790-2023",title:"食品安全国家标准 婴幼儿配方食品良好生产规范",cat:"prod",sub:"婴配 GMP",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-09-06",dead:"",replace:"GB 23790-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/3754572D-CA4F-45DF-901C-7F7173C337CB.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 29923-2023",title:"食品安全国家标准 特殊医学用途配方食品良好生产规范",cat:"prod",sub:"特医食品 GMP",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-09-06",dead:"",replace:"GB 29923-2013",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/6DEAE316-E680-482A-8D8A-6D32CBB84915.html",dl:false,chg:"",why:"",acts:[]},
@@ -121,7 +121,7 @@ window.STDWATCH_DATA = {
   {no:"GB 25595-2018",title:"食品安全国家标准 乳糖",cat:"product",sub:"乳基原料",status:"现行有效",impState:"已实施",newer:"",pub:"2018-06-21",imp:"2018-12-21",dead:"",replace:"GB 25595-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/A529AE59-DE7A-4E83-AFFC-769B1495BA87.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 31638-2016",title:"食品安全国家标准 酪蛋白",cat:"product",sub:"乳基原料",status:"现行有效",impState:"已实施",newer:"",pub:"2016-12-23",imp:"2017-06-23",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/A00471B9-B555-4064-AD07-8C448862B795.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 19644-2024",title:"食品安全国家标准 乳粉和调制乳粉",cat:"product",sub:"乳粉与调制乳粉",status:"现行有效",impState:"已实施",newer:"",pub:"2024-02-08",imp:"2025-02-08",dead:"",replace:"GB 19644-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/1701696B-1EA6-43D7-BCDF-D3A621C5AE40.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB 31639-2023",title:"食品安全国家标准 食品加工用菌种制剂",cat:"product",sub:"发酵剂与菌种",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-09-06",dead:"",replace:"GB 31639-2016",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/36A3AA70-2C89-4E2D-9729-5B71CF5B5E04.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB 31639-2023",title:"食品安全国家标准 食品加工用菌种制剂",cat:"product",sub:"发酵剂与菌种",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-09-06",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/36A3AA70-2C89-4E2D-9729-5B71CF5B5E04.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 10765-2021",title:"食品安全国家标准 婴儿配方食品",cat:"product",sub:"婴配与特医产品",status:"现行有效",impState:"已实施",newer:"",pub:"2021-02-22",imp:"2023-02-22",dead:"",replace:"GB 10765-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/95F2D98B-0C04-49FD-B2BC-533D6BAE6F40.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 10766-2021",title:"食品安全国家标准 较大婴儿配方食品",cat:"product",sub:"婴配与特医产品",status:"现行有效",impState:"已实施",newer:"",pub:"2021-02-22",imp:"2023-02-22",dead:"",replace:"GB 10766-1997",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/B218542D-4C88-4942-B434-E6C7F24F90E4.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 10767-2021",title:"食品安全国家标准 幼儿配方食品",cat:"product",sub:"婴配与特医产品",status:"现行有效",impState:"已实施",newer:"",pub:"2021-02-22",imp:"2023-02-22",dead:"",replace:"GB 10767-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/86CAFEA1-F57C-456F-89E1-21BFA0AC7A7C.html",dl:false,chg:"",why:"",acts:[]},
@@ -134,7 +134,7 @@ window.STDWATCH_DATA = {
   {no:"GB 5420-2021",title:"食品安全国家标准 干酪",cat:"product",sub:"干酪与奶油",status:"现行有效",impState:"已实施",newer:"",pub:"2021-02-22",imp:"2021-11-22",dead:"",replace:"GB 5420-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/db?task=index&keyword=GB5420-2021",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 15196-2015",title:"食品安全国家标准 食用油脂制品",cat:"product",sub:"植物与其他原料",status:"现行有效",impState:"已实施",newer:"",pub:"2015-11-13",imp:"2016-11-13",dead:"",replace:"GB 17402-2003,GB 15196-2003",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/8FF58473-CA47-455D-853B-115CE6D5805F.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 2716-2018",title:"食品安全国家标准 植物油",cat:"product",sub:"植物与其他原料",status:"现行有效",impState:"已实施",newer:"",pub:"2018-06-21",imp:"2018-12-21",dead:"",replace:"GB 2716-2005,GB 7102.1-2003",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/AD87EA8F-A0FB-40F8-9394-CF051E16F64B.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB 31637-2025",title:"食品安全国家标准 食用淀粉",cat:"product",sub:"植物与其他原料",status:"现行有效",impState:"已实施",newer:"",pub:"2025-03-16",imp:"2026-03-16",dead:"",replace:"GB 31637-2016",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/73B76CA8-917A-4DF0-85E3-BAAC0B9CC991.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB 31637-2025",title:"食品安全国家标准 食用淀粉",cat:"product",sub:"植物与其他原料",status:"现行有效",impState:"已实施",newer:"",pub:"2025-03-16",imp:"2026-03-16",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/73B76CA8-917A-4DF0-85E3-BAAC0B9CC991.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 19301-2010",title:"食品安全国家标准 生乳",cat:"product",sub:"液态乳与发酵乳",status:"现行有效",impState:"已实施",newer:"",pub:"2010-03-26",imp:"2010-06-01",dead:"",replace:"GB 19301-2003",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/6DEFF20C-AEBD-49D3-8C35-C9B086A0F44B.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 19302-2025",title:"食品安全国家标准 发酵乳",cat:"product",sub:"液态乳与发酵乳",status:"现行有效",impState:"已实施",newer:"",pub:"2025-03-16",imp:"2025-09-16",dead:"",replace:"GB 19302-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/30E5B6BF-ABDE-46DE-82C8-5F2AA42D0FFC.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 19645-2010",title:"食品安全国家标准 巴氏杀菌乳",cat:"product",sub:"液态乳与发酵乳",status:"现行有效",impState:"已实施",newer:"",pub:"2010-03-26",imp:"2010-12-01",dead:"",replace:"GB 19645-2005,GB 5408.1-1999",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/BB832452-5017-4EA8-AD06-A6F1557A423D.html",dl:false,chg:"",why:"",acts:[]},
@@ -143,7 +143,7 @@ window.STDWATCH_DATA = {
   {no:"GB 25191-2026",title:"食品安全国家标准 调制乳",cat:"product",sub:"液态乳与发酵乳",status:"现行有效",impState:"即将实施",newer:"",pub:"2026-12-01",imp:"2027-06-01",dead:"",replace:"GB 25191-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/E0E2BE57-4F90-4D4D-AA0B-10DDAC105F7E.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 1903.67-2024",title:"食品安全国家标准 食品营养强化剂 植物甲萘醌（维生素K1）",cat:"product",sub:"营养强化剂质量规格",status:"现行有效",impState:"已实施",newer:"",pub:"2024-02-08",imp:"2024-08-08",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/db?task=index&keyword=GB1903.67-2024",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 1903.80-2025",title:"食品安全国家标准 食品营养强化剂 酵母β-葡聚糖",cat:"product",sub:"营养强化剂质量规格",status:"现行有效",impState:"已实施",newer:"",pub:"2025-09-02",imp:"2026-03-02",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/db?task=index&keyword=GB1903.80-2025",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB/T 22003-2017",title:"合格评定 食品安全管理体系 审核与认证机构要求",cat:"sys",sub:"体系 · 认证与审核",status:"现行有效",impState:"已实施",newer:"",pub:"2017-12-29",imp:"2018-07-01",dead:"",replace:"GB/T 22003-2008",by:"",url:"https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D82810D3A7E05397BE0A0AB82A",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB/T 22003-2017",title:"合格评定 食品安全管理体系 审核与认证机构要求",cat:"sys",sub:"体系 · 认证与审核",status:"现行有效",impState:"已实施",newer:"",pub:"2017-12-29",imp:"2018-07-01",dead:"",replace:"",by:"",url:"https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D82810D3A7E05397BE0A0AB82A",dl:false,chg:"",why:"",acts:[]},
   {no:"GB/T 22000-2006",title:"食品安全管理体系 食品链中各类组织的要求",cat:"sys",sub:"体系 · 食品安全管理体系",status:"现行有效",impState:"已实施",newer:"",pub:"2006-03-01",imp:"2006-07-01",dead:"",replace:"",by:"",url:"https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7C898D3A7E05397BE0A0AB82A",dl:false,chg:"",why:"",acts:[]},
   {no:"GB/T 27320-2010",title:"食品防护计划及其应用指南 食品生产企业",cat:"sys",sub:"体系 · 食品防护与欺诈控制",status:"现行有效",impState:"已实施",newer:"",pub:"2010-11-10",imp:"2011-05-01",dead:"",replace:"",by:"",url:"https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7D62DD3A7E05397BE0A0AB82A",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 29685-2013",title:"食品安全国家标准 动物性食品中林可霉素、克林霉素和大观霉素多残留的测定气相色谱—质谱法",cat:"test",sub:"其它检测方法",status:"现行有效",impState:"已实施",newer:"",pub:"2013-09-16",imp:"2014-01-01",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/9279103F-2810-458B-B965-FEC4F5D0341C.html",dl:false,chg:"",why:"",acts:[]},
@@ -850,23 +850,23 @@ window.STDWATCH_DATA = {
   /* ---- RUNSTATE ---- */
   RUNSTATE: {
   schedule:"每小时 :07（当天抓过就空跑跳过）",
-  lastRun:"2026-12-14 19:56",
-  lastRunDetail:"0.1 小时前",
-  nextRun:"2026-12-14 20:07",
+  lastRun:"2026-12-15 20:28",
+  lastRunDetail:"0.0 小时前",
+  nextRun:"2026-12-15 21:07",
   everRan:true,
   healthy:true,
   failedSources:[],
   sources:[
-  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-14 19:51"},
-  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-14 19:54"},
-  {code:"SRC-05", file:"SRC-05_latest.json", count:394, mtime:"2026-12-14 19:56"},
-  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-14 19:51"},
+  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-15 20:27"},
+  {code:"SRC-02", file:"SRC-02_latest.json", count:3, mtime:"2026-12-15 20:27"},
+  {code:"SRC-05", file:"SRC-05_latest.json", count:358, mtime:"2026-12-15 20:27"},
+  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-15 20:28"},
   {code:"SRC-07", file:"SRC-07_latest.json", count:1, mtime:"2026-12-14 19:52"},
   {code:"SRC-08", file:"SRC-08_latest.json", count:58, mtime:"2026-11-22 11:42"},
   {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-14 19:52"}
   ],
   today:{
-  date:"2026-12-14", at:"2026-12-14 19:56", nNew:0, nChanged:0, nErata:0,
+  date:"2026-12-15", at:"2026-12-15 20:28", nNew:0, nChanged:0, nErata:0,
   new:[],
   changed:[],
   erata:[]
@@ -875,7 +875,7 @@ window.STDWATCH_DATA = {
   {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-14 19:52"},
   {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-14 19:53"}
   ],
-  logs:[["2026-12-14 19:56:34","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 394 条"],["2026-12-14 19:54:30","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-14 19:53:27","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-14 19:52:59","ok","[公告] 收录 57 条发布公告"],["2026-12-14 19:52:57","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-14 19:52:03","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-12-14 19:51:56","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-14 19:51:47","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-11-22 11:42:53","ok","[SRC-08] 全国团体标准 抓取 58 条（仅作参考）"]]
+  logs:[["2026-12-15 20:28:04","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-15 20:27:55","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-12-15 20:27:34","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 358 条"],["2026-12-15 20:27:34","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 3 条"],["2026-12-14 19:53:27","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-14 19:52:59","ok","[公告] 收录 57 条发布公告"],["2026-12-14 19:52:57","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-14 19:52:03","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-11-22 11:42:53","ok","[SRC-08] 全国团体标准 抓取 58 条（仅作参考）"]]
 },
   /* ---- CNASDOCS ---- */
   CNASDOCS: [
