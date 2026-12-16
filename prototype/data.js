@@ -326,7 +326,7 @@ window.STDWATCH_DATA = {
   {no:"GB 5009.8-2023",title:"食品安全国家标准 食品中果糖、葡萄糖、蔗糖、麦芽糖、乳糖的测定",cat:"test",sub:"营养成分 · 糖类",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"GB 5009.8-2016",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/BAFA6180-AC96-40C3-8041-BEE53DB97D68.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.9-2023",title:"食品安全国家标准 食品中淀粉的测定",cat:"test",sub:"营养成分 · 糖类",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"GB 5009.9-2016",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/8F832934-5474-467C-9DBC-A540C15F21C7.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.248-2016",title:"食品安全国家标准 食品中叶黄素的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2016-08-31",imp:"2017-03-01",dead:"",replace:"GB/T 23209-2008",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/FF8A9194-C90B-470D-ABA8-64B3E2D5CF3D.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB 5009.292-2023",title:"食品安全国家标准 食品中贝塔 -阿朴-8'-胡萝卜素醛的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/2B95C076-76FE-43C1-86B7-B17A45DD0D76.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB 5009.292-2023",title:"食品安全国家标准 食品中β -阿朴-8'-胡萝卜素醛的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/2B95C076-76FE-43C1-86B7-B17A45DD0D76.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.308-2025",title:"食品安全国家标准 食品中抗坏血酸棕榈酸酯的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2025-09-02",imp:"2026-03-02",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/A5216359-1182-471C-887A-9D9C4C377804.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.83-2016",title:"食品安全国家标准 食品中胡萝卜素的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2016-12-23",imp:"2017-06-23",dead:"",replace:"GB 5413.35-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/98E76C0A-D7F8-4C42-BFAB-708024564EFC.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.86-2025",title:"食品安全国家标准 食品中抗坏血酸的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2025-09-02",imp:"2026-03-02",dead:"",replace:"GB 5009.86-2016",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/35B09D75-10F1-4B49-963C-D4A3EE65CB0F.html",dl:false,chg:"",why:"",acts:[]},
@@ -339,7 +339,7 @@ window.STDWATCH_DATA = {
   {no:"GB 5413.36-2026",title:"食品安全国家标准 特殊膳食用食品中脂肪酸和反式脂肪酸的测定",cat:"test",sub:"营养成分 · 脂肪与脂肪酸",status:"现行有效",impState:"即将实施",newer:"",pub:"2026-08-18",imp:"2027-08-18",dead:"",replace:"GB 5413.36-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/db?task=index&keyword=GB5413.36-2026",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.255-2016",title:"食品安全国家标准 食品中果聚糖的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2016-08-31",imp:"2017-03-01",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/56733408-C73E-4865-9D8F-9A70AA9313D5.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.289-2023",title:"食品安全国家标准 食品中低聚半乳糖的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/59AA2EB3-60D9-4095-924C-CA6790CBF87A.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB 5009.303-2025",title:"食品安全国家标准 食品中酵母贝塔-葡聚糖的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2025-03-16",imp:"2025-09-16",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/8E21DFB8-6424-45D9-BC7E-66F4252B5291.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB 5009.303-2025",title:"食品安全国家标准 食品中酵母β-葡聚糖的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2025-03-16",imp:"2025-09-16",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/8E21DFB8-6424-45D9-BC7E-66F4252B5291.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.88-2023",title:"食品安全国家标准 食品中膳食纤维的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"GB 5009.88-2014",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/A12DD16D-95FF-4023-B981-43AC6162A15F.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5413.6-2010",title:"食品安全国家标准 婴幼儿食品和乳品中不溶性膳食纤维的测定",cat:"test",sub:"营养成分 · 膳食纤维与多糖",status:"现行有效",impState:"已实施",newer:"",pub:"2010-03-26",imp:"2010-06-01",dead:"",replace:"GB/T 5413.6-1997",by:"",url:"https://sppt.cfsa.net.cn:8086/db?task=index&keyword=GB5413.6-2010",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.5-2025",title:"食品安全国家标准 食品中蛋白质的测定",cat:"test",sub:"营养成分 · 蛋白质",status:"现行有效",impState:"已实施",newer:"",pub:"2025-03-16",imp:"2025-09-16",dead:"",replace:"GB 5009.5-2016",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/C25BD1F3-AC52-4788-8D31-71E9EE800241.html",dl:false,chg:"",why:"",acts:[]},
@@ -849,33 +849,34 @@ window.STDWATCH_DATA = {
    note:"非国标，标准委检索库不收录 · 认可评审依据"}],
   /* ---- RUNSTATE ---- */
   RUNSTATE: {
-  schedule:"每日 17:00",
-  lastRun:"2026-12-15 20:47",
+  schedule:"每日 00:30（漏了凌晨自动补）",
+  lastRun:"2026-12-16 20:30",
   lastRunDetail:"0.1 小时前",
-  nextRun:"2026-12-16 17:00",
+  nextRun:"2026-12-17 00:30",
   everRan:true,
   healthy:true,
   failedSources:[],
   sources:[
-  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-15 20:41"},
-  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-15 20:43"},
-  {code:"SRC-05", file:"SRC-05_latest.json", count:395, mtime:"2026-12-15 20:47"},
-  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-15 20:41"},
-  {code:"SRC-07", file:"SRC-07_latest.json", count:1, mtime:"2026-12-15 20:41"},
+  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-16 20:27"},
+  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-16 20:30"},
+  {code:"SRC-05", file:"SRC-05_latest.json", count:395, mtime:"2026-12-16 20:30"},
+  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-16 20:28"},
+  {code:"SRC-07", file:"SRC-07_latest.json", count:1, mtime:"2026-12-16 20:28"},
   {code:"SRC-08", file:"SRC-08_latest.json", count:58, mtime:"2026-11-22 11:42"},
-  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-15 20:42"}
+  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-16 20:29"}
   ],
   today:{
-  date:"2026-12-15", at:"2026-12-15 20:47", nNew:0, nChanged:0, nErata:0,
+  date:"2026-12-16", at:"2026-12-16 20:30", nNew:0, nChanged:2, nErata:0,
   new:[],
-  changed:[],
+  changed:[    {no:"GB 5009.292-2023", from:"现行", to:"现行", imp:"2024-03-06"},
+    {no:"GB 5009.303-2025", from:"现行", to:"现行", imp:"2025-09-16"}],
   erata:[]
   },
   extras:[
-  {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-15 20:42"},
-  {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-15 20:42"}
+  {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-16 20:29"},
+  {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-16 20:29"}
   ],
-  logs:[["2026-12-15 20:47:19","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 395 条"],["2026-12-15 20:43:56","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-15 20:42:54","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-15 20:42:26","ok","[公告] 收录 57 条发布公告"],["2026-12-15 20:42:24","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-15 20:41:31","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-12-15 20:41:25","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-15 20:41:15","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-11-22 11:42:53","ok","[SRC-08] 全国团体标准 抓取 58 条（仅作参考）"]]
+  logs:[["2026-12-16 20:30:59","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 395 条"],["2026-12-16 20:30:59","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-16 20:29:57","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-16 20:29:11","ok","[公告] 收录 57 条发布公告"],["2026-12-16 20:29:07","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-16 20:28:11","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-12-16 20:28:03","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-16 20:27:52","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-11-22 11:42:53","ok","[SRC-08] 全国团体标准 抓取 58 条（仅作参考）"]]
 },
   /* ---- CNASDOCS ---- */
   CNASDOCS: [
