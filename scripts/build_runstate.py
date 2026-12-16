@@ -63,14 +63,17 @@ DATAJS = os.path.join(ROOT, "prototype", "data.js")
 # ★ 2026-12-14 起 cron 是 `7 * * * *`（每小时一次，UTC :07 = 北京 :07）★
 #   单点 cron 丢一次就整天不跑（12-12 实测零触发），改每小时多给 24 次机会；
 #   抓到过之后其余时段由 job 内的「当日去重」30 秒跳过。
-# ★ 2026-12-15 用户：「改为北京时间每天 17:00」→ cron `0 9 * * *`（UTC 09:00 = 北京 17:00）★
-_CRON_HOURS = [9]                 # UTC 小时
-_CRON_MINUTE = 0
+# ★ 2026-12-16 用户：「改为北京时间 0:30」+ 今天 17:00 那次**没触发**（单点丢第二次）★
+#   主点北京时间 00:30 = UTC 16:30；再挂 3 个凌晨兜底点（UTC 17:30/19:30/22:30 = 北京
+#   01:30/03:30/06:30），dup 步骤按「当天是否已检查」判，补跑成功后其余点 30 秒跳过。
+_CRON_HOURS = [16, 17, 19, 22]    # UTC 小时（分钟统一 :30）
+_CRON_MINUTE = 30
 _CRON_UTC_OFFSET = 8      # UTC+8
 
 # 文案由上面两个常量拼出来，不再单独手写 —— 杜绝改了 cron 忘改文案
 _CRON_CN_HOURS = sorted((h + _CRON_UTC_OFFSET) % 24 for h in _CRON_HOURS)
-SCHEDULE = ("每小时 :%02d（当天抓过就空跑跳过）" % _CRON_MINUTE
+SCHEDULE = ("每日 00:30（漏了凌晨自动补）" if _CRON_HOURS[:1] == [16] and len(_CRON_HOURS) > 1 else
+            "每小时 :%02d（当天抓过就空跑跳过）" % _CRON_MINUTE
             if len(_CRON_CN_HOURS) > 2
             else ("每日 " + " / ".join("%02d:%02d" % (h, _CRON_MINUTE)
                                        for h in _CRON_CN_HOURS)
