@@ -851,7 +851,7 @@ window.STDWATCH_DATA = {
   RUNSTATE: {
   schedule:"每日 00:30（漏了凌晨自动补）",
   lastRun:"2026-12-16 20:30",
-  lastRunDetail:"0.1 小时前",
+  lastRunDetail:"0.8 小时前",
   nextRun:"2026-12-17 00:30",
   everRan:true,
   healthy:true,
@@ -866,10 +866,9 @@ window.STDWATCH_DATA = {
   {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-16 20:29"}
   ],
   today:{
-  date:"2026-12-16", at:"2026-12-16 20:30", nNew:0, nChanged:2, nErata:0,
+  date:"2026-12-16", at:"2026-12-16 20:30", nNew:0, nChanged:0, nErata:0,
   new:[],
-  changed:[    {no:"GB 5009.292-2023", from:"现行", to:"现行", imp:"2024-03-06"},
-    {no:"GB 5009.303-2025", from:"现行", to:"现行", imp:"2025-09-16"}],
+  changed:[],
   erata:[]
   },
   extras:[
