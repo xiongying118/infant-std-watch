@@ -274,12 +274,34 @@ def today_delta(latest=None):
                 continue
             if not std_no_re.match(str(vb.get("std_no") or k).strip()):
                 continue
-            if ((va.get("status"), va.get("implement_date"), va.get("title"))
-                    != (vb.get("status"), vb.get("implement_date"), vb.get("title"))):
+            # ★ 2026-12-16 用户：「这个是什么啊，是今天更新的吗」★
+            #   弹窗列了「GB 5009.292-2023 现行→现行」「5009.303-2025 现行→现行」——
+            #   同名状态换个写法（"现行"↔"现行有效"）也被当成了变更，页面还挂"今日有更新：2 项"。
+            #   状态先归一；归一后三元组没变的**不算更新**。
+            def _norm_st(x):
+                x = (x or "").strip()
+                if x in ("现行", "现行有效", "有效"):
+                    return "现行"
+                if x in ("即将实施", "待实施"):
+                    return "即将实施"
+                if x in ("废止", "已废止", "作废"):
+                    return "废止"
+                return x
+            ta = (_norm_st(va.get("status")), (va.get("implement_date") or "")[:10],
+                  (va.get("title") or "").strip())
+            tb = (_norm_st(vb.get("status")), (vb.get("implement_date") or "")[:10],
+                  (vb.get("title") or "").strip())
+            # ★★ 只报「状态」或「实施日期」真的变了 ★★
+            #   2026-12-16 现场：5009.292-2023 / 5009.303-2025 只是标题里少/多一个空格，
+            #   ta != tb 成立 → 记成"变更 2 项" → 首页挂"今日有更新"，弹窗写"现行→现行"。
+            #   标题措辞改动不算「今天更新」—— 不进 chg，最多作为内部日志。
+            if ta[0] != tb[0] or ta[1] != tb[1]:
                 chg_items.append({
                     "no": vb.get("std_no") or k,
-                    "from": va.get("status", ""), "to": vb.get("status", ""),
-                    "imp": vb.get("implement_date", "")})
+                    "from": ta[0], "to": tb[0],
+                    "imp": tb[1],
+                    "detail": ("实施日期 %s → %s" % (ta[1], tb[1])
+                               if ta[1] != tb[1] else "状态 %s → %s" % (ta[0], tb[0]))})
 
     # 同一标准号可能在多个源出现 → 去重（保留先出现的）
     def dedup(items):

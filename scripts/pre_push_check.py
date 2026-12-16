@@ -91,6 +91,17 @@ def check_today(d):
         bad("today.new 里有非标准号：%s" % "、".join(bads[:3]))
     else:
         ok("today.new %d 条，全部是标准号" % len(news))
+    # ★ 2026-12-16 用户：「这个是什么啊，是今天更新的吗」★
+    #   chg 里出现 from==to（现行→现行）说明状态归一没做，弹窗会把"没变"当"更新"。
+    chg = t.get("changed") or []
+    same = [x for x in chg if (x.get("from") or "") == (x.get("to") or "")
+            and "实施日期" not in (x.get("detail") or "") and x.get("from")]
+    if same:
+        bad("today.changed 有「同值变更」%d 条（from==to，应归一化排除）：%s"
+            % (len(same), "、".join("%s %s→%s" % (x.get("no"), x.get("from"), x.get("to"))
+                                  for x in same[:3])))
+    else:
+        ok("today.changed %d 条，无同值假变更" % len(chg))
 
 
 def check_erata_recent(d):
