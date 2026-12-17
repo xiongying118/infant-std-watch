@@ -850,23 +850,23 @@ window.STDWATCH_DATA = {
   /* ---- RUNSTATE ---- */
   RUNSTATE: {
   schedule:"每日 00:30（漏了凌晨自动补）",
-  lastRun:"2026-12-16 20:30",
-  lastRunDetail:"0.8 小时前",
-  nextRun:"2026-12-17 00:30",
+  lastRun:"2026-12-17 20:58",
+  lastRunDetail:"0.0 小时前",
+  nextRun:"2026-12-18 00:30",
   everRan:true,
   healthy:true,
   failedSources:[],
   sources:[
   {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-16 20:27"},
   {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-16 20:30"},
-  {code:"SRC-05", file:"SRC-05_latest.json", count:395, mtime:"2026-12-16 20:30"},
+  {code:"SRC-05", file:"SRC-05_latest.json", count:357, mtime:"2026-12-17 20:58"},
   {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-16 20:28"},
   {code:"SRC-07", file:"SRC-07_latest.json", count:1, mtime:"2026-12-16 20:28"},
   {code:"SRC-08", file:"SRC-08_latest.json", count:58, mtime:"2026-11-22 11:42"},
   {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-16 20:29"}
   ],
   today:{
-  date:"2026-12-16", at:"2026-12-16 20:30", nNew:0, nChanged:0, nErata:0,
+  date:"2026-12-17", at:"2026-12-17 20:58", nNew:0, nChanged:0, nErata:0,
   new:[],
   changed:[],
   erata:[]
@@ -875,7 +875,7 @@ window.STDWATCH_DATA = {
   {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-16 20:29"},
   {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-16 20:29"}
   ],
-  logs:[["2026-12-16 20:30:59","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 395 条"],["2026-12-16 20:30:59","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-16 20:29:57","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-16 20:29:11","ok","[公告] 收录 57 条发布公告"],["2026-12-16 20:29:07","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-16 20:28:11","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-12-16 20:28:03","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-16 20:27:52","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-11-22 11:42:53","ok","[SRC-08] 全国团体标准 抓取 58 条（仅作参考）"]]
+  logs:[["2026-12-17 20:58:46","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 357 条"],["2026-12-16 20:30:59","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-16 20:29:57","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-16 20:29:11","ok","[公告] 收录 57 条发布公告"],["2026-12-16 20:29:07","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-16 20:28:11","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-12-16 20:28:03","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-16 20:27:52","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-11-22 11:42:53","ok","[SRC-08] 全国团体标准 抓取 58 条（仅作参考）"]]
 },
   /* ---- CNASDOCS ---- */
   CNASDOCS: [
