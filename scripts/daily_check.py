@@ -320,6 +320,18 @@ def main() -> int:
     print("=" * 68)
     print("[OK] 完成  " + datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     print()
+    # ★ 2026-12-17：运行记录与"数据有无变化"解耦 ★
+    #   今天抓取跑完但数据无变化 → 快照没写新文件 → build_runstate 用快照 mtime
+    #   得出 lastRun=昨天 20:30 → 页面喊「今日尚未检查」，其实已经跑过了。
+    #   每次 daily_check 正常结束都落一个检查时间戳，作为 lastRun 的第一依据。
+    try:
+        import datetime as _dt
+        json.dump({"at": _dt.datetime.now().strftime("%Y-%m-%d %H:%M")},
+                  io.open(os.path.join(ROOT, "data", "_lastcheck.json"), "w",
+                          encoding="utf-8"))
+    except Exception:                                   # noqa: BLE001
+        pass
+
     print("下一步：把 prototype/data.js 推上去")
     print("  git 仓库：  git add prototype/data.js && git commit -m update && git push")
     print("  对象存储：  上传 prototype/data.js 覆盖同名文件")

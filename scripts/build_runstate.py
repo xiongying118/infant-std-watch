@@ -30,6 +30,7 @@ import glob
 import io
 import json
 import os
+import time
 import re
 import sys
 from datetime import datetime, timedelta
@@ -405,6 +406,16 @@ def collect():
         # 修法：把mtime 一律当UTC 处理，再转成北京时间展示。
         # 这样无论脚本跑在本机还是云端，输出都对得上真实时刻。
         latest_cn = latest          # mtime() 里已统一换算成北京时间
+        # ★ 2026-12-17：daily_check 正常结束会写 _lastcheck.json；
+        #   数据无变化（没写新快照）时也以它为准，否则页面误报「今日尚未检查」。
+        try:
+            _lc = json.load(io.open(os.path.join(DATA, "_lastcheck.json"), encoding="utf-8"))
+            _at = datetime.strptime(_lc.get("at", ""), "%Y-%m-%d %H:%M")
+            # at 是北京时间；_lastcheck 与 latest_cn 同为北京时区口径
+            if _at > latest_cn:
+                latest_cn = _at
+        except Exception:                               # noqa: BLE001
+            pass
         out["lastRun"] = latest_cn.strftime("%Y-%m-%d %H:%M")
         out["everRan"] = True
         age_h = (now - latest_cn).total_seconds() / 3600
@@ -430,7 +441,16 @@ def collect():
     #   实验室看到「正常」会以为「查过了，确实没变更」，
     #   而实际是那个源根本没查成 —— 这正是本项目最危险的失败模式。
     # 最近一次抓取带来的变化（新增标准 / 变更 / 新勘误）
+    # ★ 2026-12-17：今天跑过（_lastcheck 已写）但快照没新增（数据无变化）时，
+    #   today_delta(latest) 会拿着**昨天**的快照日期 → 页面「今日更新」显示成昨天的。
+    #   只要 lastRun 落在今天，today 的 date/at 就必须是今天（无变化 = 全 0）。
     out["today"] = today_delta(latest)
+    if str(out.get("lastRun", "")).startswith(time.strftime("%Y-%m-%d")) \
+            and not str(out["today"].get("date", "")).startswith(time.strftime("%Y-%m-%d")):
+        out["today"] = {"date": time.strftime("%Y-%m-%d"),
+                        "at": out.get("lastRun", ""),
+                        "nNew": 0, "nChanged": 0, "nErata": 0,
+                        "new": [], "changed": [], "erata": []}
 
     failed = _failed_sources_recent()
     if failed:
