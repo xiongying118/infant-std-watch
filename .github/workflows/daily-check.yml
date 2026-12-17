@@ -22,7 +22,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 70
     outputs:
       skipped: ${{ steps.dup.outputs.skip }}
     steps:
@@ -58,7 +58,7 @@ jobs:
       - name: 跑抓取管线
         if: ${{ (github.event_name != 'workflow_dispatch' || !inputs.deploy_only) && steps.dup.outputs.skip != 'true' }}
         env:
-          STDWATCH_FETCH_BUDGET_S: "1200"
+          STDWATCH_FETCH_BUDGET_S: "2400"
         run: |
           set -o pipefail
           python scripts/daily_check.py 2>&1 | tee /tmp/check.log
