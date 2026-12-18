@@ -871,9 +871,8 @@ window.STDWATCH_DATA = {
   {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-18 16:35"}
   ],
   today:{
-  date:"2026-12-18", at:"2026-12-18 16:40", nNew:2, nChanged:0, nErata:0,
-  new:[    {no:"GB 2762-2026", title:"食品安全国家标准 食品中污染物限量", imp:"2027-12-01", pub:"2026-12-01", src:"SRC-05"},
-    {no:"GB 5009.3-2026", title:"食品安全国家标准 食品中水分的测定", imp:"2027-06-01", pub:"2026-12-01", src:"SRC-05"}],
+  date:"2026-12-18", at:"2026-12-18 16:40", nNew:0, nChanged:0, nErata:0,
+  new:[],
   changed:[],
   erata:[]
   },
