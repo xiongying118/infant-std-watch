@@ -315,6 +315,29 @@ def today_delta(latest=None):
         return res
 
     new_items = dedup(new_items)
+
+    # ★ 2026-12-18 用户：「这两个不是今天新增更新的」★
+    #   GB 2762-2026 / GB 5009.3-2026 是 12-11 就入库的，今天却被报「今日有更新：新增 2 项」。
+    #   根因：today_delta 只比"最近两份快照"；前两天有几次抓取不全/失败，前一份快照里正好缺它们，
+    #   今天恢复后一对比就成"新增"。改为：**历史上任何一份快照里出现过的，都不算今天新增**。
+    _hist = set()
+    try:
+        for code in ("SRC-05", "SRC-01", "SRC-02"):
+            fs = _snap_files(code)
+            for fp in fs[:-1]:                    # 除最新那份以外的全部历史
+                dd = _jload(fp)
+                if isinstance(dd, dict):
+                    for kk in dd:
+                        _hist.add(str(kk).replace(" ", ""))
+    except Exception:                             # noqa: BLE001
+        pass
+    if _hist:
+        _before = len(new_items)
+        new_items = [x for x in new_items
+                     if str(x.get("no", "")).replace(" ", "") not in _hist]
+        if len(new_items) != _before:
+            print("   today_delta: 历史快照已出现过的 %d 条不算今日新增"
+                  % (_before - len(new_items)))
     chg_items = dedup(chg_items)
 
     ef = sorted(glob.glob(os.path.join(SNAP, "erata", "*.json")))

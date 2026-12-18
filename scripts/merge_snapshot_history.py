@@ -32,6 +32,33 @@ def load(p):
         return None
 
 
+def key_of(rec):
+    """给 list 形态的快照记录算一个稳定的去重键。
+
+    勘误池（erata_latest.json）是 **list**，不是 dict —— 早期版本按 dict 处理，
+    一跑就炸 `TypeError: unhashable type: 'dict'`，
+    于是「补回历史漏项」这一步对勘误**每天都在崩、每天都等于没跑**。
+    """
+    if not isinstance(rec, dict):
+        return json.dumps(rec, ensure_ascii=False, sort_keys=True)
+    no = rec.get("std_no") or rec.get("stdNo") or rec.get("no") or ""
+    return "|".join([str(no),
+                     str(rec.get("section") or ""),
+                     str(rec.get("erata_date") or rec.get("date") or "")])
+
+
+def to_dict(obj):
+    """把快照统一成 {去重键: 记录}。"""
+    if isinstance(obj, dict):
+        return {str(k): v for k, v in obj.items()}
+    if isinstance(obj, list):
+        out = {}
+        for r in obj:
+            out[key_of(r)] = r
+        return out
+    return {}
+
+
 def merge(code, apply):
     hist_dir = os.path.join(SNAP, code)
     if not os.path.isdir(hist_dir):
@@ -44,32 +71,50 @@ def merge(code, apply):
     merged = {}
     for fp in files:
         d = load(fp)
-        if not isinstance(d, dict):
+        if not d:
             continue
-        merged.update(d)                                 # 后者覆盖前者（时间序）
+        merged.update(to_dict(d))                        # 后者覆盖前者（时间序）
 
     latest_p = os.path.join(SNAP, "%s_latest.json" % code)
-    cur = load(latest_p) or {}
-    added = [k for k in merged if k not in cur]
+    cur_raw = load(latest_p) or {}
+    is_list = isinstance(cur_raw, list)
+    cur = to_dict(cur_raw)
+
+    if is_list:
+        # list 形态（勘误池）只在「上一次快照 vs 这一次」之间找漏项。
+        # 用全历史并集会把早已被官方撤下的旧勘误重新灌回库里 ——
+        # 那是把「官方已撤」当成「本次漏抓」，方向反了。
+        candidates = to_dict(load(files[-1]))
+    else:
+        candidates = merged
+    added = [k for k in candidates if k not in cur]
     missing_now = [k for k in cur if k not in merged]
 
     print("  %s：历史 %d 个文件，并集 %d 条；当前 %d 条 → 可补回 %d 条"
           % (code, len(files), len(merged), len(cur), len(added)))
     if added:
-        names = [merged[k].get("std_no") or k for k in added[:10]]
+        names = [candidates[k].get("std_no") or k if isinstance(candidates[k], dict)
+                 else k for k in added[:10]]
         print("     补回：" + "、".join(names) + ("…" if len(added) > 10 else ""))
     if missing_now:
         print("     （当前有、历史没有：%d 条，保留当前）" % len(missing_now))
 
     if apply and added:
-        # 以并集为底，再用当前覆盖（当前抓取到的字段更新）
-        out = dict(merged)
-        out.update(cur)
-        for k in added:                                  # 只补回缺失的
-            out[k] = merged[k]
-        json.dump(out, io.open(latest_p, "w", encoding="utf-8", newline="\n"),
-                  ensure_ascii=False, indent=1)
-        print("     已写回 %s（%d 条）" % (os.path.basename(latest_p), len(out)))
+        if is_list:
+            # 保持 list 形态与原有顺序：当前在前，补回的追加在后
+            vals = list(cur.values()) + [candidates[k] for k in added]
+            json.dump(vals, io.open(latest_p, "w", encoding="utf-8", newline="\n"),
+                      ensure_ascii=False, indent=1)
+        else:
+            # 以并集为底，再用当前覆盖（当前抓取到的字段更新）
+            out = dict(merged)
+            out.update(cur)
+            for k in added:                              # 只补回缺失的
+                out[k] = candidates[k]
+            json.dump(out, io.open(latest_p, "w", encoding="utf-8", newline="\n"),
+                      ensure_ascii=False, indent=1)
+        print("     已写回 %s（%d 条）" % (os.path.basename(latest_p),
+                                         len(cur) + len(added)))
     return len(added)
 
 
