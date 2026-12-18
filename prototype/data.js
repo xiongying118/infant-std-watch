@@ -81,7 +81,6 @@ window.STDWATCH_DATA = {
   {no:"总局公告 2026-01-15",title:"市场监管总局  国家卫生健康委  国家中医药局关于发布《允许保健食品声称的保健功能目录有助于维持骨关节健康（缓解疼痛或僵硬/缓解软骨损伤）》的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-01-15",imp:"2026-01-15",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_d1c641c2d2e345cea5f316b2c7826f61.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-01-29",title:"市场监管总局关于发布《婴幼儿配方液态乳生产许可审查细则》的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-01-29",imp:"2026-01-29",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_f4dd77be04c54bdca749af4a7ee41a69.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-03-03",title:"市场监管总局关于发布《特殊医学用途配方食品生产许可审查细则（2026版）》的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-03-03",imp:"2026-03-03",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_16a3c2a9d2e140adb7342498922533a9.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"总局公告 2026-04-15",title:"市场监管总局关于废止《食品中氯酸盐和高氯酸盐的测定》等4项食品补充检验方法和食品快速检测方法的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-04-15",imp:"2026-04-15",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spcjs/art/2026/art_9e052eb2d5da4c30bc6cc023dbf9babb.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-06-26",title:"市场监管总局关于发布《食品中布噻嗪和美布噻嗪的测定》等6项食品补充检验方法的公告（2026年第24号）",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-06-26",imp:"2026-06-26",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spcjs/art/2026/art_ab890f8e38c948f08b9e93cb8ccdf4d1.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-09-03",title:"国家卫生健康委办公厅 市场监管总局办公厅关于规范医疗机构特殊医学用途配方食品使用的指导意见",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-03",imp:"2026-09-03",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_81290de7385d4573939b6790103a5fb1.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-09-20",title:"婴幼儿配方食品标签标识问答",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-20",imp:"2026-09-20",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_943fcb4bef9045fc8324ee226ee4e5dc.html",dl:false,chg:"",why:"",acts:[]},
@@ -89,6 +88,7 @@ window.STDWATCH_DATA = {
   {no:"总局公告 2026-11-07",title:"市场监管总局关于发布《食品中双己酚丁等5种化合物的测定》等2项食品补充检验方法的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-11-07",imp:"2026-11-07",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spcjs/art/2026/art_35f170019c184b60a8c8cad152f08a20.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-11-23",title:"市场监管总局关于发布《婴幼儿辅助食品生产许可审查细则（2026版）》的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-11-23",imp:"2026-11-23",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_8a245e527fda49819cb9483c0a627981.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-12-07",title:"《婴幼儿辅助食品生产许可审查细则（2026版）》实施问答",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-12-07",imp:"2026-12-07",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_f2b7b0d6b97c48899fe41c84ea1f0339.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"总局公告 2026年 第42号",title:"市场监管总局关于发布《牛羊肉及其制品中猪鸭鸡源性成分的测定》食品补充检验方法的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"即将实施",newer:"",pub:"2026-12-18",imp:"2026-12-18",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spcjs/art/2026/art_ce80fb813e294aba8ae826471c802a7f.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026年第34号",title:"市场监管总局关于发布《特定全营养配方食品临床试验技术指导原则  肌肉衰减症》等3个文件的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-30",imp:"2026-09-30",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_e02ccddfeb194573a6f082770992628c.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 市监稽发〔2026〕117 号",title:"市场监管总局办公厅关于发布食品中非法添加沃诺雷生及其系列衍生物、托拉塞米及其系列衍生物有毒有害认定意见及相关执法检验方法的通知",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-29",imp:"2026-09-29",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2026/art_7d69b8f296dc415994925182be87d8c5.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5749-2022",title:"生活饮用水卫生标准",cat:"assoc",sub:"关联 · 水质",status:"现行有效",impState:"已实施",newer:"",pub:"2022-03-15",imp:"2023-04-01",dead:"",replace:"GB 5749-2006",by:"",url:"https://std.samr.gov.cn/gb/search/gbDetailed?id=DAB6B92C0764FC96E05397BE0A0A5F84",dl:false,chg:"",why:"",acts:[]},
@@ -855,33 +855,33 @@ window.STDWATCH_DATA = {
   /* ---- RUNSTATE ---- */
   RUNSTATE: {
   schedule:"每日 00:30（漏了凌晨自动补）",
-  lastRun:"2026-12-18 09:40",
+  lastRun:"2026-12-18 16:40",
   lastRunDetail:"0.0 小时前",
   nextRun:"2026-12-19 00:30",
   everRan:true,
   healthy:true,
   failedSources:[],
   sources:[
-  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-18 09:33"},
-  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-18 09:36"},
-  {code:"SRC-05", file:"SRC-05_latest.json", count:395, mtime:"2026-12-18 09:40"},
-  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-18 09:34"},
-  {code:"SRC-07", file:"SRC-07_latest.json", count:1, mtime:"2026-12-18 09:34"},
-  {code:"SRC-08", file:"SRC-08_latest.json", count:57, mtime:"2026-12-18 09:30"},
-  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-18 09:35"}
+  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-18 16:34"},
+  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-18 16:37"},
+  {code:"SRC-05", file:"SRC-05_latest.json", count:395, mtime:"2026-12-18 16:40"},
+  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-18 16:34"},
+  {code:"SRC-07", file:"SRC-07_latest.json", count:1, mtime:"2026-12-18 16:34"},
+  {code:"SRC-08", file:"SRC-08_latest.json", count:57, mtime:"2026-12-18 16:30"},
+  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-18 16:35"}
   ],
   today:{
-  date:"2026-12-18", at:"2026-12-18 09:40", nNew:2, nChanged:0, nErata:0,
+  date:"2026-12-18", at:"2026-12-18 16:40", nNew:2, nChanged:0, nErata:0,
   new:[    {no:"GB 2762-2026", title:"食品安全国家标准 食品中污染物限量", imp:"2027-12-01", pub:"2026-12-01", src:"SRC-05"},
     {no:"GB 5009.3-2026", title:"食品安全国家标准 食品中水分的测定", imp:"2027-06-01", pub:"2026-12-01", src:"SRC-05"}],
   changed:[],
   erata:[]
   },
   extras:[
-  {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-18 09:35"},
-  {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-18 09:35"}
+  {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-18 16:35"},
+  {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-18 16:35"}
   ],
-  logs:[["2026-12-18 09:40:15","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 395 条"],["2026-12-18 09:36:48","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-18 09:35:48","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-18 09:35:13","ok","[公告] 收录 57 条发布公告"],["2026-12-18 09:35:11","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-18 09:34:15","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-12-18 09:34:07","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-18 09:33:55","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-12-18 09:30:38","ok","[SRC-08] 全国团体标准 抓取 57 条（仅作参考）"]]
+  logs:[["2026-12-18 16:40:44","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 395 条"],["2026-12-18 16:37:03","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-18 16:35:59","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-18 16:35:23","ok","[公告] 收录 57 条发布公告"],["2026-12-18 16:35:20","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-18 16:34:25","ok","[SRC-07] 工信部行业公告 抓取 1 条（该源常为 0，属正常）"],["2026-12-18 16:34:13","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-18 16:34:02","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-12-18 16:30:43","ok","[SRC-08] 全国团体标准 抓取 57 条（仅作参考）"]]
 },
   /* ---- CNASDOCS ---- */
   CNASDOCS: [
