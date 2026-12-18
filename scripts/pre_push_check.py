@@ -27,7 +27,8 @@ DATA = os.path.join(ROOT, "prototype", "data.js")
 HTML = os.path.join(ROOT, "prototype", "index.html")
 
 # 基线（2026-12-13 稳定后的真实值）。只许涨，不许悄悄跌。
-BASELINE_STD = 377
+# 2026-12-18：剔除 5 条废止 + 团标自然变动后稳定在 376
+BASELINE_STD = 376
 BASELINE_ERATA = 60
 STD_NO_RE = re.compile(r"^(?:GB|GB/T|JJF|JJG)\s*\d")
 
