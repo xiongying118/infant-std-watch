@@ -29,7 +29,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: 当日去重（今天已检查过则跳过，避免兜底触发重复烧额度）
         id: dup
-        if: ${{ github.event_name == 'schedule' }}
+        # ★ 2026-12-18：cron-job.org 走的是 workflow_dispatch，原来只对 schedule 去重
+        #   → 每小时都完整抓一遍（一天 24 次），大量失败还烧时间。改成所有非“只部署”触发都去重。
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.deploy_only) }}
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%F)
           if grep -q "lastRun:\"$TODAY" prototype/data.js; then
