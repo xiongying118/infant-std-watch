@@ -58,6 +58,9 @@ jobs:
             cp prototype/data.js /tmp/data_before.js
           fi
       - name: 跑抓取管线
+        id: fetch
+        # 抓取失败不许阻断后续：仍走自愈/校验/部署（反复被旧版本覆盖，这次钉死）
+        continue-on-error: true
         if: ${{ (github.event_name != 'workflow_dispatch' || !inputs.deploy_only) && steps.dup.outputs.skip != 'true' }}
         env:
           STDWATCH_FETCH_BUDGET_S: "2400"
@@ -65,7 +68,7 @@ jobs:
           set -o pipefail
           python scripts/daily_check.py 2>&1 | tee /tmp/check.log
       - name: 上传抓取日志
-        if: ${{ (github.event_name != 'workflow_dispatch' || !inputs.deploy_only) && steps.dup.outputs.skip != 'true' }}
+        if: ${{ always() && (github.event_name != 'workflow_dispatch' || !inputs.deploy_only) && steps.dup.outputs.skip != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: daily-check-log
@@ -86,7 +89,9 @@ jobs:
           echo "::warning::条数检查未通过 —— 走历史快照并集重建，保证当天仍有更新"
           python scripts/merge_snapshot_history.py --apply
           python scripts/sync_std_to_proto.py
-          python scripts/build_runstate.py
+          python scripts/build_refgroups.py || true
+          python scripts/inject_refdata.py || true
+          python scripts/build_runstate.py || true
           python scripts/pre_push_check.py || true
       - name: 上传站点产物
         uses: actions/upload-pages-artifact@v3
