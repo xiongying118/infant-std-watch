@@ -92,7 +92,7 @@ jobs:
           python scripts/build_refgroups.py || true
           python scripts/inject_refdata.py || true
           python scripts/build_runstate.py || true
-          python scripts/pre_push_check.py || true
+          python scripts/pre_push_check.py
       - name: 上传站点产物
         uses: actions/upload-pages-artifact@v3
         with:
