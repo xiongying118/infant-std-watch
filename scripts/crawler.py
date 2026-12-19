@@ -40,7 +40,8 @@ SNAP_DIR = os.path.join(DATA, "snapshots")
 # SRC-06/07 是"公告列表全量"型，不按关键词逐个查（内部已有相关性过滤），
 #        给多少都只发一次列表请求，所以配额小也无妨。
 SOURCE_QUERY_LIMIT = {
-    "SRC-05": 60, "SRC-02": 12, "SRC-01": 10,
+    # ★ 2026-12-19：60 会截断（关键词表 23 + 通则 60+ → 后面 GB 2763/31650/7718 等被挤掉）
+    "SRC-05": 120, "SRC-02": 12, "SRC-01": 10,
     "SRC-06": 6, "SRC-07": 6, "SRC-08": 8,
 }
 
@@ -899,6 +900,32 @@ def run_once(source_codes: list[str] | None = None, run_extras: bool = True) -> 
 
         t0 = time.time()
         try:
+            # ★★ 源整体宕机时快速跳过，别把抓取预算烧在第一个源上 ★★
+            #   2026-11-14 实测：CFSA（主力源）nginx 全站 502，
+            #   每个检索词 3 次重试 + 10/30/90 秒退避 → 一个词 130 秒，
+            #   60 个词 42 分钟，把 900 秒预算全烧光，
+            #   后面的 SRC-01/02/06/07/08/11、公告、勘误**一个都没跑到**，
+            #   而当天 crawl_logs 是空的（被 kill 前没写日志），
+            #   页面只会显示"昨天有数据"，看不出"今天根本没抓到"。
+            #
+            #   探活只花 1 秒：源挂了立刻跳过，其余源照常抓。
+            probe = getattr(ad, "health_check", None)
+            if callable(probe):
+                alive, why = probe()
+                if not alive:
+                    log.error("[%s] 源不可用（%s），跳过本源，保住其余源的抓取预算",
+                              code, why)
+                    con = _con()
+                    con.execute(
+                        "INSERT INTO crawl_logs(level,source_code,message,cost_ms)"
+                        " VALUES('error',?,?,?)",
+                        (code, f"源不可用（探活失败）：{why}",
+                         int((time.time() - t0) * 1000)))
+                    con.commit()
+                    con.close()
+                    _mark_source_fail(code)
+                    counts[code] = -1
+                    continue
             log.info("[%s] 开始抓取 %s（%d 个检索词）", code, base, len(query_terms))
             stds = fetch_source(code, query_terms)
             old = load_snapshot(code)

@@ -266,12 +266,28 @@ def ref_keywords() -> list[str]:
     for v in bg.values():
         refs.update(v)
     # 归一成检索词：GB5009.5 → GB 5009.5
+    # ★ 2026-12-19：用 details 里的**已知主号**做白名单 —— 正文抽号有 OCR/拼接噪声
+    #   （"GB 27600" 这种 5 位主号），只留确实存在的标准号主号。
+    details = d.get("details") or {}
+    known_main = set()
+    for k in details:
+        m0 = re.match(r"^(?:GB/T|GB|QB/T|QB)\s*(\d+(?:\.\d+)?)", _clean_no(k))
+        if m0:
+            known_main.add(m0.group(1))
     terms = set()
     for r in refs:
         m = re.match(r"^(GB/T|GB|QB/T|QB)(\d+(?:\.\d+)?)", _clean_no(r))
         if m:
             prefix = {"GBT": "GB/T", "QB": "QB", "QBT": "QB/T"}.get(m.group(1), "GB")
-            terms.add(f"{prefix} {m.group(2)}")
+            num = m.group(2)
+            # ★ 2026-12-19 清洗脏词：通则正文里「GB 13432」「GB 2760」被拼成
+            #   GB 134320 / GB 27600（主号 6 位整数）→ 占掉检索词位置、还搜出垃圾。
+            #   正常主号最多 5 位整数 + 至多 3 位小数。
+            if not re.match(r"^\d{1,5}(?:\.\d{1,3})?$", num):
+                continue
+            if known_main and num not in known_main:
+                continue
+            terms.add(f"{prefix} {num}")
     return sorted(terms)
 
 

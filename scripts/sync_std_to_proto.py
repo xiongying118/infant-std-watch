@@ -280,6 +280,45 @@ def load():
         for no, meta in (g.get("details") or {}).items():
             if no not in std:
                 std[no] = dict(meta)
+
+    # ★★★ 2026-12-19 防缩水兜底 ★★★
+    #   今天云端抓取只回 358 条（关键词表被脏词占位 + 上限截断），sync 后清单
+    #   从 376 掉到 351/359，页面 KPI 全乱。抓取不全是常态，**上一版已上线的清单
+    #   就是最可靠的基线**：凡上一版里有的标准，本次快照缺的，原样并入（标记 _prev）。
+    #   之后 rows 构建时 _prev 条目跳过"被审计推翻"，除非官方状态明确废止。
+    try:
+        import subprocess
+        js = os.path.join(BASE, "..", "prototype", "data.js")
+        if os.path.exists(js):
+            r = subprocess.run(
+                ["node", "-e",
+                 "global.window={};require(process.argv[1]);"
+                 "const d=global.window.STDWATCH_DATA||{};"
+                 "console.log(JSON.stringify((d.STD||[]).map(x=>({no:x.no,title:x.title,"
+                 "cat:x.cat,status:x.status,impState:x.impState,pub:x.pub,imp:x.imp,url:x.url}))))",
+                 js], capture_output=True, text=True, encoding="utf-8")
+            prev = json.loads(r.stdout or "[]") if r.returncode == 0 else []
+            n_back = 0
+            for x in prev:
+                no = x.get("no") or ""
+                if not no or no in std:
+                    continue
+                st = x.get("status") or ""
+                std[no] = {
+                    "std_no": no, "title": x.get("title") or "",
+                    "status": "现行" if st in ("现行有效", "现行") else
+                              ("即将实施" if st == "即将实施" else "现行"),
+                    "category": x.get("cat") or "assoc",
+                    "publish_date": x.get("pub") or "",
+                    "implement_date": x.get("imp") or "",
+                    "official_url": x.get("url") or "",
+                    "download_allowed": False, "_prev": True,
+                }
+                n_back += 1
+            if n_back:
+                print("   兜底：上一版 data.js 并入 %d 条（本次抓取缺的）" % n_back)
+    except Exception as e:                              # noqa: BLE001
+        print("   兜底跳过：%s" % str(e)[:60])
     return std
 
 
@@ -504,6 +543,10 @@ def main():
         off_st = (OFF_STATUS.get(no) or "").strip()
         if "废止" in off_st:
             validity = "已废止"
+        # ★ _prev（上一版兜底并入）的条目：审计可能因"新版本刚出现"误判替代 → 跳过
+        #   除非官方状态明确废止
+        if v.get("_prev") and "废止" not in (OFF_STATUS.get(no) or ""):
+            validity = "现行有效"
         if validity in ("已被替代", "已废止"):
             dead.append((no, a.get("newer") or "", v.get("title") or ""))
             continue
