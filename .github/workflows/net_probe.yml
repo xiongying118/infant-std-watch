@@ -1,0 +1,19 @@
+name: 网络可达性探测（临时）
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 测 WorkBuddy 中转 → CFSA
+        run: |
+          echo "== app 根 =="
+          curl -s -m 20 -o /dev/null -w "HTTP %{http_code} %{time_total}s\n" "https://cfsa-relay.app.workbuddy.host/?sharecode=E4MOKUB6JO" || echo "FAIL"
+          echo "== app /ping =="
+          curl -s -m 30 "https://cfsa-relay.app.workbuddy.host/ping?sharecode=E4MOKUB6JO" | head -c 300; echo
+          echo "== app /fwd 勘误检索 =="
+          curl -s -m 30 -o /tmp/o.json -w "HTTP %{http_code} size=%{size_download} t=%{time_total}s\n" "https://cfsa-relay.app.workbuddy.host/fwd?sharecode=E4MOKUB6JO&k=stdwatch-20261220&u=https%3A%2F%2Fsppt.cfsa.net.cn%3A8086%2Fdb&task=indexSearch&isLength=9999&num_tn=4&standard_type=&keyword="
+          head -c 200 /tmp/o.json; echo
