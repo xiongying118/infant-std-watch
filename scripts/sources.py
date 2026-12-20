@@ -36,6 +36,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 
 from http_client import Fetcher
+from cfsa_relay import wrap as _cfsa_wrap   # ★ 2026-12-20：CFSA 抓取经国内中转（配 CFSA_RELAY 才生效）
 
 # 标准号归一化：GB 10765-2021 → GB10765-2021
 _STD_NO_RE = re.compile(r"(GB/T|GB|QB/T|QB|DB\d*/T|T/[A-Z]+|ISO|IEC)\s*"
@@ -522,6 +523,10 @@ class CfsaSpptAdapter:
 
     def __init__(self, fetcher: Fetcher | None = None):
         self.f = fetcher or Fetcher(self.name)
+        # ★ 2026-12-20：配了 CFSA_RELAY（云端的国内中转应用）→ self.base 改走中转；
+        #   _ensure_session / health_check / _search_raw 都用 self.base，自动生效。
+        #   页面展示的 official_url 仍由 static detail_url() 生成官方地址（不中转）。
+        self.base = _cfsa_wrap(self.base)
         self._inited = False
 
     def _ensure_session(self) -> None:
@@ -821,7 +826,7 @@ class CfsaSpptAdapter:
             return ""
         try:
             r = self.f.session.get(
-                f"https://sppt.cfsa.net.cn:8086/staticPages/{guid}.html", timeout=30)
+                _cfsa_wrap(f"https://sppt.cfsa.net.cn:8086/staticPages/{guid}.html"), timeout=30)
             if r.status_code != 200:
                 return ""
             t = re.sub(r"\s+", " ", _strip_tags(r.text))
@@ -939,8 +944,8 @@ class CfsaSpptAdapter:
                 data={"task": "view_Document", "accessData": "gj",
                       "bzlb": "", "fact_name": fact_name, "file_guid": ""},
                 timeout=30)
-            url = (f"https://sppt.cfsa.net.cn:8086/diskFilePath/"
-                   f"swfupload/{fact_name}")
+            url = _cfsa_wrap(f"https://sppt.cfsa.net.cn:8086/diskFilePath/"
+                             f"swfupload/{fact_name}")
             r = self.f.session.get(
                 url, timeout=40,
                 headers={"Referer": f"https://sppt.cfsa.net.cn:8086/WechatPdf/viewer.jsp"})

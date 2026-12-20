@@ -60,8 +60,9 @@ def main():
         import requests
         import urllib3
         urllib3.disable_warnings()
-        r = requests.get("https://sppt.cfsa.net.cn:8086/db?task=indexSearch"
-                         "&isLength=9999&num_tn=99&standard_type=&keyword=",
+        from cfsa_relay import wrap as _wrap
+        r = requests.get(_wrap("https://sppt.cfsa.net.cn:8086/db?task=indexSearch"
+                               "&isLength=9999&num_tn=99&standard_type=&keyword="),
                          headers={"User-Agent": "Mozilla/5.0"}, timeout=120, verify=False)
         r.raise_for_status()
         json.dump(r.json(), io.open(ALL, "w", encoding="utf-8", newline="\n"),

@@ -33,10 +33,14 @@ def _probe() -> bool:
         import requests
         import urllib3
         urllib3.disable_warnings()
+        # ★ 2026-12-20：配了 CFSA_RELAY（国内中转应用）→ 探中转；超时放宽到 15 秒（多一跳）
+        from cfsa_relay import wrap, enabled
+        url = wrap(PROBE_URL) if enabled() else PROBE_URL
+        tmo = 15.0 if enabled() else TIMEOUT_S
         r = requests.post(
-            PROBE_URL, data={"task": "index"},
+            url, data={"task": "index"},
             headers={"User-Agent": "Mozilla/5.0"},
-            timeout=TIMEOUT_S, verify=False)
+            timeout=tmo, verify=False)
         return r.status_code < 500
     except Exception:                                  # noqa: BLE001
         return False
