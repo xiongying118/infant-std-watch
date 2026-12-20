@@ -64,6 +64,9 @@ jobs:
         if: ${{ (github.event_name != 'workflow_dispatch' || !inputs.deploy_only) && steps.dup.outputs.skip != 'true' }}
         env:
           STDWATCH_FETCH_BUDGET_S: "2400"
+          # ★ 2026-12-20：CFSA 只放大陆 IP → 经 WorkBuddy 云端（国内节点）中转应用转发
+          #   （/fwd?sharecode=…&k=…&u=<urlencoded 官方 URL>；见 scripts/cfsa_relay.py）
+          CFSA_RELAY: "https://cfsa-relay.app.workbuddy.host/fwd?sharecode=E4MOKUB6JO&k=stdwatch-20261220&u="
         run: |
           set -o pipefail
           python scripts/daily_check.py 2>&1 | tee /tmp/check.log
