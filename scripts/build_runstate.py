@@ -331,6 +331,23 @@ def today_delta(latest=None):
                         _hist.add(str(kk).replace(" ", ""))
     except Exception:                             # noqa: BLE001
         pass
+    # ★ 2026-12-20：云端仓库的**快照历史不完整**（workflow 只提交 data.js，不提交快照：
+    #   云端 history 36 个文件 vs 本机 71 个）→ 云端一跑就把 10 个旧标准
+    #   （GB 2762-2026、GB 5413.18-2010、GB 5420-2010…）报成「今日新增」。
+    #   上一版 data.js 的 STD 就是最可靠的「此前已知标准」全集：
+    #   workflow 在抓取前把它拷到 /tmp/data_before.js（环境变量可覆盖路径），这里并进 _hist。
+    try:
+        _prev = os.environ.get("STDWATCH_PREV_DATA") or "/tmp/data_before.js"
+        if os.path.exists(_prev):
+            _txt = io.open(_prev, encoding="utf-8", errors="ignore").read()
+            _n0 = len(_hist)
+            for _m in re.finditer(r'no:\s*"((?:[^"\\]|\\.)*)"', _txt):
+                _hist.add(_m.group(1).replace(" ", ""))
+            if len(_hist) > _n0:
+                print("   today_delta: 上一版 data.js 并入 %d 个已知标准号到历史集"
+                      % (len(_hist) - _n0))
+    except Exception:                             # noqa: BLE001
+        pass
     if _hist:
         _before = len(new_items)
         new_items = [x for x in new_items
