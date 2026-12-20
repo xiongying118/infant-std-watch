@@ -44,6 +44,12 @@ RELEVANT_RE = re.compile(
 
 
 def main():
+    # ★ 2026-12-20：CFSA 不可达（云端海外访问不到）→ 立刻返回，不等 120 秒超时
+    from cfsa_probe import reachable
+    if not reachable():
+        print("  CFSA 不可达（当前网络访问不到 sppt.cfsa.net.cn），跳过按日期补漏")
+        return 0
+
     ap = argparse.ArgumentParser()
     ap.add_argument("date", help="发布日期，如 2026-12-01")
     ap.add_argument("--apply", action="store_true")

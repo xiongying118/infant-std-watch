@@ -1591,3 +1591,7 @@ span.lr-dyn:empty{display:inline-block;min-width:90px;min-height:14px;
 
 /* 标准清单：标准号列不折行（2026-12-11，GB 2763.1-2022 曾被折成两行） */
 #listBody td:first-child .no{white-space:nowrap}
+
+/* 今日检查条：部分官方源没查到（2026-12-20，与上方 runAlert 同色系） */
+.today-bar.warn{border-left-color:#a16207;background:#fefce8}
+.today-bar.warn .tb-t{color:#854d0e}

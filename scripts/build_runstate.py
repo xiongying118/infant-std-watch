@@ -446,8 +446,10 @@ def collect():
         if age_h > 36:
             out["healthy"] = False
 
-        # 下次 = 按真实 cron 推算（北京时间 09:07 / 17:07）
-        nxt = _next_cron_cn(latest_cn)
+        # ★ 2026-12-20：今天已检查过 → 今天剩下的兜底点（01:30/03:30/06:30）
+        #   都会被「当日去重」跳过，下次真正抓取是**明天主点 00:30**。
+        #   原来从 lastRun 往后推得到「下次 01:30」—— 一小时后又跑一遍是假的。
+        nxt = _next_run_cn(latest_cn.strftime("%Y-%m-%d"))
         out["nextRun"] = nxt.strftime("%Y-%m-%d %H:%M")
         if nxt < now:
             out["nextRun"] = "已逾期（原定 {}）".format(nxt.strftime("%Y-%m-%d %H:%M"))
@@ -480,6 +482,27 @@ def collect():
         out["failedSources"] = [{"code": c, "lastFail": t} for c, t in failed]
         out["healthy"] = False
     return out
+
+
+def _next_run_cn(last_check_day: str):
+    """从「现在」（北京时间）推下一次**真正会执行抓取**的时间。
+
+    与 workflow 的「当日去重」口径一致：
+      · 今天已检查过 → 今天剩余的 cron 点都会被去重跳过
+      · 今天还没检查 → 下一个 cron 点就是真正抓取时间
+    """
+    now_ = now_cn()                # 北京时间（云端 UTC 也换算过）
+    cn_hours = sorted(set((h + _CRON_UTC_OFFSET) % 24 for h in _CRON_HOURS))
+    today = now_.strftime("%Y-%m-%d")
+    for day in (0, 1, 2):
+        d = (now_ + timedelta(days=day)).date()
+        if day == 0 and last_check_day == today:
+            continue
+        for bh in cn_hours:
+            c = datetime(d.year, d.month, d.day, bh, _CRON_MINUTE)
+            if c > now_:
+                return c
+    return now_ + timedelta(days=1)
 
 
 def _next_cron_cn(latest_cn):

@@ -162,6 +162,7 @@ def verify():
 
 def main() -> int:
     skip = "--skip-fetch" in sys.argv
+    cfsa_ok = (not skip)      # ★ 2026-12-20：CFSA 是否可达（云端海外访问不到）
     print("=" * 68)
     print("每日检查  " + datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     print("=" * 68)
@@ -202,11 +203,28 @@ def main() -> int:
         #   「用户 2026-10-06 点名要的标准」在云端从来没生效过。
         #
         #   放在抓取之后、分类重建之前：先补齐数据，再统一算分类。
-        ok2 = run("补抓点名标准", ["scripts/fetch_wanted.py"], allow_fail=True,
-                  timeout=(180 if budget > 0 else None))
-        if not ok2:
-            print("   注意：补抓未完成，缺失的标准这轮不会进清单。")
-            print("   页面会如实显示各源条数与抓取时间，不会假装完整。")
+        # ★ 2026-12-20：CFSA 只允许中国大陆 IP，云端（GitHub 海外 runner）连不上 ★
+        #   实测 DNS 能解析但 8086/443 全部 TCP 连接超时 → SRC-05 必失败（沿用上一版）。
+        #   后面 5 个依赖 CFSA 的步骤各自要等 120~240 秒超时（云端一天白烧 ~15 分钟）。
+        #   这里先统一探活（6 秒，带缓存，见 scripts/cfsa_probe.py），不可达就全部跳过。
+        try:
+            if str(os.path.join(os.path.dirname(os.path.abspath(__file__)))) not in sys.path:
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from cfsa_probe import reachable as _cfsa_reachable
+            cfsa_ok = _cfsa_reachable()
+        except Exception as e:                          # noqa: BLE001
+            print("   CFSA 探活异常（按可达处理）：%s" % str(e)[:60])
+            cfsa_ok = True
+        if not cfsa_ok:
+            print("   CFSA 不可达（云端的海外网络访问不到 sppt.cfsa.net.cn）：")
+            print("   跳过 点名补抓 / 引用元数据 / 替代关系 / 按日期补漏，SRC-05 沿用上一版")
+
+        if cfsa_ok:
+            ok2 = run("补抓点名标准", ["scripts/fetch_wanted.py"], allow_fail=True,
+                      timeout=(180 if budget > 0 else None))
+            if not ok2:
+                print("   注意：补抓未完成，缺失的标准这轮不会进清单。")
+                print("   页面会如实显示各源条数与抓取时间，不会假装完整。")
 
         # ★★ 2026-11-05 补上：通则引用标准的元数据与替代关系每日刷新 ★★
         #
@@ -222,10 +240,11 @@ def main() -> int:
         #     不跑 → 库里有老号、没有新号 → 实验室真正该用的新方法不在监控范围
         #
         # 两个都要联网，给独立超时预算；失败不阻断后续（allow_fail）。
-        run("补抓引用标准元数据", ["scripts/fetch_ref_details.py"], allow_fail=True,
-            timeout=(240 if budget > 0 else None))
-        run("补全跨号替代关系", ["scripts/fill_replacements.py"], allow_fail=True,
-            timeout=(240 if budget > 0 else None))
+        if cfsa_ok:
+            run("补抓引用标准元数据", ["scripts/fetch_ref_details.py"], allow_fail=True,
+                timeout=(240 if budget > 0 else None))
+            run("补全跨号替代关系", ["scripts/fill_replacements.py"], allow_fail=True,
+                timeout=(240 if budget > 0 else None))
 
         # ★ 重算分类（2026-10-07 补上，之前漏了）★
     #   category 是在**抓取当时**写进快照的。之后改了 guess_category
@@ -248,11 +267,12 @@ def main() -> int:
     #   根因：SRC-05 的列表抓取只拿回一部分，同一天公告里的其它标准静默丢失
     #   （2026-12-01 那批 23 项只入库 4 项）。现在每天对「今天/昨天/前天」三个发布日期
     #   拉 CFSA 全量做比对，缺的直接写进快照。
-    import datetime as _dt
-    for _d in range(0, 3):
-        _date = (_dt.date.today() - _dt.timedelta(days=_d)).isoformat()
-        run("按发布日期补漏 %s" % _date,
-            ["scripts/fetch_by_date.py", _date, "--apply"], allow_fail=True)
+    if cfsa_ok:
+        import datetime as _dt
+        for _d in range(0, 3):
+            _date = (_dt.date.today() - _dt.timedelta(days=_d)).isoformat()
+            run("按发布日期补漏 %s" % _date,
+                ["scripts/fetch_by_date.py", _date, "--apply"], allow_fail=True)
     run("补回历史快照漏项", ["scripts/merge_snapshot_history.py", "--apply"],
         allow_fail=True)
     run("重建标准清单", ["scripts/sync_std_to_proto.py"], allow_fail=True)

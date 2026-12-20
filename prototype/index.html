@@ -2306,13 +2306,13 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg
   </div>
 </div>
 
-<script src="data.js?v=20261219a"></script>
+<script src="data.js?v=20261220b"></script>
 <!-- ★ 全站输入防抖（2026-11-02）★ 必须排在所有组件之前：
      oninput 触发的整块重绘会把正在编辑的输入框销毁 → 焦点丢失、
      光标回开头、页面高度变 → 抖动。这个脚本全局兜底。 -->
 <script src="focus.js"></script>
 <!-- ★ 视觉重设计（2026-11-01）★ 深墨蓝 + 翡翠金 · 必须放在最后才能覆盖旧样式 -->
-<link rel="stylesheet" href="theme.css?v=20261211d">
+<link rel="stylesheet" href="theme.css?v=20261220a">
 <!-- ★ 用户状态持久化（2026-11-01）★ 必须排在 workbench.js 之前 -->
 <script src="store.js"></script>
 <!-- ★ 删除权限与二次确认（2026-11-03）★
@@ -2320,7 +2320,7 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg
      且在 jsa/ledger/workbench/labbench 之前（那些模块调用 Guard）。 -->
 <script src="guard.js"></script>
 <!-- ★ 实验室台账数据（2026-11-01）★ 设备/试剂/留样/质控/人员/能力矩阵 -->
-<script src="labdata.js?v=20261219a"></script>
+<script src="labdata.js?v=20261220b"></script>
 <!-- ★ 实验室新增 8 个模块的种子数据（2026-11-01）★ 委托单/CAPA/排班/配制/出入库/报告/内审/环境 -->
 <script src="labdata2.js?v=20261126p"></script>
 <script src="labcost.js?v=20261128a"></script>
@@ -2346,7 +2346,7 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 <script src="qwform.js"></script>
 <script src="qwguide.js?v=20261124f"></script>
 <!-- ★ 工具之间的关联性（2026-11-04 晚）★ -->
-<script src="qwlink.data.js?v=20261219a"></script>
+<script src="qwlink.data.js?v=20261220b"></script>
 <script src="qwlink.js?v=20261124c"></script>
 <script src="qms-haccp.js?v=20261124k"></script>
 <!-- data.js 缺失时给出明确提示，不能静默空白 -->
@@ -4993,6 +4993,11 @@ function renderTodayBar(){
   const total = nNew + nChg + nEr;
   const at = (td.at || "").slice(11, 16);          // 18:56
   const isToday = td.date === today;
+  /* ★ 2026-12-20 用户截图：「有官方源没查到：SRC-05」+ 下面绿色条仍写「官方无新增/换版/勘误」
+     —— 自相矛盾。有源失败时不能再声称「官方无新增」，改黄色警示态，只说
+     「其余源已检查、失败的源沿用上次」。 */
+  const failed = (rs.failedSources || []).map(f => f.code).filter(Boolean);
+  const failTxt = failed.join("、");
 
   let cls = "today-bar mute", icon = "🕗", title = "", sub = "", meta = "";
   if(isToday && total > 0){
@@ -5004,6 +5009,13 @@ function renderTodayBar(){
     const names = (td.new || []).slice(0, 3).map(x =>
         x.no + (x.imp ? "（" + x.imp + " 实施）" : ""));
     sub = names.join(" · ") + ((td.new || []).length > 3 ? " 等" : "");
+    if(failed.length) sub += (sub ? "　" : "") + "⚠ " + failTxt + " 本次没查到（沿用上次）";
+    meta = (at ? at + " 完成" : "") + " · 下次 " + (rs.nextRun || "").slice(5, 16);
+  } else if(isToday && failed.length){
+    cls = "today-bar warn"; icon = "⚠";
+    title = "今日已检查，但有官方源没查到：" + failTxt;
+    sub = "其余源无新增 / 换版 / 勘误；" + failTxt + " 此次抓取失败，数据沿用上次"
+        + "（不能按「最近没有变更」判断）";
     meta = (at ? at + " 完成" : "") + " · 下次 " + (rs.nextRun || "").slice(5, 16);
   } else if(isToday){
     cls = "today-bar ok"; icon = "✅";
