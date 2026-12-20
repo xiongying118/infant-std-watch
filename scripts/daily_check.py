@@ -246,6 +246,13 @@ def main() -> int:
             run("补全跨号替代关系", ["scripts/fill_replacements.py"], allow_fail=True,
                 timeout=(240 if budget > 0 else None))
 
+        # ★ 2026-12-20：CFSA 不可达（云端海外）→ 用食品伙伴网（国内、云端可达）当替补 ★
+        #   只做「发现新发布的食安国标并入库」（新增）；状态/替代仍以 CFSA 为准。
+        if not cfsa_ok:
+            run("伙伴网替补（发现新发布国标）",
+                ["scripts/fetch_foodmate_standby.py"], allow_fail=True,
+                timeout=(180 if budget > 0 else None))
+
         # ★ 重算分类（2026-10-07 补上，之前漏了）★
     #   category 是在**抓取当时**写进快照的。之后改了 guess_category
     #   的号段表（把GB 23790/29923 从 product 挪到 prod 等），
