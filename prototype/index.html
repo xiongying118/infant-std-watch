@@ -5014,8 +5014,13 @@ function renderTodayBar(){
   } else if(isToday && failed.length){
     cls = "today-bar warn"; icon = "⚠";
     title = "今日已检查，但有官方源没查到：" + failTxt;
+    const sb = rs.standby || null;
     sub = "其余源无新增 / 换版 / 勘误；" + failTxt + " 此次抓取失败，数据沿用上次"
         + "（不能按「最近没有变更」判断）";
+    if(sb){
+      sub = "其余源无新增 / 换版 / 勘误；" + failTxt + " 官方源云端访问不到，已用" + sb.via
+          + "替补核对：" + (sb.added ? ("发现 " + sb.added + " 条新标准") : "无新发布");
+    }
     meta = (at ? at + " 完成" : "") + " · 下次 " + (rs.nextRun || "").slice(5, 16);
   } else if(isToday){
     cls = "today-bar ok"; icon = "✅";
@@ -6495,12 +6500,16 @@ function renderRunState(){
     box.className = "notice warn";
     box.style.display = "flex";
     var fs = st.failedSources.map(f => f.code).join("、");
+    var sb = st.standby || null;
+    var sbTxt = sb ? ('<div style="margin-top:5px">已用<b>' + sb.via + '</b>替补核对新发布的标准：'
+      + (sb.added ? ('发现 <b>' + sb.added + ' 条新标准</b>，已入库') : '未发现新发布标准')
+      + '（第三方数据，仅作提示）。</div>') : '';
     box.innerHTML = '<span>⚠</span><div><b>有官方源没查到：' + fs + '</b>。'
-      + '该源本次抓取失败，它的数据<b>沿用上一版</b>（' + st.lastRun + ' 之前）。'
+      + (sb ? '该官方源从云端网络访问不到；' : '该源本次抓取失败，它的数据<b>沿用上一版</b>（' + st.lastRun + ' 之前）。')
       + '<div style="margin-top:5px"><b>这不是"官方没有新标准"</b> —— '
       + '是这个源暂时访问不到，期间的新标准、换版、勘误<b>可能漏了</b>，'
       + '不要按"最近没有变更"来判断。其余源本次已正常检查。'
-      + '</div></div>';
+      + '</div>' + sbTxt + '</div>';
   }else if(!st.healthy){
     box.className = "notice warn";
     box.style.display = "flex";

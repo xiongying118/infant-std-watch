@@ -363,7 +363,8 @@ def collect():
     """读真实文件，算出运行状态。返回可直接注入页面的 dict。"""
     out = {"schedule": SCHEDULE, "sources": [], "extras": [],
            "lastRun": "", "nextRun": "", "everRan": False,
-           "lastRunDetail": "", "healthy": True, "failedSources": []}
+           "lastRunDetail": "", "healthy": True, "failedSources": [],
+           "standby": None}
 
     # ---- 各源快照 ----
     latest = None
@@ -481,6 +482,16 @@ def collect():
     if failed:
         out["failedSources"] = [{"code": c, "lastFail": t} for c, t in failed]
         out["healthy"] = False
+        # ★ 2026-12-20：CFSA 不可达时用食品伙伴网替补（fetch_foodmate_standby.py 写此日志）
+        try:
+            _sb = json.load(io.open(os.path.join(DATA, "foodmate_standby.json"),
+                                    encoding="utf-8"))
+            if str(_sb.get("at", "")).startswith(time.strftime("%Y-%m-%d")):
+                out["standby"] = {"via": "食品伙伴网",
+                                  "added": len(_sb.get("added") or []),
+                                  "at": _sb.get("at") or ""}
+        except Exception:                               # noqa: BLE001
+            pass
     return out
 
 
@@ -605,6 +616,9 @@ def render(st) -> str:
     failed = ",".join(
         '{code:"%s", lastFail:"%s"}' % (esc(x["code"]), esc(x["lastFail"]))
         for x in st.get("failedSources", []))
+    _sb = st.get("standby") or None
+    stand = ('{via:"%s", added:%d, at:"%s"}' % (esc(_sb["via"]),
+             int(_sb.get("added") or 0), esc(_sb.get("at") or ""))) if _sb else "null"
     head = (
         "/* ===== 运行状态（由 scripts/build_runstate.py 从真实快照生成）=====\n"
         "   ★ 不要手改 ★ 每次抓取后跑：\n"
@@ -623,6 +637,7 @@ def render(st) -> str:
         "  everRan:%s,\n"
         "  healthy:%s,\n"
         "  failedSources:[%s],\n"
+        "  standby:%s,\n"
         "  sources:[\n%s\n  ],\n"
         "  today:{\n"
         "  date:\"%s\", at:\"%s\", nNew:%d, nChanged:%d, nErata:%d,\n"
@@ -639,6 +654,7 @@ def render(st) -> str:
         "true" if st["everRan"] else "false",
         "true" if st["healthy"] else "false",
         failed,
+        stand,
         srcs,
         esc(td.get("date", "")), esc(td.get("at", "")),
         td.get("nNew", 0), td.get("nChanged", 0), td.get("nErata", 0),
