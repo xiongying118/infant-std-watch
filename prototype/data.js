@@ -851,33 +851,37 @@ window.STDWATCH_DATA = {
   /* ---- RUNSTATE ---- */
   RUNSTATE: {
   schedule:"每日 00:30（漏了凌晨自动补）",
-  lastRun:"2026-12-20 17:01",
+  lastRun:"2026-12-21 00:40",
   lastRunDetail:"0.0 小时前",
-  nextRun:"2026-12-21 00:30",
+  nextRun:"2026-12-22 00:30",
   everRan:true,
   healthy:true,
   failedSources:[],
   standby:null,
   sources:[
-  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-20 16:55"},
-  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-20 16:58"},
-  {code:"SRC-05", file:"SRC-05_latest.json", count:403, mtime:"2026-12-20 17:01"},
-  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-20 16:55"},
-  {code:"SRC-07", file:"SRC-07_latest.json", count:0, mtime:"2026-12-20 16:55"},
-  {code:"SRC-08", file:"SRC-08_latest.json", count:57, mtime:"2026-12-20 16:51"},
-  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-20 16:56"}
+  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-21 00:34"},
+  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-21 00:37"},
+  {code:"SRC-05", file:"SRC-05_latest.json", count:403, mtime:"2026-12-21 00:40"},
+  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-21 00:34"},
+  {code:"SRC-07", file:"SRC-07_latest.json", count:0, mtime:"2026-12-21 00:34"},
+  {code:"SRC-08", file:"SRC-08_latest.json", count:57, mtime:"2026-12-21 00:30"},
+  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-21 00:35"}
   ],
   today:{
-  date:"2026-12-20", at:"2026-12-20 17:01", nNew:0, nChanged:0, nErata:0,
-  new:[],
+  date:"2026-12-21", at:"2026-12-21 00:40", nNew:5, nChanged:0, nErata:0,
+  new:[    {no:"GB 5413.18-2010", title:"食品安全国家标准 婴幼儿食品和乳品中维生素C的测定", imp:"2010-06-01", pub:"2010-03-26", src:"SRC-05"},
+    {no:"GB 5413.20-2013", title:"食品安全国家标准 婴幼儿食品和乳品中胆碱的测定", imp:"2014-06-01", pub:"2013-11-29", src:"SRC-05"},
+    {no:"GB 5413.30-2010", title:"食品安全国家标准 乳和乳制品杂质度的测定", imp:"2010-06-01", pub:"2010-03-26", src:"SRC-05"},
+    {no:"GB 5413.31-2013", title:"食品安全国家标准 婴幼儿食品和乳品中脲酶的测定", imp:"2014-06-01", pub:"2013-11-29", src:"SRC-05"},
+    {no:"GB 5420-2010", title:"食品安全国家标准 干酪", imp:"2010-12-01", pub:"2010-03-26", src:"SRC-05"}],
   changed:[],
   erata:[]
   },
   extras:[
-  {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-20 16:56"},
-  {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-20 16:57"}
+  {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-21 00:35"},
+  {label:"勘误与修改单", file:"erata_latest.json", count:187, mtime:"2026-12-21 00:36"}
   ],
-  logs:[["2026-12-20 17:01:46","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 403 条"],["2026-12-20 16:58:09","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-20 16:57:08","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-20 16:56:35","ok","[公告] 收录 57 条发布公告"],["2026-12-20 16:56:29","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-20 16:55:29","ok","[SRC-07] 工信部行业公告 抓取 0 条（该源常为 0，属正常）"],["2026-12-20 16:55:20","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-20 16:55:09","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-12-20 16:51:22","ok","[SRC-08] 全国团体标准 抓取 57 条（仅作参考）"]]
+  logs:[["2026-12-21 00:40:51","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 403 条"],["2026-12-21 00:37:21","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-21 00:36:19","ok","[勘误] 收录 187 条标准勘误 / 修改单"],["2026-12-21 00:35:47","ok","[公告] 收录 57 条发布公告"],["2026-12-21 00:35:42","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-21 00:34:47","ok","[SRC-07] 工信部行业公告 抓取 0 条（该源常为 0，属正常）"],["2026-12-21 00:34:37","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-21 00:34:25","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-12-21 00:30:42","ok","[SRC-08] 全国团体标准 抓取 57 条（仅作参考）"]]
 },
   /* ---- CNASDOCS ---- */
   CNASDOCS: [
