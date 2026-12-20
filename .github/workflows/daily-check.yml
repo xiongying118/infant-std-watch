@@ -11,6 +11,10 @@ on:
         description: '只重新部署，跳过抓取（约 1 分钟）'
         type: boolean
         default: false
+      force:
+        description: '强制跑一次（忽略当日去重，手动测试用）'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,7 +35,7 @@ jobs:
         id: dup
         # ★ 2026-12-18：cron-job.org 走的是 workflow_dispatch，原来只对 schedule 去重
         #   → 每小时都完整抓一遍（一天 24 次），大量失败还烧时间。改成所有非“只部署”触发都去重。
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.deploy_only) }}
+        if: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.deploy_only)) && !inputs.force }}
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%F)
           if grep -q "lastRun:\"$TODAY" prototype/data.js; then
