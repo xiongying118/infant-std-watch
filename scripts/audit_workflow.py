@@ -49,6 +49,7 @@ def main():
     need("continue-on-error: true" in s, "抓取失败不阻断后续（continue-on-error）")
     need("id: fetch" in s, "抓取步骤有 id: fetch")
     need("always() &&" in s, "日志上传 always()")
+    need("!inputs.force" in s, "保留 force 输入（手动强制跑一次，绕过当日去重）")
     need(re.search(r"steps\.dup\.outputs\.skip != 'true'", s) is not None,
          "后续步骤依赖 dup.skip 判断")
     need("github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch'"
