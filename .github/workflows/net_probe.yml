@@ -1,0 +1,30 @@
+name: 中转端到端测试（临时）
+
+on:
+  workflow_dispatch:
+
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q -r requirements.txt
+      - name: 走 CFSA_RELAY 测适配器
+        env:
+          CFSA_RELAY: "https://cfsa-relay.app.workbuddy.host/fwd?sharecode=E4MOKUB6JO&k=stdwatch-20261220&u="
+        run: |
+          python - <<'PY'
+          import sys; sys.path.insert(0, 'scripts')
+          from cfsa_probe import reachable
+          print('probe:', reachable(force=True))
+          from sources import CfsaSpptAdapter
+          a = CfsaSpptAdapter()
+          print('health:', a.health_check())
+          r = a.search('GB 2762')
+          print('search:', [x.std_no for x in r][:4])
+          print('erata:', len(a.erata()))
+          print('amend:', len(a.amendments_with_summary() or []))
+          PY
