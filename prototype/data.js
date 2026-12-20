@@ -851,7 +851,7 @@ window.STDWATCH_DATA = {
   schedule:"每日 00:30（漏了凌晨自动补）",
   lastRun:"2026-12-20 00:49",
   lastRunDetail:"0.0 小时前",
-  nextRun:"2026-12-20 01:30",
+  nextRun:"2026-12-21 00:30",
   everRan:true,
   healthy:false,
   failedSources:[{code:"SRC-05", lastFail:"2026-12-19T16:31:26"}],
