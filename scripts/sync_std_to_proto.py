@@ -298,10 +298,40 @@ def load():
                  "cat:x.cat,status:x.status,impState:x.impState,pub:x.pub,imp:x.imp,url:x.url}))))",
                  js], capture_output=True, text=True, encoding="utf-8")
             prev = json.loads(r.stdout or "[]") if r.returncode == 0 else []
+            # ★★ 2026-12-21 同一文件的重复标识去重 ★★
+            #   市场监管总局同一份公告在官网会以两种标识出现：
+            #   「总局公告 2026年第39号」（公告号式）与「总局公告 2026-11-23」（日期式），
+            #   **指向同一个 official_url、同一份文件**。
+            #   快照（SRC-06）只收录公告号式；日期式是上一版 data.js 里带进来的，
+            #   于是「防缩水兜底」每次都把它并回来 → 清单里同一条公告挂两条，永远消不掉。
+            #   （12-20 的 376 条基线里是干净的一条。）
+            #   → 兜底并入时，凡是「标题 + 官方链接」都与现有条目完全一致的，跳过。
+            #   只用「标题+链接」双条件，不单看链接 —— 不同标准可能共用同一个检索页 URL。
+            #   ★ 并且**只对公告类条目生效**（no 里含「公告」）★
+            #     → GB/团标永远不走这条规则，绝不会被误删；
+            #       公告类条目本身就是同一份文件的多个标识，去重才是对的。
+            def _is_notice(no):
+                return "公告" in no
+
+            dup_sig = {}
+            for no, v in std.items():
+                if not _is_notice(no):
+                    continue
+                u = (v.get("official_url") or "").strip()
+                t = (v.get("title") or "").strip()
+                if u and t:
+                    dup_sig.setdefault((t, u), []).append(no)
+
             n_back = 0
+            n_dup = 0
             for x in prev:
                 no = x.get("no") or ""
                 if not no or no in std:
+                    continue
+                t = (x.get("title") or "").strip()
+                u = (x.get("url") or "").strip()
+                if _is_notice(no) and t and u and (t, u) in dup_sig:
+                    n_dup += 1
                     continue
                 st = x.get("status") or ""
                 std[no] = {
@@ -317,6 +347,8 @@ def load():
                 n_back += 1
             if n_back:
                 print("   兜底：上一版 data.js 并入 %d 条（本次抓取缺的）" % n_back)
+            if n_dup:
+                print("   兜底去重：跳过 %d 条同一文件的重复标识（标题+官方链接重复）" % n_dup)
     except Exception as e:                              # noqa: BLE001
         print("   兜底跳过：%s" % str(e)[:60])
     return std
