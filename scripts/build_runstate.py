@@ -226,8 +226,8 @@ def _jload(p):
         return None
 
 
-def _std_set(path=None):
-    """当前清单 STD 段里在册的标准号（去空格）集合。
+def _std_index(path=None):
+    """当前清单 STD 段：去空格标准号 → {no,title,imp,pub}。
 
     ★ 2026-12-21 用户：「这些标准都过期了，新增什么啊？」★
       GB 5413.18-2010 / 5413.20-2013 / 5413.30-2010 / 5413.31-2013 / 5420-2010
@@ -240,15 +240,35 @@ def _std_set(path=None):
     try:
         s = io.open(p, encoding="utf-8", errors="ignore").read()
     except Exception:                                    # noqa: BLE001
-        return set()
+        return {}
     a = s.find("  STD: [")
     if a < 0:
-        return set()
+        return {}
     b = s.find("\n  ],", a)
     if b < 0:
-        return set()
-    return {m.group(1).replace(" ", "")
-            for m in re.finditer(r'\{no:"((?:[^"\\]|\\.)*)"', s[a:b])}
+        return {}
+    out = {}
+
+    def _un(x):
+        return x.replace('\\"', '"').replace("\\\\", "\\")
+
+    def _fld(line, k):
+        mm = re.search(k + r':"((?:[^"\\]|\\.)*)"', line)
+        return _un(mm.group(1)) if mm else ""
+
+    for line in s[a:b].splitlines():
+        m = re.search(r'no:"((?:[^"\\]|\\.)*)"', line)
+        if not m:
+            continue
+        raw = _un(m.group(1))
+        out[raw.replace(" ", "")] = {
+            "no": raw, "title": _fld(line, "title"),
+            "imp": _fld(line, "imp"), "pub": _fld(line, "pub")}
+    return out
+
+
+def _std_set(path=None):
+    return set(_std_index(path))
 
 
 def today_delta(latest=None):
@@ -386,7 +406,8 @@ def today_delta(latest=None):
     #   它们进不了 STD，却因为没在历史快照里出现过被当成「今日新增」。
     #   硬口径：today.new 必须**在当前 STD 在册**；today.changed 也必须在册
     #   （唯一例外：原来在册、本次被标为废止 → 这是真更新，保留）。
-    _std_now = _std_set()
+    _std_now = _std_index()
+    _std_prev = {}
     if _std_now:
         _before = len(new_items)
         new_items = [x for x in new_items
@@ -395,7 +416,7 @@ def today_delta(latest=None):
             print("   today_delta: 不在现行清单（旧版/已替代）的 %d 条不算今日新增"
                   % (_before - len(new_items)))
         _prev = os.environ.get("STDWATCH_PREV_DATA") or "/tmp/data_before.js"
-        _std_prev = _std_set(_prev) if os.path.exists(_prev) else set()
+        _std_prev = _std_index(_prev) if os.path.exists(_prev) else {}
         _before = len(chg_items)
         chg_items = [x for x in chg_items
                      if str(x.get("no", "")).replace(" ", "") in _std_now
@@ -404,6 +425,26 @@ def today_delta(latest=None):
         if len(chg_items) != _before:
             print("   today_delta: 不在现行清单的 %d 条变更不算今日更新"
                   % (_before - len(chg_items)))
+
+        # ★★ 2026-12-21 晚补漏（「确保明天的检查不要再错」）★★
+        #   `fetch_by_date.py`（按发布日期补漏）和 `fetch_foodmate_standby.py`（伙伴网替补）
+        #   只写 `SRC-05_latest.json`，**不写 `SRC-05/<时间戳>.json` 快照历史** →
+        #   快照 diff 看不到它们当天补进来的新标准：标准进了清单，今日更新却是 0。
+        #   补报口径：**本次 STD 有、上一版 data.js 的 STD 没有、历史快照也没出现过**
+        #   的真标准号 → 计入今日新增。旧版/废止进不了 STD，天然不会混进来。
+        if _std_prev and len(_std_prev) >= max(80, len(_std_now) * 6 // 10):
+            _known = set(_std_prev) | _hist
+            _extra = []
+            for _k, _v in sorted(_std_now.items()):
+                if _k in _known or not std_no_re.match(str(_v.get("no") or "").strip()):
+                    continue
+                _extra.append({"no": _v["no"], "title": _v.get("title", ""),
+                               "imp": _v.get("imp", ""), "pub": _v.get("pub", ""),
+                               "src": "STD"})
+            if _extra:
+                print("   today_delta: 本次新进 STD 但快照 diff 看不到的 %d 条补报今日新增"
+                      % len(_extra))
+                new_items = dedup(new_items + _extra)
     chg_items = dedup(chg_items)
 
     ef = sorted(glob.glob(os.path.join(SNAP, "erata", "*.json")))
@@ -412,10 +453,24 @@ def today_delta(latest=None):
         a, b = _jload(ef[-2]) or [], _jload(ef[-1]) or []
         key = lambda x: (x.get("no"), x.get("sec"), x.get("erataDate"))   # noqa: E731
         ka = {key(x) for x in a if isinstance(x, dict)}
+        # ★ 2026-12-21 晚补：翻页/索引抖动把**旧勘误**挤进本次抓取 → 别当「今日新增勘误」。
+        #   只看 erataDate 在 120 天内的（新勘误的发布日期就是当前）；无日期的保留。
+        _base = latest.date() if latest else None
+        _old = 0
         for x in b:
             if isinstance(x, dict) and key(x) not in ka:
+                _d = str(x.get("erataDate") or "")[:10]
+                try:
+                    if (_base and _d and
+                            (_base - datetime.strptime(_d, "%Y-%m-%d").date()).days > 120):
+                        _old += 1
+                        continue
+                except Exception:                        # noqa: BLE001
+                    pass
                 erata_items.append({"no": x.get("no", ""), "sec": x.get("sec", ""),
                                     "date": x.get("erataDate", ""), "kind": x.get("kind", "")})
+        if _old:
+            print("   today_delta: 日期早于 120 天的旧勘误 %d 条不算今日新增" % _old)
         erata_items = erata_items[:12]
 
     out["new"] = new_items[:12]
