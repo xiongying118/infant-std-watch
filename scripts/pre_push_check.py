@@ -84,7 +84,7 @@ def check_size(d):
 
 
 def check_today(d):
-    print("\n[2] 今日更新只能是真标准（公告不算）")
+    print("\n[2] 今日更新只能是真标准（公告不算 / 必须当前在册）")
     t = d.get("today") or {}
     news = t.get("new") or []
     bads = [x.get("no", "") for x in news if not STD_NO_RE.match(str(x.get("no", "")).strip())]
@@ -92,6 +92,25 @@ def check_today(d):
         bad("today.new 里有非标准号：%s" % "、".join(bads[:3]))
     else:
         ok("today.new %d 条，全部是标准号" % len(news))
+    # ★ 2026-12-21 用户：「这些标准都过期了，新增什么啊？」★
+    #   GB 5413.18-2010 / 5413.20-2013 / 5413.30-2010 / 5413.31-2013 / 5420-2010
+    #   是被新版替代的旧版，快照里状态仍写「现行」→ 被报成今日新增；
+    #   可它们根本不在 STD 里。硬断言：today 的每一条都必须是当前 STD 在册标准。
+    std_set = {str(x[0]).replace(" ", "") for x in d.get("std", [])}
+    ghost = [x.get("no", "") for x in news
+             if str(x.get("no", "")).replace(" ", "") not in std_set]
+    if ghost:
+        bad("today.new 里有不在现行清单 STD 的旧版/废止标准 %d 条：%s"
+            % (len(ghost), "、".join(ghost[:5])))
+    else:
+        ok("today.new 全部在现行清单 STD 内")
+    ghost2 = [x.get("no", "") for x in (t.get("changed") or [])
+              if str(x.get("no", "")).replace(" ", "") not in std_set
+              and x.get("to") != "废止"]
+    if ghost2:
+        bad("today.changed 里有不在现行清单 STD 的条目：%s" % "、".join(ghost2[:5]))
+    else:
+        ok("today.changed 全部在现行清单 STD 内（或为废止变更）")
     # ★ 2026-12-16 用户：「这个是什么啊，是今天更新的吗」★
     #   chg 里出现 from==to（现行→现行）说明状态归一没做，弹窗会把"没变"当"更新"。
     chg = t.get("changed") or []

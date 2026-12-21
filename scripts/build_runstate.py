@@ -226,6 +226,31 @@ def _jload(p):
         return None
 
 
+def _std_set(path=None):
+    """当前清单 STD 段里在册的标准号（去空格）集合。
+
+    ★ 2026-12-21 用户：「这些标准都过期了，新增什么啊？」★
+      GB 5413.18-2010 / 5413.20-2013 / 5413.30-2010 / 5413.31-2013 / 5420-2010
+      是被新版替代的旧版，但 CFSA 检索索引仍把它们的状态标成「现行」→ 进入
+      SRC-05 快照；sync_std_to_proto 按「已被替代」把它们挡在 STD 之外。
+      today_delta 只比快照、不看 STD，就把「根本没进清单的旧版」报成今日新增。
+      口径：today.new 必须是**当前 STD 里真正在册**的标准。
+    """
+    p = path or DATAJS
+    try:
+        s = io.open(p, encoding="utf-8", errors="ignore").read()
+    except Exception:                                    # noqa: BLE001
+        return set()
+    a = s.find("  STD: [")
+    if a < 0:
+        return set()
+    b = s.find("\n  ],", a)
+    if b < 0:
+        return set()
+    return {m.group(1).replace(" ", "")
+            for m in re.finditer(r'\{no:"((?:[^"\\]|\\.)*)"', s[a:b])}
+
+
 def today_delta(latest=None):
     """最近一次抓取 vs 上一次：新增标准 / 状态变更 / 新增勘误。
 
@@ -355,6 +380,30 @@ def today_delta(latest=None):
         if len(new_items) != _before:
             print("   today_delta: 历史快照已出现过的 %d 条不算今日新增"
                   % (_before - len(new_items)))
+
+    # ★★ 2026-12-21 用户：「这些标准都过期了，新增什么啊？」★★
+    #   抓取快照里带着大量被替代的旧版（CFSA 索引状态仍写「现行」），
+    #   它们进不了 STD，却因为没在历史快照里出现过被当成「今日新增」。
+    #   硬口径：today.new 必须**在当前 STD 在册**；today.changed 也必须在册
+    #   （唯一例外：原来在册、本次被标为废止 → 这是真更新，保留）。
+    _std_now = _std_set()
+    if _std_now:
+        _before = len(new_items)
+        new_items = [x for x in new_items
+                     if str(x.get("no", "")).replace(" ", "") in _std_now]
+        if len(new_items) != _before:
+            print("   today_delta: 不在现行清单（旧版/已替代）的 %d 条不算今日新增"
+                  % (_before - len(new_items)))
+        _prev = os.environ.get("STDWATCH_PREV_DATA") or "/tmp/data_before.js"
+        _std_prev = _std_set(_prev) if os.path.exists(_prev) else set()
+        _before = len(chg_items)
+        chg_items = [x for x in chg_items
+                     if str(x.get("no", "")).replace(" ", "") in _std_now
+                     or (x.get("to") == "废止"
+                         and str(x.get("no", "")).replace(" ", "") in _std_prev)]
+        if len(chg_items) != _before:
+            print("   today_delta: 不在现行清单的 %d 条变更不算今日更新"
+                  % (_before - len(chg_items)))
     chg_items = dedup(chg_items)
 
     ef = sorted(glob.glob(os.path.join(SNAP, "erata", "*.json")))

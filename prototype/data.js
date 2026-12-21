@@ -868,13 +868,8 @@ window.STDWATCH_DATA = {
   {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-21 00:35"}
   ],
   today:{
-  date:"2026-12-21", at:"2026-12-21 00:40", nNew:5, nChanged:0, nErata:0,
-  new:[    {no:"GB 5413.18-2010", title:"食品安全国家标准 婴幼儿食品和乳品中维生素C的测定", imp:"2010-06-01", pub:"2010-03-26", src:"SRC-05"},
-    {no:"GB 5413.20-2013", title:"食品安全国家标准 婴幼儿食品和乳品中胆碱的测定", imp:"2014-06-01", pub:"2013-11-29", src:"SRC-05"},
-    {no:"GB 5413.30-2010", title:"食品安全国家标准 乳和乳制品杂质度的测定", imp:"2010-06-01", pub:"2010-03-26", src:"SRC-05"},
-    {no:"GB 5413.31-2013", title:"食品安全国家标准 婴幼儿食品和乳品中脲酶的测定", imp:"2014-06-01", pub:"2013-11-29", src:"SRC-05"},
-    {no:"GB 5420-2010", title:"食品安全国家标准 干酪", imp:"2010-12-01", pub:"2010-03-26", src:"SRC-05"}],
-  changed:[],
+  date:"2026-12-21", at:"2026-12-21 00:40", nNew:0, nChanged:0, nErata:0,
+  new:[], changed:[],
   erata:[]
   },
   extras:[
