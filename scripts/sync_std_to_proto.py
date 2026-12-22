@@ -462,11 +462,35 @@ def official_url_for(no: str, title: str = "") -> str:
     q = re.sub(r"\s+", "", no or "")
     if not q:
         return "https://sppt.cfsa.net.cn:8086/db?task=index"
-    # ★ 2026-12-11 修：原来给的是 `task=indexSearch&isLength=9999…`★
-    #   那是**数据接口**，浏览器打开直接显示一坨 JSON（用户截图：点「官方在线阅读」
-    #   出来 `[{"CODE":"GB 1903.80-2025","FJ":[...`）。实测
-    #   `db?task=index&keyword=<号>` 才是能正常渲染的检索页（HTML）。
-    return "https://sppt.cfsa.net.cn:8086/db?task=index&keyword=" + urllib.parse.quote(q)
+    # ★ 2026-12-22 又踩：`db?task=index&keyword=<号>` 实测浏览器打开只是首页
+    #   （Vue 不读 keyword 参数）→ 不再假称「直达检索结果」，统一给官方检索首页；
+    #   前端 offLink 对 cfsa 检索首页补 title「在检索框输入 <标准号> 即可」。
+    #   有真实 GUID 的走 data/link_fixes.json / 快照里的 staticPages 详情页。
+    return "https://sppt.cfsa.net.cn:8086/db?task=index"
+
+
+def _link_fixes():
+    """人工/审计确认过的官方链接修正：标准号 → 可用链接。
+
+    ★ 2026-12-22 用户截图：点「官方页」出 CFSA 404（File not found, sorry!）★
+      CFSA 检索接口给的 ID 有一部分（49 条，多为 2022 年后新版）**没有**
+      对应的 staticPages/<ID>.html（实测 HTTP 404）；
+      另有 14 条来自 general_refs 的标准只有 keyword 假链接。
+      → 审计脚本 scripts/audit_std_links.py 全量实测后，把 63 条改成：
+         · 有可开静态页的 → staticPages/<GUID>.html（10 条）
+         · 没有静态页但详情接口有数据的 → db?type=2&guid=<GUID>
+           （前端 offLink 识别为 cfsa POST 型 → 跳官方检索首页并提示标准号，绝不再 404）
+      这张表在每次 sync 生成 rows 时强制覆盖，源里再带旧链接也顶不掉。
+    """
+    try:
+        d = json.load(io.open(os.path.join(BASE, "..", "data", "link_fixes.json"),
+                              encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:                                    # noqa: BLE001
+        return {}
+
+
+LINK_FIXES = _link_fixes()
 
 
 # 库里已有的、但**不带任何定位信息**的 cfsa 链接（=站点首页）
@@ -487,6 +511,8 @@ def pick_official_url(no: str, title: str, stored: str = "") -> str:
       → 必须用正则识别「这个值虽然非空，但等于没给」。
     """
     s = (stored or "").strip()
+    if no in LINK_FIXES:
+        return LINK_FIXES[no]
     if s and not _UselessUrl.match(s) and not _BadJsonUrl.search(s):
         return s
     return official_url_for(no, title)

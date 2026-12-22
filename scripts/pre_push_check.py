@@ -277,6 +277,49 @@ def check_scope(d):
         ok("STD %d 条，无排除名单内的无关标准（名单 %d 条）" % (len(d.get("std", [])), len(ex)))
 
 
+def check_links(d):
+    print("\n[8] 官方链接：不许再出现点开 404 / 打不开的 cfsa 假链接")
+    import json as _json
+    p = os.path.join(ROOT, "data", "link_fixes.json")
+    try:
+        fixes = _json.load(io.open(p, encoding="utf-8"))
+    except Exception:                                   # noqa: BLE001
+        fixes = {}
+    if not isinstance(fixes, dict) or not fixes:
+        warn("读不到 data/link_fixes.json，跳过链接检查")
+        return
+    # 没静态页的 GUID：link_fixes 里修成 db?type=2&guid=… 的
+    dead_guids = set()
+    for v in fixes.values():
+        m = re.search(r"type=2&guid=([0-9A-Fa-f-]+)", str(v))
+        if m:
+            dead_guids.add(m.group(1).upper())
+    bads = []
+    # 重新从 data.js 取 url（load() 的 std 没带 url）
+    import subprocess
+    r = subprocess.run(["node", "-e",
+        "global.window={};require(process.argv[1]);const d=window.STDWATCH_DATA;"
+        "console.log(JSON.stringify((d.STD||[]).map(s=>[s.no,s.url||''])))", DATA],
+        capture_output=True, text=True, encoding="utf-8")
+    rows = json.loads(r.stdout or "[]")
+    for no, u in rows:
+        if "sppt.cfsa.net.cn" not in u:
+            continue
+        if "task=indexSearch" in u:
+            bads.append("%s 还是 indexSearch 数据接口" % no); continue
+        if "keyword=" in u:
+            bads.append("%s 是搜不出标准的 keyword 假链接" % no); continue
+        m = re.search(r"/staticPages/([0-9A-Fa-f-]+)\.html", u)
+        if m and m.group(1).upper() in dead_guids:
+            bads.append("%s 的 staticPages/%s 实测 404" % (no, m.group(1)))
+        if no in fixes and u != fixes[no]:
+            bads.append("%s 链接与 link_fixes.json 不一致" % no)
+    if bads:
+        bad("官方链接异常 %d 条：%s" % (len(bads), "；".join(bads[:4])))
+    else:
+        ok("cfsa 链接全部为可用形态（静态详情页 / POST 型转官方检索页），无 404 链接")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
@@ -291,6 +334,7 @@ def main():
     check_versions()
     check_kpi(d)
     check_scope(d)
+    check_links(d)
 
     print()
     if fails:
