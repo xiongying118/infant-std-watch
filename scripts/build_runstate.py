@@ -592,9 +592,12 @@ def collect():
     #   today_delta(latest) 会拿着**昨天**的快照日期 → 页面「今日更新」显示成昨天的。
     #   只要 lastRun 落在今天，today 的 date/at 就必须是今天（无变化 = 全 0）。
     out["today"] = today_delta(latest)
-    if str(out.get("lastRun", "")).startswith(time.strftime("%Y-%m-%d")) \
-            and not str(out["today"].get("date", "")).startswith(time.strftime("%Y-%m-%d")):
-        out["today"] = {"date": time.strftime("%Y-%m-%d"),
+    # ★ 2026-12-22 晚修：云端 runner 是 UTC，time.strftime 的「今天」会比北京晚一天
+    #   → 统一用 now_cn()（北京时间），否则零点后的 today 日期/兜底判断错位。
+    _today_cn = now_cn().strftime("%Y-%m-%d")
+    if str(out.get("lastRun", "")).startswith(_today_cn) \
+            and not str(out["today"].get("date", "")).startswith(_today_cn):
+        out["today"] = {"date": _today_cn,
                         "at": out.get("lastRun", ""),
                         "nNew": 0, "nChanged": 0, "nErata": 0,
                         "new": [], "changed": [], "erata": []}
@@ -607,7 +610,7 @@ def collect():
         try:
             _sb = json.load(io.open(os.path.join(DATA, "foodmate_standby.json"),
                                     encoding="utf-8"))
-            if str(_sb.get("at", "")).startswith(time.strftime("%Y-%m-%d")):
+            if str(_sb.get("at", "")).startswith(now_cn().strftime("%Y-%m-%d")):
                 out["standby"] = {"via": "食品伙伴网",
                                   "added": len(_sb.get("added") or []),
                                   "at": _sb.get("at") or ""}

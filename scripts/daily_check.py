@@ -288,8 +288,12 @@ def main() -> int:
     #   拉 CFSA 全量做比对，缺的直接写进快照。
     if cfsa_ok:
         import datetime as _dt
+        # ★ 2026-12-22 晚修：云端 runner 是 UTC，北京 00:30 = UTC 前一天 16:30。
+        #   用 date.today()（UTC）会把窗口算成 12-22/21/20，漏掉北京今天 12-23 新发布的批次。
+        #   统一按北京时间取「今天/昨天/前天」。
+        _cn_today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))).date()
         for _d in range(0, 3):
-            _date = (_dt.date.today() - _dt.timedelta(days=_d)).isoformat()
+            _date = (_cn_today - _dt.timedelta(days=_d)).isoformat()
             run("按发布日期补漏 %s" % _date,
                 ["scripts/fetch_by_date.py", _date, "--apply"], allow_fail=True)
     run("补回历史快照漏项", ["scripts/merge_snapshot_history.py", "--apply"],
@@ -365,7 +369,9 @@ def main() -> int:
     #   每次 daily_check 正常结束都落一个检查时间戳，作为 lastRun 的第一依据。
     try:
         import datetime as _dt
-        json.dump({"at": _dt.datetime.now().strftime("%Y-%m-%d %H:%M")},
+        # ★ 北京时间（build_runstate 把 _lastcheck.at 当北京时区直接比）
+        _cn_at = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+        json.dump({"at": _cn_at},
                   io.open(os.path.join(ROOT, "data", "_lastcheck.json"), "w",
                           encoding="utf-8"))
     except Exception:                                   # noqa: BLE001
