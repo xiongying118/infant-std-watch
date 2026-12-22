@@ -99,7 +99,14 @@ jobs:
           python scripts/build_refgroups.py || true
           python scripts/inject_refdata.py || true
           python scripts/build_runstate.py || true
-          python scripts/pre_push_check.py
+          python scripts/pre_push_check.py --strict
+      - name: 推送前硬自检（断言不过禁止提交/发布）
+        id: precheck
+        # ★ 2026-12-22：以前 pre_push_check 只在「自愈」分支里跑，正常路径根本不跑 →
+        #   旧版误报/坏链接/范围外标准只要 daily_check 没崩就能一路推上线。
+        #   正常路径也强制 --strict：任何一条断言失败，本 job 失败 → 不提交、不部署。
+        if: ${{ (github.event_name != 'workflow_dispatch' || !inputs.deploy_only) && steps.dup.outputs.skip != 'true' }}
+        run: python scripts/pre_push_check.py --strict
       - name: 上传站点产物
         uses: actions/upload-pages-artifact@v3
         with:

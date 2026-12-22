@@ -60,6 +60,10 @@ def main():
     need("build_runstate.py" in s, "自愈步骤补 build_runstate")
     need("deploy_only" in s, "保留 deploy_only 输入")
     need("git push" in s, "有提交并推送步骤")
+    need("id: precheck" in s and "pre_push_check.py --strict" in s,
+         "推送前硬自检 --strict 在正常路径也跑（断言不过不提交/不部署）")
+    need("git add prototype/data.js prototype/index.html" in s,
+         "提交同时带 data.js + index.html（缓存版本号回仓）")
 
     print()
     if bad:

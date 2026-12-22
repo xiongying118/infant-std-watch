@@ -72,7 +72,19 @@ def bump_data_ver():
     if not os.path.exists(p):
         return
     s = io.open(p, encoding="utf-8").read()
-    ver = _dt.date.today().strftime("%Y%m%d") + "a"
+    # ★★ 2026-12-22 晚修：按**北京时间**取日期，且同一天只升字母不回退 ★★
+    #   云端 runner 是 UTC：北京 12-23 00:30 = UTC 12-22 16:30，date.today() 会得到 20261222 → 写成 20261222a，
+    #   比当天早已发出去的 20261222c 还小 → 浏览器拿着旧缓存（当天 20:3x 的 20261222a 是旧坏链接版）不回新数据。
+    #   规则：北京日期不同 → 新日期+a；同一天已有版本 → 字母 +1（z 之后 +'z'）。
+    _cn = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8)))
+    _date8 = _cn.strftime("%Y%m%d")
+    _cur = _re.search(r"data\.js\?v=(\d{8})([a-z]?)", s)
+    if _cur and _cur.group(1) == _date8:
+        _c = _cur.group(2) or "a"
+        _nxt = chr(ord(_c) + 1) if _c < "z" else "zz"
+        ver = _date8 + _nxt
+    else:
+        ver = _date8 + "a"
     new, n = _re.subn(r"data\.js\?v=\d{8}[a-z]?a?", "data.js?v=" + ver, s)
     if n and new != s:
         io.open(p, "w", encoding="utf-8", newline="\n").write(new)
