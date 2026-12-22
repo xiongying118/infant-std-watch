@@ -2487,15 +2487,34 @@ const CFSA_PORTAL = "https://sppt.cfsa.net.cn:8086/db?task=index";
 function cfsaDetailOpen(guid, kw){
   if(!guid) return;
   const kwq = String(kw||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
-  const ifr = document.createElement("iframe");
-  ifr.style.cssText = "display:none";
-  ifr.setAttribute("sandbox","allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox");
-  ifr.srcdoc = '<form method="POST" target="_blank" action="https://sppt.cfsa.net.cn:8086/db?type=2&guid='
+  /* 表单 target="_top"：在 sandbox iframe（Origin=null）里提交 → 顶层导航到 CFSA 详情。
+     服务端只认 Origin=null 的 POST（带 github.io Origin 会被防盗链 404）。 */
+  const formHtml = '<form method="POST" target="_top" action="https://sppt.cfsa.net.cn:8086/db?type=2&guid='
     + encodeURIComponent(guid) + '">'
     + '<input name="task" value="goto"><input name="accessData" value="gj">'
     + '<input name="bzlb" value=""><input name="fact_name" value=""><input name="file_guid" value="">'
     + '<input name="keyword" value="' + kwq + '"></form>'
     + '<' + 'script>document.forms[0].submit();<' + '/script>';
+  /* ★ 2026-12-22 晚二修：Edge/Chrome 弹窗拦截器会把「iframe 异步提交」拦掉
+     （用户截图「已阻止弹出窗口」）→ 必须在点击回调里**同步** window.open 新标签
+     （用户手势打开不会被拦），再在该标签里用 sandbox iframe 提交表单算顶导航。 */
+  const w = window.open('', '_blank');
+  if(w){
+    try{
+      const sd = formHtml.replace(/&/g,"&amp;").replace(/"/g,"&quot;");
+      w.document.open();
+      w.document.write('<!doctype html><meta charset="utf-8"><title>正在打开官方详情…</title>'
+        + '<body style="font:14px sans-serif;padding:24px;color:#555">正在打开官方详情页…'
+        + '<iframe style="display:none" sandbox="allow-scripts allow-forms allow-top-navigation allow-top-navigation-by-user-activation" srcdoc="' + sd + '"></iframe></body>');
+      w.document.close();
+      return;
+    }catch(e){ try{ w.close(); }catch(e2){} }
+  }
+  /* 兜底：弹窗被拦时退回页面内 sandbox iframe（需再点一次） */
+  const ifr = document.createElement("iframe");
+  ifr.style.cssText = "display:none";
+  ifr.setAttribute("sandbox","allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox");
+  ifr.srcdoc = formHtml.replace('target="_top"','target="_blank"');
   document.body.appendChild(ifr);
   setTimeout(function(){ try{ ifr.remove(); }catch(e){} }, 8000);
 }
