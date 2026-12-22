@@ -2476,15 +2476,45 @@ const REFGROUPS = (window.STDWATCH_DATA && window.STDWATCH_DATA.REFGROUPS) || []
 const CFSA_PORTAL = "https://sppt.cfsa.net.cn:8086/db?task=index";
 /** 生成一个「点开官方详情页」的可点元素。
     cfsa → 跳官方检索页（纯 GET）；其它站点 → 普通 href。 */
+/** ★ 2026-12-22 晚：cfsa 详情页（?type=2&guid=）改回**直达该标准页**★
+    用户截图：点「官方」只到官方首页，不是直达该标准。
+    为什么不直接 href / 直接 form POST：
+      · 直接 GET db?type=2&guid= → CFSA 丢参数，只回首页
+      · 本站直接 form POST → 带 Origin: github.io，被防盗链判 404（File not found）
+      · 在 sandbox iframe（不给 allow-same-origin）里提交 POST → Origin: null，
+        实测 CFSA 正常返回该标准详情页（标准号/名称/实施日期/下载按钮齐全）
+    新标签打开，不残留空白页；若浏览器拦弹窗，再点一次即可。 */
+function cfsaDetailOpen(guid, kw){
+  if(!guid) return;
+  const kwq = String(kw||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  const ifr = document.createElement("iframe");
+  ifr.style.cssText = "display:none";
+  ifr.setAttribute("sandbox","allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox");
+  ifr.srcdoc = '<form method="POST" target="_blank" action="https://sppt.cfsa.net.cn:8086/db?type=2&guid='
+    + encodeURIComponent(guid) + '">'
+    + '<input name="task" value="goto"><input name="accessData" value="gj">'
+    + '<input name="bzlb" value=""><input name="fact_name" value=""><input name="file_guid" value="">'
+    + '<input name="keyword" value="' + kwq + '"></form>'
+    + '<' + 'script>document.forms[0].submit();<' + '/script>';
+  document.body.appendChild(ifr);
+  setTimeout(function(){ try{ ifr.remove(); }catch(e){} }, 8000);
+}
+/** 生成一个「点开官方详情页」的可点元素。
+    cfsa type=2&guid 型 → 扫码式表单 POST 直达详情；其它站点 → 普通 href。 */
 function offLink(label, url, cls, style, stdNo){
   cls = cls || "btn sm";
   if(!url) return "";
-  /* ★ cfsa 的详情链接一律换成官方检索页 ★
-     原来这里走 postJump（POST 表单），线上被浏览器拦成 404。
-     现在直接给检索页，浏览器一定能打开。 */
-  /* ★ 2026-12-22：cfsa 检索首页（db?task=index）也走这段——统一带「输入标准号」提示 ★ */
+  if(isCfsaPost(url)){
+    const g = (String(url).match(/[?&]guid=([0-9A-Fa-f-]+)/) || [])[1] || "";
+    const noArg = String(stdNo||"").replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/</g,"\\x3c");
+    const tip = stdNo ? ("打开该标准官方详情页：" + stdNo) : "打开该标准官方详情页";
+    return `<a class="${cls}"${style?' style="'+style+'"':""} href="${CFSA_PORTAL}"
+           target="_blank" rel="noopener noreferrer" onclick="cfsaDetailOpen('${g}','${noArg}');return false;"
+           title="${tip.replace(/"/g,'&quot;')}">${label}</a>`;
+  }
+  /* cfsa 检索首页（db?task=index）→ 打开检索页并提示输入标准号 */
   const isCfsaPortal = /^https?:\/\/sppt\.cfsa\.net\.cn(?::\d+)?\/db\?task=index\/?$/.test(String(url||"").trim());
-  if(isCfsaPost(url) || isCfsaPortal){
+  if(isCfsaPortal){
     const tip = stdNo
       ? "打开官方检索页（食品安全国家标准数据检索平台），在检索框输入 " + stdNo + " 即可"
       : "打开官方检索页（食品安全国家标准数据检索平台）";
