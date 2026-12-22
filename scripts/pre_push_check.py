@@ -28,7 +28,7 @@ HTML = os.path.join(ROOT, "prototype", "index.html")
 
 # 基线（2026-12-13 稳定后的真实值）。只许涨，不许悄悄跌。
 # 2026-12-18：剔除 5 条废止 + 团标自然变动后稳定在 376
-BASELINE_STD = 376
+BASELINE_STD = 328  # 2026-12-22 剔除 49 条无关标准（非婴幼儿食品/乳品相关）后
 BASELINE_ERATA = 60
 STD_NO_RE = re.compile(r"^(?:GB|GB/T|JJF|JJG)\s*\d")
 
@@ -259,6 +259,24 @@ def check_kpi(d):
         warn("通则范围内一年内换版为 0 —— 与 6 条的实际不符就说明范围/数据异常")
 
 
+def check_scope(d):
+    print("\n[7] 范围：与婴幼儿食品/乳品无关的标准不得进入清单")
+    import json as _json
+    ex_p = os.path.join(ROOT, "data", "scope_exclude.json")
+    try:
+        ex = _json.load(io.open(ex_p, encoding="utf-8"))
+    except Exception:                                   # noqa: BLE001
+        ex = {}
+    if not isinstance(ex, dict) or not ex:
+        warn("读不到 data/scope_exclude.json，跳过范围检查")
+        return
+    hit = [str(x[0]) for x in d.get("std", []) if str(x[0]) in ex]
+    if hit:
+        bad("STD 里有排除名单内的无关标准 %d 条：%s" % (len(hit), "、".join(hit[:5])))
+    else:
+        ok("STD %d 条，无排除名单内的无关标准（名单 %d 条）" % (len(d.get("std", [])), len(ex)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
@@ -272,6 +290,7 @@ def main():
     check_olds(d)
     check_versions()
     check_kpi(d)
+    check_scope(d)
 
     print()
     if fails:

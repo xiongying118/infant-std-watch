@@ -547,10 +547,26 @@ def main():
     # 失效版本继续留在库里做 diff 基准（改了才知道），但不再进清单 ——
     # 清单是给检测员"现在该执行哪一版"用的，塞满已废止版本反而会照着错版本做。
     OFF_STATUS, OFF_REPLACES, OFF_NEWER = _load_official()
+    # ★ 2026-12-22 用户：「这个与婴幼儿食品有关吗？无关的不要放进入」★
+    #   清单范围 = 婴幼儿食品（配方/辅食/特膳/特医）与乳及乳制品。
+    #   水产品/贝类/肉蛋/酒类/饮料/调味品/粮食/果蔬/蜂产品等「其它食品基质」专项
+    #   检测方法、以及非食品类团标（托育、纺织、日化、医疗…）不进清单。
+    #   名单在 data/scope_exclude.json（no → 原因），每次重建都跳过 →
+    #   抓取源再抓回来也进不去（防「改了又回来」）。
+    try:
+        _ex = json.load(io.open(os.path.join(BASE, "..", "data", "scope_exclude.json"),
+                                encoding="utf-8"))
+        EXCL = _ex if isinstance(_ex, dict) else {}
+    except Exception:                                    # noqa: BLE001
+        EXCL = {}
+    excluded = []
     dead = []
     rows = []
     vidx = _version_index(std)
     for no, v in std.items():
+        if no in EXCL:
+            excluded.append(no)
+            continue
         a = audit.get(no, {})
         validity = a.get("validity") or (v.get("status") or "现行")
         # ★ 源站明确写「废止」的，直接出局 ★
@@ -639,7 +655,9 @@ def main():
     #   限定开头会判错形态（踩过）。
     if os.path.exists(DATAJS) and \
             "window.STDWATCH_DATA" in io.open(DATAJS, encoding="utf-8").read():
-        return _write_to_datajs(std_lit, laws_lit, cats_lit, rows, dead)
+        _rc = _write_to_datajs(std_lit, laws_lit, cats_lit, rows, dead)
+        print("  按范围排除（与婴幼儿食品/乳品无关）%d 条" % len(excluded))
+        return _rc
 
     s = io.open(PROTO, encoding="utf-8").read()
     # ★ 替换区间必须按"明确的注释锚点"切，不能找 "\n];" ★
@@ -683,6 +701,7 @@ def main():
     print("  分类:", dict(Counter(r["cat"] for r in rows)))
     print("  实施状态:", dict(Counter(r["impState"] for r in rows)))
     print("  过滤掉失效 {} 条 → data/superseded.json".format(len(dead)))
+    print("  按范围排除（与婴幼儿食品/乳品无关）{} 条".format(len(excluded)))
     for n, r, t in sorted(dead)[:6]:
         print("    {} → {}".format(n, r or "（无替代者）"))
 
