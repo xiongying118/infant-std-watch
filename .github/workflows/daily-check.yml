@@ -127,7 +127,21 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add prototype/data.js prototype/index.html
           git commit -m "chore(data): 每日抓取"
-          if ! git push; then
+          # ★ 2026-12-23：跑抓取的 10 分钟里本地管线/并发会话可能已推新提交 →
+          #   直接 git push 被拒（force 实跑就这么挂在第15步）。rebase 后重试。
+          ok=0
+          for i in 1 2 3; do
+            if git push; then ok=1; break; fi
+            echo "推送被拒（远端有新提交），第 $i 次重试：rebase origin/main"
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then
+              git rebase --abort || true
+              echo "::error::rebase 失败本次不部署"
+              exit 1
+            fi
+            sleep 3
+          done
+          if [ "$ok" != "1" ]; then
             echo "::error::推送失败本次不部署"
             exit 1
           fi
