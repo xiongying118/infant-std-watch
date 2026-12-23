@@ -223,6 +223,24 @@ def check_versions():
             bad("index.html 未引用 %s 的版本号" % asset)
             continue
         ver = m.group(1)
+        # ★★ 2026-12-23 事故：云端 checkout 会把**所有文件**的 mtime 刷成今天，
+        #   theme.css 没改动也被判「版本号 20261220a 早于文件修改日期 20261223」
+        #   → 新加的 --strict 步骤把今天所有运行全拦死（页面显示「今日尚未检查」）★
+        #   区分：CI（GITHUB_ACTIONS=true）看 git 是否真的改了该文件；本机看 mtime。
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            import subprocess as _sp
+            import datetime as _dt
+            r = _sp.run(["git", "status", "--porcelain", "--", "prototype/" + asset],
+                        cwd=ROOT, capture_output=True, text=True)
+            dirty = bool((r.stdout or "").strip())
+            today8 = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))).strftime("%Y%m%d")
+            if not dirty:
+                ok("%s?v=%s（本次未改动，跳过 mtime 比对）" % (asset, ver))
+            elif ver[:8] < today8:
+                bad("%s 本次有改动但版本号 %s 早于今天 %s —— 浏览器会吃缓存" % (asset, ver, today8))
+            else:
+                ok("%s?v=%s（本次有改动，版本号已到 %s）" % (asset, ver, today8))
+            continue
         mtime = time.strftime("%Y%m%d", time.localtime(os.path.getmtime(fp)))
         if ver[:8] < mtime:
             bad("%s 版本号 %s 早于文件修改日期 %s —— 浏览器会吃缓存" % (asset, ver, mtime))
