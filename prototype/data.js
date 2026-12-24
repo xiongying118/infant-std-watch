@@ -69,10 +69,10 @@ window.STDWATCH_DATA = {
   {no:"总局公告 2026-09-20",title:"婴幼儿配方食品标签标识问答",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-20",imp:"2026-09-20",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_943fcb4bef9045fc8324ee226ee4e5dc.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-09-28",title:"市场监管总局关于发布《蔬菜水果中三唑磷的快速检测  胶体金免疫层析法》等13项食品快速检测方法的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-28",imp:"2026-09-28",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spcjs/art/2026/art_721205f6c1a247ffbff1daa4c7a5eb98.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-11-07",title:"市场监管总局关于发布《食品中双己酚丁等5种化合物的测定》等2项食品补充检验方法的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-11-07",imp:"2026-11-07",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spcjs/art/2026/art_35f170019c184b60a8c8cad152f08a20.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"总局公告 2026-11-23",title:"市场监管总局关于发布《婴幼儿辅助食品生产许可审查细则（2026版）》的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-11-23",imp:"2026-11-23",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_8a245e527fda49819cb9483c0a627981.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026-12-07",title:"《婴幼儿辅助食品生产许可审查细则（2026版）》实施问答",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-12-07",imp:"2026-12-07",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_f2b7b0d6b97c48899fe41c84ea1f0339.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026年 第42号",title:"市场监管总局关于发布《牛羊肉及其制品中猪鸭鸡源性成分的测定》食品补充检验方法的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-12-18",imp:"2026-12-18",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spcjs/art/2026/art_ce80fb813e294aba8ae826471c802a7f.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 2026年第34号",title:"市场监管总局关于发布《特定全营养配方食品临床试验技术指导原则  肌肉衰减症》等3个文件的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-30",imp:"2026-09-30",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_e02ccddfeb194573a6f082770992628c.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"总局公告 2026年第39号",title:"市场监管总局关于发布《婴幼儿辅助食品生产许可审查细则（2026版）》的公告",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-11-23",imp:"2026-11-23",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_8a245e527fda49819cb9483c0a627981.html",dl:false,chg:"",why:"",acts:[]},
   {no:"总局公告 市监稽发〔2026〕117 号",title:"市场监管总局办公厅关于发布食品中非法添加沃诺雷生及其系列衍生物、托拉塞米及其系列衍生物有毒有害认定意见及相关执法检验方法的通知",cat:"assoc",sub:"关联 · 官方公告",status:"现行有效",impState:"已实施",newer:"",pub:"2026-09-29",imp:"2026-09-29",dead:"",replace:"",by:"",url:"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2026/art_7d69b8f296dc415994925182be87d8c5.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5749-2022",title:"生活饮用水卫生标准",cat:"assoc",sub:"关联 · 水质",status:"现行有效",impState:"已实施",newer:"",pub:"2022-03-15",imp:"2023-04-01",dead:"",replace:"GB 5749-2006",by:"",url:"https://std.samr.gov.cn/gb/search/gbDetailed?id=DAB6B92C0764FC96E05397BE0A0A5F84",dl:false,chg:"",why:"",acts:[]},
   {no:"JJF 1070-2023",title:"定量包装商品净含量计量检验规则",cat:"assoc",sub:"关联 · 计量与包装",status:"现行有效",impState:"已实施",newer:"",pub:"2023-10-12",imp:"2024-10-12",dead:"",replace:"JJF 1070-2005",by:"",url:"https://jjg.spc.org.cn/resmea/standard/advancesearch.html",dl:false,chg:"",why:"",acts:[]},
@@ -283,7 +283,7 @@ window.STDWATCH_DATA = {
   {no:"GB 5009.8-2023",title:"食品安全国家标准 食品中果糖、葡萄糖、蔗糖、麦芽糖、乳糖的测定",cat:"test",sub:"营养成分 · 糖类",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"GB 5009.8-2016",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/BAFA6180-AC96-40C3-8041-BEE53DB97D68.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.9-2023",title:"食品安全国家标准 食品中淀粉的测定",cat:"test",sub:"营养成分 · 糖类",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"GB 5009.9-2016",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/8F832934-5474-467C-9DBC-A540C15F21C7.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.248-2016",title:"食品安全国家标准 食品中叶黄素的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2016-08-31",imp:"2017-03-01",dead:"",replace:"GB/T 23209-2008",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/FF8A9194-C90B-470D-ABA8-64B3E2D5CF3D.html",dl:false,chg:"",why:"",acts:[]},
-  {no:"GB 5009.292-2023",title:"食品安全国家标准 食品中贝塔 -阿朴-8'-胡萝卜素醛的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/2B95C076-76FE-43C1-86B7-B17A45DD0D76.html",dl:false,chg:"",why:"",acts:[]},
+  {no:"GB 5009.292-2023",title:"食品安全国家标准 食品中β -阿朴-8'-胡萝卜素醛的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2023-09-06",imp:"2024-03-06",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/2B95C076-76FE-43C1-86B7-B17A45DD0D76.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.308-2025",title:"食品安全国家标准 食品中抗坏血酸棕榈酸酯的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2025-09-02",imp:"2026-03-02",dead:"",replace:"",by:"",url:"https://sppt.cfsa.net.cn:8086/db?type=2&guid=A5216359-1182-471C-887A-9D9C4C377804",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.83-2016",title:"食品安全国家标准 食品中胡萝卜素的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2016-12-23",imp:"2017-06-23",dead:"",replace:"GB 5413.35-2010",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/98E76C0A-D7F8-4C42-BFAB-708024564EFC.html",dl:false,chg:"",why:"",acts:[]},
   {no:"GB 5009.86-2025",title:"食品安全国家标准 食品中抗坏血酸的测定",cat:"test",sub:"营养成分 · 维生素与胡萝卜素",status:"现行有效",impState:"已实施",newer:"",pub:"2025-09-02",imp:"2026-03-02",dead:"",replace:"GB 5009.86-2016",by:"",url:"https://sppt.cfsa.net.cn:8086/staticPages/35B09D75-10F1-4B49-963C-D4A3EE65CB0F.html",dl:false,chg:"",why:"",acts:[]},
@@ -352,148 +352,148 @@ window.STDWATCH_DATA = {
   {
     g:"蛋白质与基础成分",
     items:[
-      {no:"GB 5009.5-2025", title:"食品安全国家标准 食品中蛋白质的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（463 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"蛋白质", alts:"", altsSoon:"", olds:"GB 5009.5-2016"},
-      {no:"GB 5009.6-2025", title:"食品安全国家标准 食品中脂肪的测定", imp:"2026-03-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-03-02 实施（296 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"脂肪", alts:"", altsSoon:"", olds:"GB 5009.6-2016"},
-      {no:"GB 5009.3-2016", title:"食品安全国家标准 食品中水分的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3584 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"水分", alts:"GB 5009.238-2016、GB 5009.236-2016", altsSoon:"GB 5009.3-2026（还有 160 天实施（2027-06-01））", olds:"GB 5009.3-2010"},
-      {no:"GB 5009.4-2016", title:"食品安全国家标准 食品中灰分的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3584 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"灰分", alts:"", altsSoon:"", olds:"GB 5009.4-2010"},
-      {no:"GB 5009.168-2016", title:"食品安全国家标准 食品中脂肪酸的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"脂肪酸", alts:"", altsSoon:"GB 5009.168-2026（还有 238 天实施（2027-08-18））；GB 5413.36-2026（还有 238 天实施（2027-08-18））", olds:"GB/T 5009.168-2003"},
+      {no:"GB 5009.5-2025", title:"食品安全国家标准 食品中蛋白质的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（464 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"蛋白质", alts:"", altsSoon:"", olds:"GB 5009.5-2016"},
+      {no:"GB 5009.6-2025", title:"食品安全国家标准 食品中脂肪的测定", imp:"2026-03-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-03-02 实施（297 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"脂肪", alts:"", altsSoon:"", olds:"GB 5009.6-2016"},
+      {no:"GB 5009.3-2016", title:"食品安全国家标准 食品中水分的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3585 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"水分", alts:"GB 5009.238-2016、GB 5009.236-2016", altsSoon:"GB 5009.3-2026（还有 159 天实施（2027-06-01））", olds:"GB 5009.3-2010"},
+      {no:"GB 5009.4-2016", title:"食品安全国家标准 食品中灰分的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3585 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"灰分", alts:"", altsSoon:"", olds:"GB 5009.4-2010"},
+      {no:"GB 5009.168-2016", title:"食品安全国家标准 食品中脂肪酸的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"脂肪酸", alts:"", altsSoon:"GB 5009.168-2026（还有 237 天实施（2027-08-18））；GB 5413.36-2026（还有 237 天实施（2027-08-18））", olds:"GB/T 5009.168-2003"},
     ]
   },
   {
     g:"矿物质",
     items:[
-      {no:"GB 5009.92-2016", title:"食品安全国家标准 食品中钙的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"钙", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
-      {no:"GB 5009.90-2016", title:"食品安全国家标准 食品中铁的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"铁", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
-      {no:"GB 5009.14-2017", title:"食品安全国家标准  食品中锌的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3365 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"锌", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
-      {no:"GB 5009.93-2017", title:"食品安全国家标准 食品中硒的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3365 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"硒", alts:"", altsSoon:"", olds:"GB 5009.93-2010"},
-      {no:"GB 5009.267-2020", title:"食品安全国家标准 食品中碘的测定", imp:"2021-03-11", pub:"2020-09-11", validity:"现行有效", impState:"已实施", impDesc:"已于 2021-03-11 实施（2113 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"碘", alts:"", altsSoon:"", olds:"GB 5009.267-2016"},
-      {no:"GB 5009.241-2017", title:"食品安全国家标准  食品中镁的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3365 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"镁", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
-      {no:"GB 5009.242-2017", title:"食品安全国家标准 食品中锰的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3365 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"锰", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
-      {no:"GB 5009.13-2017", title:"食品安全国家标准  食品中铜的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3365 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"铜", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
-      {no:"GB 5009.91-2017", title:"食品安全国家标准  食品中钾、钠的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3365 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"钾钠", alts:"", altsSoon:"", olds:"GB/T 5009.91-2003"},
-      {no:"GB 5009.87-2016", title:"食品安全国家标准 食品中磷的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"磷", alts:"", altsSoon:"", olds:"GB 5413.22-2010"},
-      {no:"GB 5009.44-2016", title:"食品安全国家标准 食品中氯化物的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3584 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"氯化物", alts:"", altsSoon:"", olds:"GB 5413.24-2010"},
+      {no:"GB 5009.92-2016", title:"食品安全国家标准 食品中钙的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"钙", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
+      {no:"GB 5009.90-2016", title:"食品安全国家标准 食品中铁的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"铁", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
+      {no:"GB 5009.14-2017", title:"食品安全国家标准  食品中锌的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3366 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"锌", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
+      {no:"GB 5009.93-2017", title:"食品安全国家标准 食品中硒的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3366 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"硒", alts:"", altsSoon:"", olds:"GB 5009.93-2010"},
+      {no:"GB 5009.267-2020", title:"食品安全国家标准 食品中碘的测定", imp:"2021-03-11", pub:"2020-09-11", validity:"现行有效", impState:"已实施", impDesc:"已于 2021-03-11 实施（2114 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"碘", alts:"", altsSoon:"", olds:"GB 5009.267-2016"},
+      {no:"GB 5009.241-2017", title:"食品安全国家标准  食品中镁的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3366 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"镁", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
+      {no:"GB 5009.242-2017", title:"食品安全国家标准 食品中锰的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3366 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"锰", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
+      {no:"GB 5009.13-2017", title:"食品安全国家标准  食品中铜的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3366 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"铜", alts:"", altsSoon:"", olds:"GB 5413.21-2010"},
+      {no:"GB 5009.91-2017", title:"食品安全国家标准  食品中钾、钠的测定", imp:"2017-10-06", pub:"2017-04-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-10-06 实施（3366 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"钾钠", alts:"", altsSoon:"", olds:"GB/T 5009.91-2003"},
+      {no:"GB 5009.87-2016", title:"食品安全国家标准 食品中磷的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"磷", alts:"", altsSoon:"", olds:"GB 5413.22-2010"},
+      {no:"GB 5009.44-2016", title:"食品安全国家标准 食品中氯化物的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3585 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"氯化物", alts:"", altsSoon:"", olds:"GB 5413.24-2010"},
     ]
   },
   {
     g:"维生素",
     items:[
-      {no:"GB 5009.82-2016", title:"食品安全国家标准 食品中维生素A、D、E的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素A", alts:"", altsSoon:"", olds:"GB 5413.9-2010"},
-      {no:"GB 5009.296-2023", title:"食品安全国家标准 食品中维生素D的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素D", alts:"", altsSoon:"", olds:""},
-      {no:"GB 5009.84-2016", title:"食品安全国家标准 食品中维生素B1的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3584 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素B1", alts:"", altsSoon:"", olds:"GB 5413.11-2010"},
-      {no:"GB 5009.85-2016", title:"食品安全国家标准 食品中维生素B2的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素B2", alts:"", altsSoon:"", olds:"GB 5413.12-2010"},
-      {no:"GB 5009.154-2023", title:"食品安全国家标准 食品中维生素B6的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素B6", alts:"", altsSoon:"", olds:"GB 5009.154-2016"},
-      {no:"GB 5009.285-2022", title:"食品安全国家标准 食品中维生素B12的测定", imp:"2022-12-30", pub:"2022-06-30", validity:"现行有效", impState:"已实施", impDesc:"已于 2022-12-30 实施（1454 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素B12", alts:"", altsSoon:"", olds:""},
-      {no:"GB 5009.86-2025", title:"食品安全国家标准 食品中抗坏血酸的测定", imp:"2026-03-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-03-02 实施（296 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素C", alts:"", altsSoon:"", olds:"GB 5009.86-2016"},
-      {no:"GB 5009.158-2016", title:"食品安全国家标准 食品中维生素K1的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素K1", alts:"", altsSoon:"", olds:"GB 5413.10-2010"},
-      {no:"GB 5009.290-2023", title:"食品安全国家标准 食品中维生素K2的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素K2", alts:"", altsSoon:"", olds:""},
-      {no:"GB 5009.89-2023", title:"食品安全国家标准 食品中烟酸和烟酰胺的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"烟酸", alts:"", altsSoon:"", olds:"GB 5009.89-2016"},
-      {no:"GB 5009.210-2023", title:"食品安全国家标准 食品中泛酸的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"泛酸", alts:"", altsSoon:"", olds:"GB 5009.210-2016"},
-      {no:"GB 5009.211-2022", title:"食品安全国家标准 食品中叶酸的测定", imp:"2022-12-30", pub:"2022-06-30", validity:"现行有效", impState:"已实施", impDesc:"已于 2022-12-30 实施（1454 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"叶酸", alts:"", altsSoon:"", olds:"GB 5009.211-2014"},
-      {no:"GB 5009.259-2023", title:"食品安全国家标准 食品中生物素的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"生物素", alts:"", altsSoon:"", olds:"GB 5009.259-2016"},
-      {no:"GB 5009.248-2016", title:"食品安全国家标准 食品中叶黄素的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3584 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"叶黄素", alts:"", altsSoon:"", olds:"GB/T 23209-2008"},
+      {no:"GB 5009.82-2016", title:"食品安全国家标准 食品中维生素A、D、E的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素A", alts:"", altsSoon:"", olds:"GB 5413.9-2010"},
+      {no:"GB 5009.296-2023", title:"食品安全国家标准 食品中维生素D的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素D", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5009.84-2016", title:"食品安全国家标准 食品中维生素B1的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3585 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素B1", alts:"", altsSoon:"", olds:"GB 5413.11-2010"},
+      {no:"GB 5009.85-2016", title:"食品安全国家标准 食品中维生素B2的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素B2", alts:"", altsSoon:"", olds:"GB 5413.12-2010"},
+      {no:"GB 5009.154-2023", title:"食品安全国家标准 食品中维生素B6的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素B6", alts:"", altsSoon:"", olds:"GB 5009.154-2016"},
+      {no:"GB 5009.285-2022", title:"食品安全国家标准 食品中维生素B12的测定", imp:"2022-12-30", pub:"2022-06-30", validity:"现行有效", impState:"已实施", impDesc:"已于 2022-12-30 实施（1455 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素B12", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5009.86-2025", title:"食品安全国家标准 食品中抗坏血酸的测定", imp:"2026-03-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-03-02 实施（297 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素C", alts:"", altsSoon:"", olds:"GB 5009.86-2016"},
+      {no:"GB 5009.158-2016", title:"食品安全国家标准 食品中维生素K1的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素K1", alts:"", altsSoon:"", olds:"GB 5413.10-2010"},
+      {no:"GB 5009.290-2023", title:"食品安全国家标准 食品中维生素K2的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"维生素K2", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5009.89-2023", title:"食品安全国家标准 食品中烟酸和烟酰胺的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"烟酸", alts:"", altsSoon:"", olds:"GB 5009.89-2016"},
+      {no:"GB 5009.210-2023", title:"食品安全国家标准 食品中泛酸的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"泛酸", alts:"", altsSoon:"", olds:"GB 5009.210-2016"},
+      {no:"GB 5009.211-2022", title:"食品安全国家标准 食品中叶酸的测定", imp:"2022-12-30", pub:"2022-06-30", validity:"现行有效", impState:"已实施", impDesc:"已于 2022-12-30 实施（1455 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"叶酸", alts:"", altsSoon:"", olds:"GB 5009.211-2014"},
+      {no:"GB 5009.259-2023", title:"食品安全国家标准 食品中生物素的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"生物素", alts:"", altsSoon:"", olds:"GB 5009.259-2016"},
+      {no:"GB 5009.248-2016", title:"食品安全国家标准 食品中叶黄素的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3585 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"叶黄素", alts:"", altsSoon:"", olds:"GB/T 23209-2008"},
     ]
   },
   {
     g:"婴配特殊成分",
     items:[
-      {no:"GB 5009.169-2016", title:"食品安全国家标准 食品中牛磺酸的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3584 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"牛磺酸", alts:"", altsSoon:"", olds:"GB 5413.26-2010"},
-      {no:"GB 5009.270-2023", title:"食品安全国家标准 食品中肌醇的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"肌醇", alts:"", altsSoon:"", olds:"GB 5009.270-2016"},
-      {no:"GB 5413.20-2022", title:"食品安全国家标准 婴幼儿食品和乳品中胆碱的测定", imp:"2022-12-30", pub:"2022-06-30", validity:"现行有效", impState:"已实施", impDesc:"已于 2022-12-30 实施（1454 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"胆碱", alts:"", altsSoon:"", olds:"GB 5413.20-2013"},
-      {no:"GB 5009.300-2025", title:"食品安全国家标准 食品中左旋肉碱的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（463 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"左旋肉碱", alts:"", altsSoon:"", olds:""},
-      {no:"GB 5009.183-2025", title:"食品安全国家标准 食品中脲酶的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（463 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"脲酶", alts:"", altsSoon:"", olds:""},
-      {no:"GB 5413.30-2016", title:"食品安全国家标准 乳和乳制品杂质度的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"杂质度", alts:"", altsSoon:"", olds:"GB 5413.30-2010"},
-      {no:"GB 5009.299-2024", title:"食品安全国家标准 食品中乳铁蛋白的测定", imp:"2024-08-08", pub:"2024-02-08", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-08-08 实施（867 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"乳铁蛋白", alts:"", altsSoon:"", olds:""},
-      {no:"GB 5009.289-2023", title:"食品安全国家标准 食品中低聚半乳糖的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"低聚半乳糖", alts:"", altsSoon:"", olds:""},
-      {no:"GB 5009.255-2016", title:"食品安全国家标准 食品中果聚糖的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3584 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"低聚果糖", alts:"", altsSoon:"", olds:""},
-      {no:"GB 5413.40-2016", title:"食品安全国家标准 婴幼儿食品和乳品中核苷酸的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3584 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"核苷酸", alts:"", altsSoon:"", olds:""},
-      {no:"GB 5009.303-2025", title:"食品安全国家标准 食品中酵母β-葡聚糖的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（463 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"酵母β-葡聚糖", alts:"", altsSoon:"", olds:""},
-      {no:"GB 1903.80-2025", title:"食品安全国家标准 食品营养强化剂 酵母β-葡聚糖", imp:"2026-03-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-03-02 实施（296 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"酵母β-葡聚糖", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5009.169-2016", title:"食品安全国家标准 食品中牛磺酸的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3585 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"牛磺酸", alts:"", altsSoon:"", olds:"GB 5413.26-2010"},
+      {no:"GB 5009.270-2023", title:"食品安全国家标准 食品中肌醇的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"肌醇", alts:"", altsSoon:"", olds:"GB 5009.270-2016"},
+      {no:"GB 5413.20-2022", title:"食品安全国家标准 婴幼儿食品和乳品中胆碱的测定", imp:"2022-12-30", pub:"2022-06-30", validity:"现行有效", impState:"已实施", impDesc:"已于 2022-12-30 实施（1455 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"胆碱", alts:"", altsSoon:"", olds:"GB 5413.20-2013"},
+      {no:"GB 5009.300-2025", title:"食品安全国家标准 食品中左旋肉碱的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（464 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"左旋肉碱", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5009.183-2025", title:"食品安全国家标准 食品中脲酶的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（464 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"脲酶", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5413.30-2016", title:"食品安全国家标准 乳和乳制品杂质度的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"杂质度", alts:"", altsSoon:"", olds:"GB 5413.30-2010"},
+      {no:"GB 5009.299-2024", title:"食品安全国家标准 食品中乳铁蛋白的测定", imp:"2024-08-08", pub:"2024-02-08", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-08-08 实施（868 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"乳铁蛋白", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5009.289-2023", title:"食品安全国家标准 食品中低聚半乳糖的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"低聚半乳糖", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5009.255-2016", title:"食品安全国家标准 食品中果聚糖的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3585 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"低聚果糖", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5413.40-2016", title:"食品安全国家标准 婴幼儿食品和乳品中核苷酸的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3585 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"核苷酸", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5009.303-2025", title:"食品安全国家标准 食品中酵母β-葡聚糖的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（464 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"酵母β-葡聚糖", alts:"", altsSoon:"", olds:""},
+      {no:"GB 1903.80-2025", title:"食品安全国家标准 食品营养强化剂 酵母β-葡聚糖", imp:"2026-03-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-03-02 实施（297 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"酵母β-葡聚糖", alts:"", altsSoon:"", olds:""},
     ]
   },
   {
     g:"糖类",
     items:[
-      {no:"GB 5009.8-2023", title:"食品安全国家标准 食品中果糖、葡萄糖、蔗糖、麦芽糖、乳糖的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"糖类", alts:"", altsSoon:"", olds:"GB 5009.8-2016"},
-      {no:"GB 5009.7-2016", title:"食品安全国家标准 食品中还原糖的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3584 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"还原糖", alts:"", altsSoon:"", olds:"GB/T 5009.7-2008"},
+      {no:"GB 5009.8-2023", title:"食品安全国家标准 食品中果糖、葡萄糖、蔗糖、麦芽糖、乳糖的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"糖类", alts:"", altsSoon:"", olds:"GB 5009.8-2016"},
+      {no:"GB 5009.7-2016", title:"食品安全国家标准 食品中还原糖的测定", imp:"2017-03-01", pub:"2016-08-31", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-03-01 实施（3585 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"还原糖", alts:"", altsSoon:"", olds:"GB/T 5009.7-2008"},
     ]
   },
   {
     g:"脂肪酸与反式脂肪酸",
     items:[
-      {no:"GB 5009.168-2016", title:"食品安全国家标准 食品中脂肪酸的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"脂肪酸", alts:"", altsSoon:"GB 5009.168-2026（还有 238 天实施（2027-08-18））；GB 5413.36-2026（还有 238 天实施（2027-08-18））", olds:"GB/T 5009.168-2003"},
-      {no:"GB 5413.36-2010", title:"食品安全国家标准 婴幼儿食品和乳品中反式脂肪酸的测定", imp:"2010-06-01", pub:"2010-03-26", validity:"现行有效", impState:"已实施", impDesc:"已于 2010-06-01 实施（6049 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"反式脂肪酸", alts:"GB 5009.257-2016", altsSoon:"", olds:""},
+      {no:"GB 5009.168-2016", title:"食品安全国家标准 食品中脂肪酸的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"脂肪酸", alts:"", altsSoon:"GB 5009.168-2026（还有 237 天实施（2027-08-18））；GB 5413.36-2026（还有 237 天实施（2027-08-18））", olds:"GB/T 5009.168-2003"},
+      {no:"GB 5413.36-2010", title:"食品安全国家标准 婴幼儿食品和乳品中反式脂肪酸的测定", imp:"2010-06-01", pub:"2010-03-26", validity:"现行有效", impState:"已实施", impDesc:"已于 2010-06-01 实施（6050 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"反式脂肪酸", alts:"GB 5009.257-2016", altsSoon:"", olds:""},
     ]
   },
   {
     g:"油脂氧化指标",
     items:[
-      {no:"GB 5009.229-2025", title:"食品安全国家标准 食品中酸价的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（463 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"酸价", alts:"", altsSoon:"", olds:"GB 5009.229-2016"},
-      {no:"GB 5009.227-2023", title:"食品安全国家标准 食品中过氧化值的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"过氧化值", alts:"", altsSoon:"", olds:"GB 5009.227-2016"},
+      {no:"GB 5009.229-2025", title:"食品安全国家标准 食品中酸价的测定", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（464 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"酸价", alts:"", altsSoon:"", olds:"GB 5009.229-2016"},
+      {no:"GB 5009.227-2023", title:"食品安全国家标准 食品中过氧化值的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"过氧化值", alts:"", altsSoon:"", olds:"GB 5009.227-2016"},
     ]
   },
   {
     g:"污染物检测",
     items:[
-      {no:"GB 5009.33-2025", title:"食品安全国家标准 食品中亚硝酸盐与硝酸盐的测定", imp:"2026-03-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-03-02 实施（296 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"亚硝酸盐与硝酸盐", alts:"", altsSoon:"", olds:"GB 5009.33-2016"},
-      {no:"GB 5009.22-2016", title:"食品安全国家标准 食品中黄曲霉毒素B族和G族的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"黄曲霉毒素B族和G族", alts:"", altsSoon:"GB 5009.22-2026（还有 57 天实施（2027-02-18））", olds:"GB 5009.24-2010"},
-      {no:"GB 5009.24-2016", title:"食品安全国家标准 食品中黄曲霉毒素M族的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"黄曲霉毒素M族", alts:"", altsSoon:"GB 5009.24-2026（还有 57 天实施（2027-02-18））", olds:"GB 5413.37-2010"},
-      {no:"GB/T 22388-2008", title:"原料乳与乳制品中三聚氰胺检测方法", imp:"2008-10-07", pub:"2008-10-07", validity:"现行有效", impState:"已实施", impDesc:"已于 2008-10-07 实施（6651 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"三聚氰胺", alts:"GB/T 22400-2008", altsSoon:"", olds:""},
+      {no:"GB 5009.33-2025", title:"食品安全国家标准 食品中亚硝酸盐与硝酸盐的测定", imp:"2026-03-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-03-02 实施（297 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"亚硝酸盐与硝酸盐", alts:"", altsSoon:"", olds:"GB 5009.33-2016"},
+      {no:"GB 5009.22-2016", title:"食品安全国家标准 食品中黄曲霉毒素B族和G族的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"黄曲霉毒素B族和G族", alts:"", altsSoon:"GB 5009.22-2026（还有 56 天实施（2027-02-18））", olds:"GB 5009.24-2010"},
+      {no:"GB 5009.24-2016", title:"食品安全国家标准 食品中黄曲霉毒素M族的测定", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"黄曲霉毒素M族", alts:"", altsSoon:"GB 5009.24-2026（还有 56 天实施（2027-02-18））", olds:"GB 5413.37-2010"},
+      {no:"GB/T 22388-2008", title:"原料乳与乳制品中三聚氰胺检测方法", imp:"2008-10-07", pub:"2008-10-07", validity:"现行有效", impState:"已实施", impDesc:"已于 2008-10-07 实施（6652 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"三聚氰胺", alts:"GB/T 22400-2008", altsSoon:"", olds:""},
     ]
   },
   {
     g:"微生物",
     items:[
-      {no:"GB 4789.2-2022", title:"食品安全国家标准 食品微生物学检验 菌落总数测定", imp:"2022-12-30", pub:"2022-06-30", validity:"现行有效", impState:"已实施", impDesc:"已于 2022-12-30 实施（1454 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"菌落总数", alts:"", altsSoon:"", olds:"GB 4789.2-2016"},
-      {no:"GB 4789.3-2025", title:"食品安全国家标准 食品微生物学检验 大肠菌群计数", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（463 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"大肠菌群", alts:"", altsSoon:"", olds:"GB 4789.3-2016"},
-      {no:"GB 4789.10-2016", title:"食品安全国家标准 食品微生物学检验 金黄色葡萄球菌检验", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3470 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"金黄色葡萄球菌", alts:"", altsSoon:"", olds:"GB 4789.10-2010"},
-      {no:"GB 4789.26-2023", title:"食品安全国家标准 食品微生物学检验 商业无菌检验", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"商业无菌", alts:"", altsSoon:"", olds:"GB 4789.26-2013"},
+      {no:"GB 4789.2-2022", title:"食品安全国家标准 食品微生物学检验 菌落总数测定", imp:"2022-12-30", pub:"2022-06-30", validity:"现行有效", impState:"已实施", impDesc:"已于 2022-12-30 实施（1455 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"菌落总数", alts:"", altsSoon:"", olds:"GB 4789.2-2016"},
+      {no:"GB 4789.3-2025", title:"食品安全国家标准 食品微生物学检验 大肠菌群计数", imp:"2025-09-16", pub:"2025-03-16", validity:"现行有效", impState:"已实施", impDesc:"已于 2025-09-16 实施（464 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"大肠菌群", alts:"", altsSoon:"", olds:"GB 4789.3-2016"},
+      {no:"GB 4789.10-2016", title:"食品安全国家标准 食品微生物学检验 金黄色葡萄球菌检验", imp:"2017-06-23", pub:"2016-12-23", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-06-23 实施（3471 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"金黄色葡萄球菌", alts:"", altsSoon:"", olds:"GB 4789.10-2010"},
+      {no:"GB 4789.26-2023", title:"食品安全国家标准 食品微生物学检验 商业无菌检验", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"商业无菌", alts:"", altsSoon:"", olds:"GB 4789.26-2013"},
     ]
   },
   {
     g:"限量与强化",
     items:[
-      {no:"GB 2762-2025", title:"食品安全国家标准 食品中污染物限量", imp:"2026-09-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-09-02 实施（112 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"污染物限量", alts:"", altsSoon:"", olds:"GB 2762-2022"},
-      {no:"GB 2761-2017", title:"食品安全国家标准 食品中真菌毒素限量", imp:"2017-09-17", pub:"2017-03-17", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-09-17 实施（3384 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"真菌毒素限量", alts:"", altsSoon:"", olds:"GB 2761-2011"},
-      {no:"GB 14880-2012", title:"食品安全国家标准 食品营养强化剂使用标准", imp:"2013-01-01", pub:"2012-03-15", validity:"现行有效", impState:"已实施", impDesc:"已于 2013-01-01 实施（5104 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"营养强化剂", alts:"", altsSoon:"", olds:"GB 14880-1994"},
-      {no:"GB 29921-2021", title:"食品安全国家标准 预包装食品中致病菌限量", imp:"2021-11-22", pub:"2021-09-07", validity:"现行有效", impState:"已实施", impDesc:"已于 2021-11-22 实施（1857 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"致病菌限量", alts:"", altsSoon:"", olds:"GB 29921-2013"},
+      {no:"GB 2762-2025", title:"食品安全国家标准 食品中污染物限量", imp:"2026-09-02", pub:"2025-09-02", validity:"现行有效", impState:"已实施", impDesc:"已于 2026-09-02 实施（113 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"污染物限量", alts:"", altsSoon:"", olds:"GB 2762-2022"},
+      {no:"GB 2761-2017", title:"食品安全国家标准 食品中真菌毒素限量", imp:"2017-09-17", pub:"2017-03-17", validity:"现行有效", impState:"已实施", impDesc:"已于 2017-09-17 实施（3385 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"真菌毒素限量", alts:"", altsSoon:"", olds:"GB 2761-2011"},
+      {no:"GB 14880-2012", title:"食品安全国家标准 食品营养强化剂使用标准", imp:"2013-01-01", pub:"2012-03-15", validity:"现行有效", impState:"已实施", impDesc:"已于 2013-01-01 实施（5105 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"营养强化剂", alts:"", altsSoon:"", olds:"GB 14880-1994"},
+      {no:"GB 29921-2021", title:"食品安全国家标准 预包装食品中致病菌限量", imp:"2021-11-22", pub:"2021-09-07", validity:"现行有效", impState:"已实施", impDesc:"已于 2021-11-22 实施（1858 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"致病菌限量", alts:"", altsSoon:"", olds:"GB 29921-2013"},
     ]
   },
   {
     g:"食品添加剂",
     items:[
-      {no:"GB 5009.284-2021", title:"食品安全国家标准 食品中香兰素、甲基香兰素、乙基香兰素和香豆素的测定", imp:"2022-03-07", pub:"2021-09-07", validity:"现行有效", impState:"已实施", impDesc:"已于 2022-03-07 实施（1752 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"香兰素", alts:"", altsSoon:"", olds:""},
+      {no:"GB 5009.284-2021", title:"食品安全国家标准 食品中香兰素、甲基香兰素、乙基香兰素和香豆素的测定", imp:"2022-03-07", pub:"2021-09-07", validity:"现行有效", impState:"已实施", impDesc:"已于 2022-03-07 实施（1753 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"香兰素", alts:"", altsSoon:"", olds:""},
     ]
   },
   {
     g:"污染物元素检测",
     items:[
-      {no:"GB 5009.12-2023", title:"食品安全国家标准 食品中铅的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"铅", alts:"", altsSoon:"", olds:"GB 5009.12-2017"},
-      {no:"GB 5009.16-2023", title:"食品安全国家标准 食品中锡的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1022 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"锡", alts:"", altsSoon:"", olds:"GB 5009.16-2014"},
+      {no:"GB 5009.12-2023", title:"食品安全国家标准 食品中铅的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"铅", alts:"", altsSoon:"", olds:"GB 5009.12-2017"},
+      {no:"GB 5009.16-2023", title:"食品安全国家标准 食品中锡的测定", imp:"2024-03-06", pub:"2023-09-06", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-03-06 实施（1023 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"锡", alts:"", altsSoon:"", olds:"GB 5009.16-2014"},
     ]
   },
   {
     g:"致病菌限量检测",
     items:[
-      {no:"GB 4789.40-2024", title:"食品安全国家标准 食品微生物学检验 克罗诺杆菌检验", imp:"2024-08-08", pub:"2024-02-08", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-08-08 实施（867 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"克罗诺杆菌", alts:"", altsSoon:"", olds:"GB 4789.40-2016"},
-      {no:"GB 4789.14-2014", title:"食品安全国家标准 蜡样芽孢杆菌检验", imp:"2015-05-01", pub:"2014-12-01", validity:"现行有效", impState:"已实施", impDesc:"已于 2015-05-01 实施（4254 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"蜡样芽胞杆菌", alts:"", altsSoon:"", olds:""},
-      {no:"GB 4789.4-2024", title:"食品安全国家标准 食品微生物学检验 沙门氏菌检验", imp:"2024-08-08", pub:"2024-02-08", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-08-08 实施（867 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"沙门氏菌", alts:"", altsSoon:"", olds:"GB 4789.4-2016"},
+      {no:"GB 4789.40-2024", title:"食品安全国家标准 食品微生物学检验 克罗诺杆菌检验", imp:"2024-08-08", pub:"2024-02-08", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-08-08 实施（868 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"克罗诺杆菌", alts:"", altsSoon:"", olds:"GB 4789.40-2016"},
+      {no:"GB 4789.14-2014", title:"食品安全国家标准 蜡样芽孢杆菌检验", imp:"2015-05-01", pub:"2014-12-01", validity:"现行有效", impState:"已实施", impDesc:"已于 2015-05-01 实施（4255 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"蜡样芽胞杆菌", alts:"", altsSoon:"", olds:""},
+      {no:"GB 4789.4-2024", title:"食品安全国家标准 食品微生物学检验 沙门氏菌检验", imp:"2024-08-08", pub:"2024-02-08", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-08-08 实施（868 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"沙门氏菌", alts:"", altsSoon:"", olds:"GB 4789.4-2016"},
     ]
   },
   {
     g:"计量与包装",
     items:[
-      {no:"JJF 1070-2023", title:"定量包装商品净含量计量检验规则", imp:"2024-10-12", pub:"2023-10-12", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-10-12 实施（802 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"净含量", alts:"", altsSoon:"", olds:"JJF 1070-2005"},
+      {no:"JJF 1070-2023", title:"定量包装商品净含量计量检验规则", imp:"2024-10-12", pub:"2023-10-12", validity:"现行有效", impState:"已实施", impDesc:"已于 2024-10-12 实施（803 天前）", reason:"同号与同检测对象下均无更新的已实施版本", subject:"净含量", alts:"", altsSoon:"", olds:"JJF 1070-2005"},
     ]
   }
 ],
   /* ---- SOONPOOL ---- */
   SOONPOOL: [
-  {no:"GB 5009.22-2026", d:57, imp:"2027-02-18", so:"黄曲霉毒素B族和G族"},
-  {no:"GB 5009.24-2026", d:57, imp:"2027-02-18", so:"黄曲霉毒素M族"},
-  {no:"GB 5009.3-2026", d:160, imp:"2027-06-01", so:"水分"},
-  {no:"GB 5009.168-2026", d:238, imp:"2027-08-18", so:"脂肪酸"},
-  {no:"GB 5413.36-2026", d:238, imp:"2027-08-18", so:"脂肪酸"},
+  {no:"GB 5009.22-2026", d:56, imp:"2027-02-18", so:"黄曲霉毒素B族和G族"},
+  {no:"GB 5009.24-2026", d:56, imp:"2027-02-18", so:"黄曲霉毒素M族"},
+  {no:"GB 5009.3-2026", d:159, imp:"2027-06-01", so:"水分"},
+  {no:"GB 5009.168-2026", d:237, imp:"2027-08-18", so:"脂肪酸"},
+  {no:"GB 5413.36-2026", d:237, imp:"2027-08-18", so:"脂肪酸"},
 ],
   /* ---- ERATA ---- */
   ERATASCOPE: [
@@ -802,7 +802,7 @@ window.STDWATCH_DATA = {
   /* ---- RUNSTATE ---- */
   RUNSTATE: {
   schedule:"每日 00:30（漏了凌晨自动补）",
-  lastRun:"2026-12-24 00:40",
+  lastRun:"2026-12-24 21:11",
   lastRunDetail:"0.0 小时前",
   nextRun:"2026-12-25 00:30",
   everRan:true,
@@ -810,25 +810,25 @@ window.STDWATCH_DATA = {
   failedSources:[],
   standby:null,
   sources:[
-  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-24 00:34"},
-  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-24 00:37"},
-  {code:"SRC-05", file:"SRC-05_latest.json", count:403, mtime:"2026-12-24 00:40"},
-  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-24 00:34"},
-  {code:"SRC-07", file:"SRC-07_latest.json", count:0, mtime:"2026-12-24 00:34"},
-  {code:"SRC-08", file:"SRC-08_latest.json", count:57, mtime:"2026-12-24 00:30"},
-  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-24 00:35"}
+  {code:"SRC-01", file:"SRC-01_latest.json", count:3, mtime:"2026-12-24 21:05"},
+  {code:"SRC-02", file:"SRC-02_latest.json", count:7, mtime:"2026-12-24 21:08"},
+  {code:"SRC-05", file:"SRC-05_latest.json", count:403, mtime:"2026-12-24 21:11"},
+  {code:"SRC-06", file:"SRC-06_latest.json", count:19, mtime:"2026-12-24 21:05"},
+  {code:"SRC-07", file:"SRC-07_latest.json", count:0, mtime:"2026-12-24 21:06"},
+  {code:"SRC-08", file:"SRC-08_latest.json", count:58, mtime:"2026-11-22 11:42"},
+  {code:"SRC-11", file:"SRC-11_latest.json", count:98, mtime:"2026-12-24 21:06"}
   ],
   today:{
-  date:"2026-12-24", at:"2026-12-24 00:40", nNew:0, nChanged:0, nErata:0,
+  date:"2026-12-24", at:"2026-12-24 21:11", nNew:0, nChanged:0, nErata:0,
   new:[],
   changed:[],
   erata:[]
   },
   extras:[
-  {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-24 00:35"},
-  {label:"勘误与修改单", file:"erata_latest.json", count:188, mtime:"2026-12-24 00:36"}
+  {label:"公告", file:"notice_latest.json", count:57, mtime:"2026-12-24 21:06"},
+  {label:"勘误与修改单", file:"erata_latest.json", count:188, mtime:"2026-12-24 21:07"}
   ],
-  logs:[["2026-12-24 00:40:57","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 403 条"],["2026-12-24 00:37:28","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-24 00:36:25","ok","[勘误] 收录 188 条标准勘误 / 修改单"],["2026-12-24 00:35:53","ok","[公告] 收录 57 条发布公告"],["2026-12-24 00:35:49","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-24 00:34:52","ok","[SRC-07] 工信部行业公告 抓取 0 条（该源常为 0，属正常）"],["2026-12-24 00:34:41","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-24 00:34:30","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-12-24 00:30:47","ok","[SRC-08] 全国团体标准 抓取 57 条（仅作参考）"]]
+  logs:[["2026-12-24 21:11:50","ok","[SRC-05] 食品安全国家标准数据检索平台 抓取 403 条"],["2026-12-24 21:08:27","ok","[SRC-02] 国家标准全文公开系统 openstd 抓取 7 条"],["2026-12-24 21:07:26","ok","[勘误] 收录 188 条标准勘误 / 修改单"],["2026-12-24 21:06:58","ok","[公告] 收录 57 条发布公告"],["2026-12-24 21:06:55","ok","[SRC-11] CNAS 实验室认可规范 抓取 98 条（非国标，标准委不收录）"],["2026-12-24 21:06:01","ok","[SRC-07] 工信部行业公告 抓取 0 条（该源常为 0，属正常）"],["2026-12-24 21:05:54","ok","[SRC-06] 市场监管总局公告 抓取 19 条（BJS 补充检验方法等）"],["2026-12-24 21:05:44","ok","[SRC-01] 全国标准信息公共服务平台 gbQueryPage 抓取 3 条"],["2026-11-22 11:42:53","ok","[SRC-08] 全国团体标准 抓取 58 条（仅作参考）"]]
 },
   /* ---- CNASDOCS ---- */
   CNASDOCS: [
