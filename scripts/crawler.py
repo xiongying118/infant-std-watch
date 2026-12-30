@@ -18,7 +18,7 @@
   python crawler.py --init-db          # 初始化 SQLite（演示用，生产用 PostgreSQL）
 """
 from __future__ import annotations
-import os, sys, json, re, time, hashlib, sqlite3, argparse, logging
+import os, sys, json, re, time, hashlib, sqlite3, argparse, logging, io
 from datetime import date, datetime, timedelta
 from dataclasses import dataclass, asdict, field
 from typing import Any
@@ -510,6 +510,42 @@ def crawl_erata(force: bool = False) -> list[dict]:
     except Exception as e:                          # noqa: BLE001
         log.error("[修改单] 抓取失败：%s", e)
     alerts.extend(mod_alerts)
+
+    # ★★★ 2026-12-30：修改单通道补上「空结果沿用上一版」保护 ★★★
+    #   实测 2026-12-30 21:0x：CFSA 的**全库检索**（num_tn=99）宕机 ——
+    #   首页 200、勘误库（num_tn=4）正常返回 188 条，但 num_tn=99/1/2/3 全部返回 []。
+    #   这是服务端故障、不是「官方没有修改单」。
+    #
+    #   后果（实测）：修改单只存在于 num_tn=99 → mods 抓成 0 条 →
+    #   `_mods.json` 被写成 `[]` → build_erata_js 重建后 **ERATA 段少了 7 条修改单**
+    #   （63 → 56），线上那 7 条（GB 2761-2017 第1号 等）当场消失。
+    #   其它源都有「返回 0 条 = 站点抽风，沿用上一版」的保护（SRC-05/SRC-08/SRC-02），
+    #   **只有修改单这条通道没有** → 站点一抽风就静默丢数据。
+    #
+    #   修法（与其它源同一套口径）：本次抓到 0 条且本地有历史 → 沿用上一版 _mods.json，
+    #   记一条 warning，**不产生「修改单被批量撤销」的下架事件**。
+    #   判据：修改单是历史文档，官方不会同一天把 56 条全撤。
+    _mods_path = os.path.join(SNAP_DIR, "..", "_mods.json")
+    _old_mods = []
+    if os.path.exists(_mods_path):
+        try:
+            _old_mods = json.load(io.open(_mods_path, encoding="utf-8"))
+        except Exception:                          # noqa: BLE001
+            _old_mods = []
+    if not mods and _old_mods:
+        log.warning("[修改单] 本次返回 0 条，沿用上次快照的 %d 条"
+                    "（CFSA 全库检索疑似抽风，不当作修改单被撤销）", len(_old_mods))
+        mods = _old_mods
+        counts["SRC-05-MOD"] = len(mods)
+        con = _con()
+        con.execute(
+            "INSERT INTO crawl_logs(level,source_code,message,cost_ms)"
+            " VALUES(?,?,?,?)",
+            ("warning", "SRC-05-MOD",
+             f"返回 0 条，沿用上次快照 {len(mods)} 条",
+             int((time.time() - t0) * 1000)))
+        con.commit()
+        con.close()
 
     # ★★ 落盘给页面用（2026-11-05）★★
     #   build_erata_js.py 读 data/_erata_fresh.json + data/_mods.json
