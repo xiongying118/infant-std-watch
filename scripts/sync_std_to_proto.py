@@ -351,6 +351,41 @@ def load():
                 print("   兜底去重：跳过 %d 条同一文件的重复标识（标题+官方链接重复）" % n_dup)
     except Exception as e:                              # noqa: BLE001
         print("   兜底跳过：%s" % str(e)[:60])
+
+    # ★★ 2026-12-31 全链路审计：同一份公告出现两种标识 → 统一保留「公告号式」★★
+    #   市场监管总局同一份公告有两种 no：
+    #     「总局公告 2026年第39号」（公告号式，主栏目解析得到）
+    #     「总局公告 2026-11-23」（日期式，子栏目没有文号列，只能用日期兜底）
+    #   抓取时主/子栏目谁有数据不一定 → 云端与本地在两种标识间来回漂：
+    #   12-22 本地写 39号、云端写 11-23，每天都翻一次面，用户看到"名单又变了"。
+    #   口径：标题+官方链接相同 = 同一份文件 → 有公告号式就留公告号式，
+    #         没有公告号式（只有日期式）才留日期式；同类多个按字典序取第一个，
+    #         保证云端/本地跑出来永远是同一个 no。
+    def _norm_notice(std: dict) -> None:
+        import re as _re
+        groups: dict[tuple, list] = {}
+        for no, v in list(std.items()):
+            if "公告" not in str(no):
+                continue
+            t = (v.get("title") or "").strip()
+            u = (v.get("official_url") or "").strip()
+            if t and u:
+                groups.setdefault((t, u), []).append(no)
+        n_drop = 0
+        for (_t, _u), nos in groups.items():
+            if len(nos) < 2:
+                continue
+            doc = [n for n in nos
+                   if _re.search(r"第\s*\d+\s*号|〔\s*\d{4}\s*〕", n)]
+            keep = sorted(doc)[0] if doc else sorted(nos)[0]
+            for n in nos:
+                if n != keep and n in std:
+                    del std[n]
+                    n_drop += 1
+        if n_drop:
+            print("   公告标识归一：合并 %d 条同文件重复标识（保留公告号式）" % n_drop)
+
+    _norm_notice(std)
     return std
 
 

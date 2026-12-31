@@ -25,6 +25,7 @@
 让计划任务报错，而不是悄悄写入空数据。
 """
 import io
+import json      # ★ 2026-12-31 审计：_lastcheck.json 用 json.dump，此前漏 import
 import time
 import os
 import shutil
