@@ -29,7 +29,7 @@ HTML = os.path.join(ROOT, "prototype", "index.html")
 # 基线（2026-12-13 稳定后的真实值）。只许涨，不许悄悄跌。
 # 2026-12-18：剔除 5 条废止 + 团标自然变动后稳定在 376
 BASELINE_STD = 328  # 2026-12-22 剔除 49 条无关标准（非婴幼儿食品/乳品相关）后
-BASELINE_ERATA = 60
+BASELINE_ERATA = 63  # 2026-12-31 起为 63（含 GB 5009.22-2026 的 12-22 勘误）
 STD_NO_RE = re.compile(r"^(?:GB|GB/T|JJF|JJG)\s*\d")
 
 fails, warns = [], []
@@ -168,6 +168,44 @@ def check_erata_vs_snapshot(d):
         bad("快照近 20 天有 %d 条勘误，data.js 只有 %d 条 —— 段被旧版覆盖了" % (len(sn), len(dn)))
     else:
         ok("近 20 天勘误 快照 %d 条 / data.js %d 条，一致" % (len(sn), len(dn)))
+
+
+def check_erata_vs_before(d):
+    """与「抓取前那一版 data.js」对齐：勘误/修改单只能增，不能悄悄少。
+
+    ★ 2026-12-31 事故：云端 crawl_erata 在「修改单返回 0 条 → 沿用旧快照」分支里
+      引用了未定义的 counts → NameError → 整个 crawl_erata 中断，
+      _erata_fresh.json / erata_latest.json 都没写 → build_erata_js 拿仓库里 11-05
+      的旧快照（187 条）重建 → ERATA 63→62：GB 5009.22-2026 的 12-22 勘误消失，
+      首页「20 天内勘误/修改单」从 1 变 0。
+      原有 [3b] 只比「本次快照」—— 快照本身也旧 → 拦不住。
+      → 必须跟上一版 data.js 比：上版有的勘误/修改单，这版不许少。
+    """
+    print("\n[3c] 勘误段与上一版 data.js 对齐（不许悄悄少条目）")
+    prev = os.environ.get("STDWATCH_PREV_DATA") or "/tmp/data_before.js"
+    if not os.path.exists(prev):
+        warn("找不到上一版 data.js（%s），跳过" % prev)
+        return
+    import subprocess
+    r = subprocess.run(
+        ["node", "-e",
+         "global.window={};require(process.argv[1]);"
+         "const d=global.window.STDWATCH_DATA||{};"
+         "console.log(JSON.stringify((d.ERATA||[]).map(x=>[x.no,x.erataDate,x.sec||''])))",
+         prev],
+        capture_output=True, text=True, encoding="utf-8")
+    if r.returncode != 0:
+        warn("上一版 data.js 解析失败，跳过")
+        return
+    old = json.loads(r.stdout)
+    cur = {(x[0], x[1]) for x in d["erata"]}
+    missing = [x for x in old if (x[0], x[1]) not in cur]
+    if missing:
+        bad("比上一版少了 %d 条勘误/修改单：%s" % (
+            len(missing),
+            "；".join("%s %s %s" % (m[0], m[1], m[2]) for m in missing[:5])))
+    else:
+        ok("上一版 %d 条勘误/修改单 / 这一版 %d 条，无缺失" % (len(old), len(d["erata"])))
 
 
 def check_olds(d):
@@ -348,6 +386,7 @@ def main():
     check_today(d)
     check_erata_recent(d)
     check_erata_vs_snapshot(d)
+    check_erata_vs_before(d)
     check_olds(d)
     check_versions()
     check_kpi(d)

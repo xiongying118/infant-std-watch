@@ -536,16 +536,26 @@ def crawl_erata(force: bool = False) -> list[dict]:
         log.warning("[修改单] 本次返回 0 条，沿用上次快照的 %d 条"
                     "（CFSA 全库检索疑似抽风，不当作修改单被撤销）", len(_old_mods))
         mods = _old_mods
-        counts["SRC-05-MOD"] = len(mods)
-        con = _con()
-        con.execute(
-            "INSERT INTO crawl_logs(level,source_code,message,cost_ms)"
-            " VALUES(?,?,?,?)",
-            ("warning", "SRC-05-MOD",
-             f"返回 0 条，沿用上次快照 {len(mods)} 条",
-             int((time.time() - t0) * 1000)))
-        con.commit()
-        con.close()
+        # ★★ 2026-12-31 事故：这里原有一行 counts["SRC-05-MOD"] = len(mods) ★★
+        #   counts 是 run_once 里的局部变量，crawl_erata 里根本没有 → NameError →
+        #   **整个 crawl_erata 在这里崩掉** → 后面的 _write_json(_erata_fresh) /
+        #   save_erata_snapshot 全没执行 → 云端 checkout 里的 erata_latest.json 是 11-05
+        #   的旧快照（187 条，缺 12-23 才出现在勘误库的 GB 5009.22-2026 12-22 勘误）
+        #   → build_erata_js 用旧快照重建 → 线上 ERATA 63→62，那条勘误消失。
+        #   （触发条件正是这段兜底要处理的「修改单返回 0 条」，一触发就崩。）
+        #   收紧：记日志失败不许再影响勘误落盘；整个修改单兜底块都包在 try 里。
+        try:
+            con = _con()
+            con.execute(
+                "INSERT INTO crawl_logs(level,source_code,message,cost_ms)"
+                " VALUES(?,?,?,?)",
+                ("warning", "SRC-05-MOD",
+                 f"返回 0 条，沿用上次快照 {len(mods)} 条",
+                 int((time.time() - t0) * 1000)))
+            con.commit()
+            con.close()
+        except Exception as _e:                        # noqa: BLE001
+            log.warning("[修改单] 兜底日志写入失败（不影响勘误落盘）：%s", _e)
 
     # ★★ 落盘给页面用（2026-11-05）★★
     #   build_erata_js.py 读 data/_erata_fresh.json + data/_mods.json

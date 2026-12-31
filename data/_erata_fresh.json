@@ -1963,6 +1963,19 @@
   "source_code": "SRC-05"
  },
  {
+  "std_no": "GB 5009.22-2026",
+  "std_name": "食品安全国家标准 食品中黄曲霉毒素B族和G族的测定",
+  "section": "20",
+  "before": "<p><img src=\"/resources/script/ueditor/jsp/upload/20261223/1798004696556.png\" alt=\"\" data-href=\"\" style=\"\"/></p>",
+  "after": "<p><img src=\"/resources/script/ueditor/jsp/upload/20261223/1798004665165.png\" alt=\"\" data-href=\"\" style=\"\"/></p><p style=\"text-align: left;\"><span style=\"font-family: 宋体;\">公式下“式中”增加参数说明：</span></p><p style=\"text-align: left;\"><span style=\"color: rgb(0, 0, 0);\"><em>f &nbsp;</em></span><span style=\"color: rgb(0, 0, 0);\">——</span><span style=\"color: rgb(0, 0, 0); font-family: 宋体;\">内标浓度校正因子</span></p>",
+  "reason": "编辑性错误",
+  "erata_date": "2026-12-22",
+  "log_date": "2026-12-23",
+  "guid": "A7115570-7D6B-45BE-BCD7-2DF8CDD3346E",
+  "official_url": "https://sppt.cfsa.net.cn:8086/staticPages/A7115570-7D6B-45BE-BCD7-2DF8CDD3346E.html",
+  "source_code": "SRC-05"
+ },
+ {
   "std_no": "GB 10287-2012",
   "std_name": "食品安全国家标准 食品添加剂 松香甘油酯和氢化松香甘油酯",
   "section": "1 范围",
